@@ -1,0 +1,877 @@
+brand,name,type,format,strength_mg,flavor,image_url,image_credit,image_credit_url,verified,source
+Catch,Apple White Slim,snus,slim,6.9,fruit,,,,yes,https://www.snusbolaget.se/catch/catch-white-apple-slim
+Catch,Eucalyptus White Mini,snus,mini,3.6,mint,,,,yes,https://www.snusbolaget.se/catch/catch-white-eucalyptus-mini
+Catch,Licorice Original Mini,snus,mini,4.16,licorice,,,,yes,https://www.snusbolaget.se/catch/catch-lakrits-minisnus
+Catch,Licorice White Mini,snus,mini,3.6,licorice,,,,yes,https://www.snusbolaget.se/catch/catch-white-licorice-mini
+Catch,Peach White Slim Strong,snus,slim,11.2,fruit,,,,yes,https://www.snusbolaget.se/catch/catch-white-peach-strong-slim
+Catch,Peppermint White Slim,snus,slim,7.2,mint,,,,yes,https://www.snusbolaget.se/catch/catch-white-peppermint-slim
+Catch,Spearmint White Mini,snus,mini,4,mint,,,,yes,https://www.snusbolaget.se/catch/catch-white-spearmint-mini
+Ettan,Portionssnus,snus,original,8.5,tobacco,,,,yes,https://www.snusbolaget.se/ettan/ettan-portionssnus
+Ettan,White Portionssnus,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/ettan/ettan-white-portionssnus
+G.3,No.01 Slim Extra Strong,snus,slim,18,tobacco,,,,yes,https://www.snusbolaget.se/g3-snus/general-g-3-extra-strong-slim-portionssnus
+G.3,No.02 Slim White Extra Strong,snus,slim,16.2,tobacco,,,,yes,https://www.snusbolaget.se/g3-snus/general-g-3-extra-strong-slim-white-portionssnus
+G.3,No.05 Green Ice,snus,slim,11.2,mint,,,,yes,https://www.snusbolaget.se/g3-snus/g-3-no-05-green-ice
+G.3,No.06 WINK Mint Super Slim White Strong,snus,slim,9.6,tobacco,,,,yes,https://www.snusbolaget.se/g3-snus/g-3-no-06-wink-mint-super-slim-white-strong
+G.3,No.08 VOLT Slim White Dry Super Strong,snus,slim,18,mint,,,,yes,https://www.snusbolaget.se/g3-snus/g-3-volt-super-strong
+G.3,No.09 WIRE Slim White Dry Super Strong,snus,slim,17.98,fruit,,,,yes,https://www.snusbolaget.se/g3-snus/general-g-3-wire-slim-white-dry-super-strong-portionssnus
+G.3,No.10 LOAD Slim White Dry Super Strong,snus,slim,12.3,tobacco,,,,yes,https://www.snusbolaget.se/g3-snus/g-3-no-10-load-slim-white-dry-super-strong
+G.3,No.14 Frost Blue Slim White,snus,slim,8.3,mint,,,,yes,https://www.snusbolaget.se/g3-snus/g-3-no-14-frost-blue-slim-white
+General,ONE Portion Strong,snus,original,11.7,tobacco,,,,yes,https://www.snusbolaget.se/general/general-one-portion
+General,ONE White Portion Strong,snus,original,13,tobacco,,,,yes,https://www.snusbolaget.se/general/general-one-white-portion
+General,Portion,snus,original,8.5,tobacco,,,,yes,https://www.snusbolaget.se/general/general-original-portion
+General,Portion Extra Strong,snus,original,15.4,tobacco,,,,yes,https://www.snusbolaget.se/general/general-extra-stark-portionssnus
+General,Portion Mini,snus,mini,4.16,tobacco,,,,yes,https://www.snusbolaget.se/general/general-minisnus
+General,Portion Strong,snus,original,14,tobacco,,,,yes,https://www.snusbolaget.se/general/general-original-portion-strong
+General,Slim White,snus,slim,6.8,tobacco,,,,yes,https://www.snusbolaget.se/general/general-slim-white
+General,Slim White Strong,snus,slim,10.8,tobacco,,,,yes,https://www.snusbolaget.se/general/general-slim-white-strong
+General,White Portion,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/general/general-white-portionssnus
+General,White Portion Mini,snus,mini,4,tobacco,,,,yes,https://www.snusbolaget.se/general/general-white-minisnus
+General,White Portion Strong,snus,original,10.8,tobacco,,,,yes,https://www.snusbolaget.se/general/general-white-portion-strong
+General,X Björn Frantzén Coffee Lemongrass Portion,snus,large,8.5,coffee,,,,yes,https://www.snusbolaget.se/general/general-x-bjorn-frantzen-coffee-lemongrass-portion
+General,X Björn Frantzén Gin Yuzu Spruce White Portion,snus,large,6.87,citrus,,,,yes,https://www.snusbolaget.se/general/general-x-bjorn-frantzen-gin-yuzu-spruce-white-portion
+Göteborgs Rapé,Citron Lime,snus,original,7.2,citrus,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-citron-lime
+Göteborgs Rapé,Gullbergs Kaj,snus,original,7.2,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-gullbergs-kaj-white-portionssnus
+Göteborgs Rapé,Lingon Vit Portion,snus,original,7.2,berry,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-lingon-white-portionssnus
+Göteborgs Rapé,Mint,snus,original,7.2,mint,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-mint
+Göteborgs Rapé,ONE Granskott Vit Portion,snus,original,13,tobacco,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-one-granskott-vit-portion
+Göteborgs Rapé,ONE Vilda Bär Vit Portion,snus,original,13,berry,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-one-vilda-bar-vit-portion
+Göteborgs Rapé,ONE Vit Portion,snus,original,13,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-one-vit-portion
+Göteborgs Rapé,Portion,snus,original,8.5,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-original-large-portion
+Göteborgs Rapé,Slim,snus,slim,6.8,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-slim-vit-portion
+Göteborgs Rapé,Stark Slim,snus,slim,10.8,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-slim-stark-vit-portion
+Göteborgs Rapé,Stark Vit Portion,snus,original,13.8,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-white-portion-strong
+Göteborgs Rapé,Tropikal,snus,original,7.2,fruit,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-tropikal
+Göteborgs Rapé,Vit Portion,snus,original,7.2,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-white-portionssnus
+Göteborgs Rapé,Vit Portion Mini,snus,mini,4,other,,,,yes,https://www.snusbolaget.se/goteborgs-rape/goteborgs-rape-minisnus
+Granit,Original Portion Large,snus,original,8.4,tobacco,,,,yes,https://www.snusbolaget.se/granit/granit-original-portion-large
+Granit,Original White Portion Large,snus,original,8.8,tobacco,,,,yes,https://www.snusbolaget.se/granit/granit-original-white-portion-large
+Granit,Strong White Portion Large,snus,original,14,tobacco,,,,yes,https://www.snusbolaget.se/granit/granit-strong-white-portion-large
+Grov,Portion,snus,original,8.5,tobacco,,,,yes,https://www.snusbolaget.se/grov/grov-portionssnus
+Grov,Stark Portion,snus,original,15,tobacco,,,,yes,https://www.snusbolaget.se/grov/grov-stark-portionssnus
+Grov,Vit Portion,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/grov/grov-white-portionssnus
+Kaliber,Original,snus,original,7.65,tobacco,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-original-portion
+Kaliber,Original Salmiak,snus,large,7.65,licorice,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-original-salmiak
+Kaliber,Plus Original Stark,snus,original,9.9,tobacco,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-plus-original-stark-portion
+Kaliber,Plus Vit Stark,snus,original,11.7,tobacco,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-plus-vit-stark-portion
+Kaliber,Vit,snus,original,6.4,tobacco,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-vit-portion
+Kaliber,Vit Salmiak,snus,original,6.4,licorice,,,,yes,https://www.snusbolaget.se/kaliber/kaliber-vit-salmiak-portion
+Kapten,Original,snus,original,10.3,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-original-portionssnus
+Kapten,Original Stark,snus,original,12,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-original-stark-portionssnus
+Kapten,Vit,snus,original,11.2,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-portion
+Kapten,Vit Lakrits,snus,original,11.2,licorice,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-lakrits-portionssnus
+Kapten,Vit Lakrits Mini,snus,mini,6.2,licorice,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-lakrits-minisnus
+Kapten,Vit Mini,snus,mini,6.2,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-mini-vit-portionssnus
+Kapten,Vit Mint,snus,original,11.2,mint,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-mint-portionssnus
+Kapten,Vit Mint X-Stark,snus,original,15.5,mint,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-mint-extra-stark-portionssnus
+Kapten,Vit Salmiak X-Stark,snus,original,15.5,licorice,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-salmiak-extra-stark-portionssnus
+Kapten,Vit Stark,snus,original,13.5,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-stark-portionssnus
+Kapten,Vit X-Stark,snus,original,15.5,tobacco,,,,yes,https://www.snusbolaget.se/kapten/kapten-vit-extra-stark-portionssnus
+Knox,Karaktär Blue Stark White,snus,original,12.22,other,,,,yes,https://www.snusbolaget.se/knox/knox-karaktar-blue-stark-white-portion
+Knox,Karaktär Blue White,snus,original,10.5,other,,,,yes,https://www.snusbolaget.se/knox/knox-karaktar-blue-white
+Knox,Karaktär Green White,snus,original,10.5,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-karaktar-green-white
+Knox,Karaktär Red White,snus,original,10.5,berry,,,,yes,https://www.snusbolaget.se/knox/knox-karaktar-red-white
+Knox,Karaktär Yellow White,snus,original,10.5,berry,,,,yes,https://www.snusbolaget.se/knox/knox-karaktar-yellow-white
+Knox,Portion,snus,original,12,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-portion
+Knox,Stark Portion,snus,original,14.4,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-stark-portion
+Knox,Stark White,snus,original,13,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-white-stark-portion
+Knox,Ultra Stark White,snus,original,19.2,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-ultra-stark-white
+Knox,White,snus,original,11,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-white-portion
+Knox,Xtra Stark Portion,snus,original,17.1,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-xtra-stark-portion
+Knox,Xtra Stark White,snus,original,15,tobacco,,,,yes,https://www.snusbolaget.se/knox/knox-xtra-stark-white-portion
+Kronan,Original,snus,original,8.35,tobacco,,,,yes,https://www.snusbolaget.se/kronan/kronan-portionssnus
+Kronan,Stark Original,snus,original,14.73,tobacco,,,,yes,https://www.snusbolaget.se/kronan/kronan-stark-original-portionssnus
+Kronan,Stark Vit,snus,original,10.5,tobacco,,,,yes,https://www.snusbolaget.se/kronan/kronan-stark-vit-portionssnus
+Kronan,Vit,snus,original,6.98,tobacco,,,,yes,https://www.snusbolaget.se/kronan/kronan-vit-portionssnus
+LD,30 Original,snus,original,9,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-30-original-portion
+LD,30 Vit,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-30-vit-portion
+LD,Original,snus,original,9,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-original-portionssnus
+LD,Original Stark,snus,original,12.6,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-original-stark-portion
+LD,Salmiak,snus,original,9,licorice,,,,yes,https://www.snusbolaget.se/ld/ld-salmiak-portionsnus
+LD,Salmiak Stark,snus,original,12.6,licorice,,,,yes,https://www.snusbolaget.se/ld/ld-salmiak-stark-portionssnus
+LD,Salmiak Vit,snus,original,8,licorice,,,,yes,https://www.snusbolaget.se/ld/ld-salmiak-vit-portionssnus
+LD,Signum Bergamott Vit Portion,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-signum-bergamott-vit-portionssnus
+LD,Signum Bergamott Vit Portion Stark,snus,original,11.2,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-signum-bergamott-vit-stark-portionssnus
+LD,Vit,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-vit-portionssnus
+LD,Vit Stark,snus,original,11.2,tobacco,,,,yes,https://www.snusbolaget.se/ld/ld-original-vit-stark-portionssnus
+Lundgrens,Aftonglöd,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-aftonglod
+Lundgrens,Aftonglöd Original,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-aftonglod-original-portion
+Lundgrens,Aftonglöd Stark,snus,original,12.8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-aftonglod-stark
+Lundgrens,Becksvart,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-becksvart-limited-edition
+Lundgrens,Fjällen,snus,original,8.8,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-fjallen
+Lundgrens,Koster Stark,snus,original,12.8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-koster-stark
+Lundgrens,Lägereld,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-lagereld
+Lundgrens,Norrland,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-norrland
+Lundgrens,Norrland Stark,snus,original,15.2,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-norrland-stark
+Lundgrens,Original Portion,snus,original,7.7,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-original-portion
+Lundgrens,Österlen Slim,snus,slim,7,fruit,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-osterlen-slim
+Lundgrens,Skåne,snus,original,8.8,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-skane
+Lundgrens,Skåne Slim,snus,slim,7.7,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-skane-slim
+Lundgrens,Skåne Stark,snus,original,15.2,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-skane-stark
+Lundgrens,Skärgården,snus,original,7.3,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-skargarden
+Lundgrens,Västkusten,snus,original,8.8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-vastkusten
+Lundgrens,Vinterskog Limited Edition 2026,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-vinterskog-limited-edition-2026
+Lundgrens,Vit Portion,snus,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-vit-portion
+Lundgrens,Vit Portion Stark,snus,original,12.8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-vit-portion-stark
+M8.se,Arctic Super Strong,snus,large,19.6,mint,,,,yes,https://www.snusbolaget.se/m8se/m8-se-arctic-super-strong
+M8.se,Canadian Cherry White Portion,snus,large,11.2,berry,,,,yes,https://www.snusbolaget.se/m8se/m8-se-canadian-cherry-white-portion
+M8.se,Gotland Classic White Portion,snus,large,11.2,other,,,,yes,https://www.snusbolaget.se/m8se/m8-se-gotland-classic-white-portion
+M8.se,Major Mint White Portion,snus,large,11.2,mint,,,,yes,https://www.snusbolaget.se/m8se/m8-se-major-mint-white-portion
+M8.se,Major Wintergreen White Portion,snus,original,9.6,mint,,,,yes,https://www.snusbolaget.se/m8se/m8-se-major-wintergreen-white-portion
+M8.se,Melon White Portion,snus,large,11.2,fruit,,,,yes,https://www.snusbolaget.se/m8se/m8-se-melon-white-portion
+M8.se,West Coast Classic White Portion,snus,large,11.2,berry,,,,yes,https://www.snusbolaget.se/m8se/m8-se-west-coast-classic-white-portion
+Nick & Johnny,No.1 Crushed Ice Extra Strong,snus,original,16.5,mint,,,,yes,https://www.snusbolaget.se/nick-and-johnny/nick-and-johnny-crushed-ice-xtra-strong-portionssnus
+Nick & Johnny,No.2 Crushed Ice Extra Strong,snus,original,12,mint,,,,yes,https://www.snusbolaget.se/nick-and-johnny/nick-and-johnny-crushed-ice-xtra-strong-white-portionssnus
+Nick & Johnny,No.3 Red Hot Extra Strong,snus,original,16.5,spicy,,,,yes,https://www.snusbolaget.se/nick-and-johnny/nick-and-johnny-red-hot-xtra-strong-portionssnus
+Nick & Johnny,No.4 Americana Extra Strong,snus,original,16.5,berry,,,,yes,https://www.snusbolaget.se/nick-and-johnny/nick-and-johnny-americana-xtra-strong-portionssnus
+Odens,Cold Dry Extreme White Portion,snus,original,17.6,mint,,,,yes,https://www.snusbolaget.se/odens/odens-cold-dry-extreme-white-portionssnus
+Odens,Cold Dry Extreme White Slim,snus,slim,14.3,mint,,,,yes,https://www.snusbolaget.se/odens/odens-cold-slim-extreme-white-dry-portionssnus
+Odens,Cold Extreme White Portion,snus,original,22,mint,,,,yes,https://www.snusbolaget.se/odens/odens-cold-extreme-white-portion
+Odens,Extra Stark Portion,snus,original,18,tobacco,,,,yes,https://www.snusbolaget.se/odens/odens-extra-stark-portionssnus
+Odens,Lakrits Extreme Portion,snus,original,19.8,licorice,,,,yes,https://www.snusbolaget.se/odens/odens-lakrits-extreme-portionssnus
+Odens,Lakrits Portion,snus,original,9,licorice,,,,yes,https://www.snusbolaget.se/odens/odens-lakrits-portionssnus
+Odens,No3 Extreme Portion,snus,original,22,tobacco,,,,yes,https://www.snusbolaget.se/odens/odens-no3-extreme-portionssnus
+Odens,Original Portion,snus,original,9,tobacco,,,,yes,https://www.snusbolaget.se/odens/odens-original-portionssnus
+ONE,Blå White Portion,snus,original,13,other,,,,yes,https://www.snusbolaget.se/one/one-bla-white-portion
+ONE,Grå White Portion,snus,original,13,tobacco,,,,yes,https://www.snusbolaget.se/one/one-gra-white-portion
+ONE,Röd White Portion,snus,original,13,berry,,,,yes,https://www.snusbolaget.se/one/one-rod-white-portion
+ONE,Svart Original Portion,snus,original,11.7,tobacco,,,,yes,https://www.snusbolaget.se/one/one-svart-original-portion
+ONE,Vit Portion,snus,original,13,tobacco,,,,yes,https://www.snusbolaget.se/one/one-vit-portion
+Siberia,80°C Brown Power Portion,snus,original,43,mint,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-degrees-brown-portionssnus
+Siberia,80°C Extremely Strong White Dry Mini Portion,snus,mini,19.4,mint,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-white-dry-mini-portion
+Siberia,80°C Extremely Strong White Dry Portion,snus,original,34.4,mint,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-degrees-white-dry-portion
+Siberia,80°C Extremely Strong White Dry Slim Portion,snus,slim,27.95,mint,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-degrees-white-dry-slim-portionssnus
+Siberia,80°C X-tremely Black Portion,snus,original,43,tobacco,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-degrees-x-tremely-black-portion
+Siberia,80°C X-tremely Black White Dry Portion,snus,original,34.4,tobacco,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-black-white-dry-portion
+Skruf,Fresh No.02 Slim White Mint Medium,snus,slim,9.68,mint,,,,yes,https://www.snusbolaget.se/skruf/skruf-fresh-no-2-mint-medium
+Skruf,Fresh No.19 White Tranbär Medium,snus,original,10.8,berry,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-19-tranbar-medium
+Skruf,No.22 White Medium,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-22-white-medium
+Skruf,No.23 White Strong,snus,original,12.6,tobacco,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-23-white-strong
+Skruf,No.24 White Xtra,snus,original,15.3,tobacco,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-24-white-xtra-strong
+Skruf,No.28 Portion Strong,snus,original,14.4,tobacco,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-28-portion-strong
+Skruf,No.29 Portion Xtra,snus,original,17.1,tobacco,,,,yes,https://www.snusbolaget.se/skruf/skruf-no-29-portion-xtra-strong
+Smålands Brukssnus,Portion,snus,original,9.88,tobacco,,,,yes,https://www.snusbolaget.se/smalands-brukssnus/smalands-brukssnus-portion
+Smålands Brukssnus,Vit,snus,original,8.4,tobacco,,,,yes,https://www.snusbolaget.se/smalands-brukssnus/smalands-brukssnus-vit-portion
+Small Batch,No.47 Glögg White Portion,snus,original,8,spicy,,,,yes,https://www.snusbolaget.se/small-batch/small-batch-no-47-glogg-white-portion
+Small Batch,No.52 Lava Lime Slim Vit,snus,slim,8.8,spicy,,,,yes,https://www.snusbolaget.se/small-batch/small-batch-no-52-lava-lime-slim-vit
+Small Batch,No.52 Lava Lime Vit Portion,snus,original,8,spicy,,,,yes,https://www.snusbolaget.se/small-batch/small-batch-no-52-lava-lime-vit-portion
+Small Batch,No.53 Saffran Vit Portion,snus,large,8,spicy,,,,yes,https://www.snusbolaget.se/small-batch/small-batch-no-53-saffran-vit-portion
+Tre Ankare,White Portion,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/tre-ankare/tre-ankare-white-portion
+Vårgårda,Bär Vit Portion,snus,original,9,berry,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-bar-vit-portion
+Vårgårda,Bärstig Vit Portion,snus,original,9,berry,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-barstig-vit-portion
+Vårgårda,Gryning Vit Portion,snus,original,9,fruit,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-gryning-vit-portion
+Vårgårda,Klassisk Vit Portion,snus,original,12.6,tobacco,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-klassisk-vit-portion
+Vårgårda,Rustik Vit Portion,snus,original,7.2,tobacco,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-rustik-vit-portion
+Vårgårda,Skog Stark Vit Portion,snus,original,12.6,tobacco,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-skog-stark-vit-portion
+Vårgårda,Skog Vit Portion,snus,original,9,other,,,,yes,https://www.snusbolaget.se/vargarda/vargarda-skog-vit-portion
+XR,Apple Slim White,snus,slim,6.9,fruit,,,,yes,https://www.snusbolaget.se/xr/xr-apple-slim-white
+XR,Catch Mint Slim White Portionssnus,snus,slim,7.2,mint,,,,yes,https://www.snusbolaget.se/xr/xr-catch-mint-slim-white-portionssnus
+XR,General Slim Original Portionssnus,snus,slim,8.55,tobacco,,,,yes,https://www.snusbolaget.se/xr/xr-general-slim-original-portionssnus
+XR,General Slim White Portionssnus,snus,slim,6.8,tobacco,,,,yes,https://www.snusbolaget.se/xr/xr-general-slim-white-portionssnus
+XR,General Strong Slim White Portion,snus,slim,10.8,tobacco,,,,yes,https://www.snusbolaget.se/xr/xr-general-strong-slim-white-portion
+XR,Göteborgs Rapé Slim White Portionssnus,snus,slim,6.8,other,,,,yes,https://www.snusbolaget.se/xr/xr-goteborgs-rape-slim-white-portionssnus
+XR,Göteborgs Rapé Strong Slim White Portionssnus,snus,slim,10.8,other,,,,yes,https://www.snusbolaget.se/xr/xr-goteborgs-rape-strong-slim-white-portionssnus
+XR,Stone Fruit Slim White Strong,snus,slim,11.2,fruit,,,,yes,https://www.snusbolaget.se/xr/xr-stone-fruit-slim-white-strong
+77,Apple & Mint,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-apple-mint
+77,Black Currant Ice,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-black-currant-ice-3
+77,Blueberry Vanilla Banana,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-blueberry-vanilla-banana-3
+77,Bubbly Blizz,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-bubbly-blizz-3
+77,Bubbly Blizz Mini,nicotine,mini,4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-bubbly-blizz-mini-4mg
+77,Cola & Cherry,nicotine,slim,10.4,other,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-cola-cherry
+77,Cola & Vanilla,nicotine,slim,10.4,other,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-cola-vanilla
+77,Forest Fruits,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-forest-fruits
+77,Freeze Mint,nicotine,slim,10.4,mint,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-freeze-mint
+77,Fresh Mint,nicotine,slim,10.4,mint,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-fresh-mint-10-4mg
+77,Grape Ice,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-grape-ice-10-4mg
+77,Peach & Mint,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-peach-mint
+77,Peppermint,nicotine,slim,10.4,mint,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-peppermint
+77,Pink Punch,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-pink-punch-3
+77,Pink Punch Mini,nicotine,mini,4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-pink-punch-mini-4mg
+77,Raspberry & Vanilla,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-raspberry-vanilla
+77,Raspberry Ice,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-raspberry-ice
+77,Sour Bliss,nicotine,slim,10.4,other,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-sour-bliss
+77,Strawberry,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-strawberry
+77,VB Edition Arctic Berry,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-vb-edition-arctic-berry
+77,VB Edition Spearmint,nicotine,slim,10.4,mint,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-vb-edition-spearmint
+77,Watermelon Ice,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-nicotine-pouches-watermelon-ice
+77,Watermelon Ice Snusbolaget Edition,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/77-nicotine-pouches/77-watermelon-ice-snusbolaget-edition
+Ace,Cool Mint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ace/ace-cool-mint
+Ace,Cool Mint Low,nicotine,slim,3.9,mint,,,,yes,https://www.snusbolaget.se/ace/ace-superwhite-cool-mint
+Ace,Eucalyptus,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ace/ace-eucalyptus
+Ace,Spearmint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ace/ace-spearmint
+Ace,X Black Raspberry Chili,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/ace/ace-x-black-raspberry-chili-strong
+Ace,X Cool Mint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/ace/ace-x-cool-mint-strong
+Ace,X Cosmic Cool Mint,nicotine,original,11.5,mint,,,,yes,https://www.snusbolaget.se/ace/ace-superwhite-x-cosmic-cool-mint-extra-strong
+Ace,X Guarana Chili Boost,nicotine,slim,8,spicy,,,,yes,https://www.snusbolaget.se/ace/ace-x-guarana-chili-boost-strong
+Après,Limoncello Di Capri Limited Edition,nicotine,slim,5.5,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-limoncello-di-capri-limited-edition
+Après,No.1 Menthol Extra Strong,nicotine,slim,8.3,mint,,,,yes,https://www.snusbolaget.se/apres/apres-menthol-extra-strong
+Après,No.1 Menthol Hypèr Strong,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/apres/apres-menthol-hyper-strong
+Après,No.10 Tangerine Spritz,nicotine,slim,4.4,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-tangerine-spritz
+Après,No.10 Tangerine Spritz Extra Strong,nicotine,slim,8.3,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-tangerine-spritz-extra-strong
+Après,No.10 Tangerine Spritz Hypèr Strong,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-tangerine-spritz-hyper-strong
+Après,No.11 Bananas,nicotine,slim,4.4,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-bananas
+Après,No.11 Bananas Hypèr Strong,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-bananas-hyper-strong
+Après,No.11 Bananas Mini,nicotine,mini,3.2,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-bananas-mini
+Après,No.11 Julmust Limited Edition,nicotine,slim,4.4,other,,,,yes,https://www.snusbolaget.se/apres/apres-julmust-limited-edition
+Après,No.12 Blueberry,nicotine,slim,4.4,berry,,,,yes,https://www.snusbolaget.se/apres/apres-blueberry
+Après,No.12 Blueberry Hypèr Strong,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/apres/apres-blueberry-hyper-strong
+Après,No.12 Blueberry Mini,nicotine,mini,3.2,berry,,,,yes,https://www.snusbolaget.se/apres/apres-blueberry-mini
+Après,No.13 Mochaccino,nicotine,slim,4.4,coffee,,,,yes,https://www.snusbolaget.se/apres/apres-mochaccino
+Après,No.13 Mochaccino Hypèr Strong,nicotine,slim,11,coffee,,,,yes,https://www.snusbolaget.se/apres/apres-mochaccino-hyper-strong
+Après,No.13 Mochaccino Mini,nicotine,mini,3.2,coffee,,,,yes,https://www.snusbolaget.se/apres/apres-mochaccino-mini
+Après,No.14 Ski Limited Edition,nicotine,slim,4.4,berry,,,,yes,https://www.snusbolaget.se/apres/apres-no-14-ski-limited-edition
+Après,No.15 Hugo Spritz,nicotine,slim,4.4,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-15-hugo-spritz-normal
+Après,No.15 Hugo Spritz Hypèr Strong,nicotine,slim,11,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-15-hugo-spritz-hyper-strong
+Après,No.15 Hugo Spritz Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-15-hugo-spritz-mini
+Après,No.16 Pink Spritz,nicotine,slim,4.4,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-16-pink-spritz-normal
+Après,No.16 Pink Spritz Hyper Strong,nicotine,slim,11,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-16-pink-spritz-hyper-strong
+Après,No.16 Pink Spritz Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-16-pink-spritz-mini
+Après,No.17 Mint Wasabi,nicotine,slim,5.5,mint,,,,yes,https://www.snusbolaget.se/apres/apres-no-17-mint-wasabi-limited-import
+Après,No.2 Mint,nicotine,slim,4.4,mint,,,,yes,https://www.snusbolaget.se/apres/apres-mint
+Après,No.2 Mint Mini,nicotine,mini,3.2,mint,,,,yes,https://www.snusbolaget.se/apres/apres-mint-mini
+Après,No.3 Lemon Curd,nicotine,slim,4.4,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-lemon-curd
+Après,No.3 Lemon Curd Extra Strong,nicotine,slim,8.3,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-lemon-curd-extra-strong
+Après,No.3 Lemon Curd Hypèr Strong,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-lemon-curd-hyper-strong
+Après,No.4 Cola,nicotine,slim,4.4,other,,,,yes,https://www.snusbolaget.se/apres/apres-cola
+Après,No.4 Cola Extra Strong,nicotine,slim,8.3,other,,,,yes,https://www.snusbolaget.se/apres/apres-cola-extra-strong
+Après,No.4 Cola Hypèr Strong,nicotine,slim,11,other,,,,yes,https://www.snusbolaget.se/apres/apres-cola-hyper-strong
+Après,No.4 Cola Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/apres/apres-cola-mini
+Après,No.5 Ice Tea Peach,nicotine,slim,4.4,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-ice-tea-peach
+Après,No.5 Ice Tea Peach Extra Strong,nicotine,slim,8.3,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-ice-tea-peach-extra-strong
+Après,No.5 Ice Tea Peach Hypèr Strong,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-ice-tea-peach-hyper-strong
+Après,No.5 Ice Tea Peach Mini,nicotine,mini,3.2,fruit,,,,yes,https://www.snusbolaget.se/apres/apres-ice-tea-peach-mini
+Après,No.7 Very Berry,nicotine,slim,4.4,berry,,,,yes,https://www.snusbolaget.se/apres/apres-very-berry
+Après,No.8 Raspberry Liqorice,nicotine,slim,4.4,licorice,,,,yes,https://www.snusbolaget.se/apres/apres-raspberry-liqorice
+Après,No.8 Raspberry Liqorice Extra Strong,nicotine,slim,8.3,licorice,,,,yes,https://www.snusbolaget.se/apres/apres-raspberry-liqorice-extra-strong
+Après,No.8 Raspberry Liqorice Hypèr Strong,nicotine,slim,11,licorice,,,,yes,https://www.snusbolaget.se/apres/apres-raspberry-liqorice-hyper-strong
+Après,No.8 Raspberry Liqorice Mini,nicotine,mini,3.2,licorice,,,,yes,https://www.snusbolaget.se/apres/apres-raspberry-liqorice-mini
+Après,No.9 Cactus Lime,nicotine,slim,4.4,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-cactus-lime
+Après,No.9 Cactus Lime Extra Strong,nicotine,slim,8.3,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-cactus-lime-extra-strong
+Après,No.9 Cactus Lime Hypèr Strong,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/apres/apres-cactus-lime-hyper-strong
+ART,Cappuccino,nicotine,slim,9,coffee,,,,yes,https://www.snusbolaget.se/art/art-cappuccino
+ART,Licorice Raspberry,nicotine,slim,9,licorice,,,,yes,https://www.snusbolaget.se/art/art-licorice-raspberry
+ART,Peppermint,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/art/art-peppermint
+Avant,Caffè Mocha,nicotine,slim,7.8,coffee,,,,yes,https://www.snusbolaget.se/avant/avant-caffe-mocha
+Avant,Cool Ice Tea Strong,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/avant/avant-cool-ice-tea-strong
+Avant,Cool Iced Apple Strong,nicotine,slim,10.4,fruit,,,,yes,https://www.snusbolaget.se/avant/avant-cool-iced-apple-strong
+Avant,Cool Mint Extra Strong,nicotine,slim,13,mint,,,,yes,https://www.snusbolaget.se/avant/avant-cool-mint-extra-strong
+Avant,Frozen Berries Strong,nicotine,slim,10.4,berry,,,,yes,https://www.snusbolaget.se/avant/avant-frozen-berries-strong
+Avant,Ice Tea,nicotine,slim,7.8,fruit,,,,yes,https://www.snusbolaget.se/avant/avant-ice-tea
+Avant,Limoncello,nicotine,slim,7.8,citrus,,,,yes,https://www.snusbolaget.se/avant/avant-limoncello
+Avant,Menthol,nicotine,slim,7.8,mint,,,,yes,https://www.snusbolaget.se/avant/avant-menthol
+Avant,Original,nicotine,slim,7.8,tobacco,,,,yes,https://www.snusbolaget.se/avant/avant-original
+Avant,Raspberry Liqorice,nicotine,slim,7.8,licorice,,,,yes,https://www.snusbolaget.se/avant/avant-raspberry-liqorice
+Avant,Tropical Banana,nicotine,slim,7.8,fruit,,,,yes,https://www.snusbolaget.se/avant/avant-tropical-banana
+Chainpop,Almond & Vanilla,nicotine,slim,9,other,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-almond-vanilla-s3
+Chainpop,Apple & Cinnamon,nicotine,slim,9,spicy,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-apple-cinnamon-9mg
+Chainpop,Blackberry & Pepper,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-blackberry-pepper-9mg
+Chainpop,Cherry & Chili,nicotine,slim,9,spicy,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-cherry-chili-s3
+Chainpop,Mango & Habanero,nicotine,slim,9,spicy,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-mango-habanero-9mg
+Chainpop,Mint & Mellow,nicotine,slim,5,mint,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-mint-mellow-5mg
+Chainpop,Peach & Honey,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-peach-honey-s3
+Chainpop,Peppermint & Ice,nicotine,slim,9.7,mint,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-peppermint-ice-s4
+Chainpop,Pineapple & Passion,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-pineapple-passion-9mg
+Chainpop,Pomegranate & Melon,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-pomegranate-melon-9mg
+Chainpop,Raspberry & Lemon,nicotine,slim,5,citrus,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-raspberry-lemon-s2
+Chainpop,Strawberry & Basil,nicotine,slim,5,berry,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-strawberry-basil-5mg
+Chainpop,Violet & Cactus,nicotine,slim,5,licorice,,,,yes,https://www.snusbolaget.se/chainpop/chainpop-violet-cactus-s2
+COCO,Blue Razz,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/coco/coco-blue-razz-slim-strong
+COCO,Clean Peach,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/coco/coco-clean-peach-slim-strong
+COCO,Mighty Colada,nicotine,slim,9.4,fruit,,,,yes,https://www.snusbolaget.se/coco/coco-mighty-colada-slim-extra-strong
+COCO,Mighty Fresh,nicotine,slim,9.4,mint,,,,yes,https://www.snusbolaget.se/coco/coco-mighty-fresh-slim-extra-strong
+COCO,Mighty Lemonade,nicotine,slim,9.4,citrus,,,,yes,https://www.snusbolaget.se/coco/coco-mighty-lemonade-slim-extra-strong
+COCO,Mighty Mango,nicotine,slim,9.4,fruit,,,,yes,https://www.snusbolaget.se/coco/coco-mighty-mango-slim-extra-strong
+COCO,Tropical Mango,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/coco/coco-tropical-mango-slim-strong
+DUNC,Big Caramel,nicotine,large,12,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-big-caramel-extra-strong
+DUNC,Big Cola,nicotine,large,16,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-big-cola-extra-strong
+DUNC,Big Hot Passion,nicotine,large,12,fruit,,,,yes,https://www.snusbolaget.se/dunc/dunc-big-hot-passion-extra-strong
+DUNC,Big Ice,nicotine,large,16,mint,,,,yes,https://www.snusbolaget.se/dunc/dunc-big-ice-extra-strong
+DUNC,Big Power,nicotine,large,16,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-big-power-extra-strong
+DUNC,Caramel,nicotine,slim,4,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-caramel-slim
+DUNC,Caramel Strong,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-caramel-slim-strong
+DUNC,Cola,nicotine,slim,4,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-cola-slim
+DUNC,Cola Strong,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-cola-slim-strong
+DUNC,Hot Passion,nicotine,slim,4,fruit,,,,yes,https://www.snusbolaget.se/dunc/dunc-hot-passion-slim
+DUNC,Hot Passion Strong,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/dunc/dunc-hot-passion-slim-strong
+DUNC,Ice,nicotine,slim,4,mint,,,,yes,https://www.snusbolaget.se/dunc/dunc-ice-slim
+DUNC,Ice Strong,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/dunc/dunc-ice-slim-strong
+DUNC,Power,nicotine,slim,4,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-power-slim
+DUNC,Power Strong,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/dunc/dunc-power-slim-strong
+edel,Berry,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/edel/edel-berry
+edel,Berry Ice,nicotine,slim,12,berry,,,,yes,https://www.snusbolaget.se/edel/edel-berry-ice-extra-strong
+edel,Citrus,nicotine,slim,9,citrus,,,,yes,https://www.snusbolaget.se/edel/edel-citrus-strong
+edel,Cold,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/edel/edel-cold-extra-strong
+edel,Foreverice,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/edel/edel-foreverice-extra-strong
+edel,Melon,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/edel/edel-melon-strong
+edel,Mint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/edel/edel-mint
+edel,Onyx,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/edel/edel-onyx-extra-strong
+FIX,Blueberry Ice,nicotine,slim,11.5,berry,,,,yes,https://www.snusbolaget.se/fix/fix-blueberry-ice-5
+FIX,Chai Latte,nicotine,slim,8.4,other,,,,yes,https://www.snusbolaget.se/fix/fix-chai-latte-3
+FIX,Cherry Blossom,nicotine,slim,11.5,berry,,,,yes,https://www.snusbolaget.se/fix/fix-cherry-blossom-5
+FIX,Peach Rhubarb,nicotine,slim,5.6,fruit,,,,yes,https://www.snusbolaget.se/fix/fix-peach-rhubarb-2
+FIX,Peppermint,nicotine,slim,11.2,mint,,,,yes,https://www.snusbolaget.se/fix/fix-peppermint-s4
+FIX,Pineapple Rum Coconut,nicotine,slim,9.8,fruit,,,,yes,https://www.snusbolaget.se/fix/fix-pineapple-rum-coconut-4
+FIX,Spearmint,nicotine,slim,8.4,mint,,,,yes,https://www.snusbolaget.se/fix/fix-spearmint-s3
+FIX,Strawberry Kiwi,nicotine,slim,9.8,berry,,,,yes,https://www.snusbolaget.se/fix/fix-strawberry-kiwi-4
+FIX,Sweet Mint Lemon,nicotine,slim,5.6,mint,,,,yes,https://www.snusbolaget.se/fix/fix-sweet-mint-lemon-2
+FIX,Watermelon Ice,nicotine,slim,11.5,fruit,,,,yes,https://www.snusbolaget.se/fix/fix-watermelon-ice-5
+FUMi,Blackcurrant,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-blackcurrant
+FUMi,Blackcurrant,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-blackcurrant-strong
+FUMi,Blueberry Mint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-minty-blueberry-strong
+FUMi,Chilled Cherry,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-chilled-cherry-regular
+FUMi,Chilled Cherry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-chilled-cherry-strong
+FUMi,Dark Spice,nicotine,slim,4,spicy,,,,yes,https://www.snusbolaget.se/fumi/fumi-zingy-ginger
+FUMi,Dark Spice,nicotine,slim,8,spicy,,,,yes,https://www.snusbolaget.se/fumi/fumi-zingy-ginger-strong
+FUMi,Fiery Lime,nicotine,slim,8,citrus,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-lime-8mg
+FUMi,Fiery Lime,nicotine,slim,15,citrus,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-lime-15mg
+FUMi,Fiery Mango,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-mango-strong
+FUMi,Fiery Mint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-mint-8mg
+FUMi,Fiery Mint,nicotine,slim,15,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-mint-15mg
+FUMi,Fiery Peach,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-peach-8mg
+FUMi,Fiery Peach,nicotine,slim,15,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-fiery-peach-15mg
+FUMi,Freezy Mint,nicotine,slim,4,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-freezy-mint
+FUMi,Freezy Mint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-freezy-mint-extra-strong
+FUMi,Freezy Mint Mini,nicotine,mini,4,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-freezy-mint-mini-regular
+FUMi,Freezy Mint Ultra Strong,nicotine,slim,15,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-freezy-mint-ultra-strong
+FUMi,Frosty Lingonberry Limited Edition,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-frosty-lingonberry-8mg-limited-edition
+FUMi,Green Apple,nicotine,slim,4,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-green-apple-4mg
+FUMi,Green Apple,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-tangy-apple-strong
+FUMi,Prickly Pear Strong,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-prickly-pear-strong
+FUMi,Salty Raspberry,nicotine,slim,4,licorice,,,,yes,https://www.snusbolaget.se/fumi/fumi-salty-raspberry
+FUMi,Salty Raspberry,nicotine,slim,8,licorice,,,,yes,https://www.snusbolaget.se/fumi/fumi-salty-raspberry-strong
+FUMi,Salty Raspberry Mini,nicotine,mini,4,licorice,,,,yes,https://www.snusbolaget.se/fumi/fumi-salty-raspberry-mini-regular
+FUMi,Salty Violet,nicotine,slim,4,licorice,,,,yes,https://www.snusbolaget.se/fumi/fumi-salty-violet
+FUMi,Salty Violet,nicotine,slim,8,licorice,,,,yes,https://www.snusbolaget.se/fumi/fumi-salty-violet-strong
+FUMi,Spearmint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-spearmint-strong
+FUMi,Spearmint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-spearmint-extra-strong
+FUMi,Spearmint Mini,nicotine,mini,4,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-spearmint-mini-regular
+FUMi,Spearmint Ultra Strong,nicotine,slim,15,mint,,,,yes,https://www.snusbolaget.se/fumi/fumi-spearmint-ultra-strong
+FUMi,Strawberry,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-tangy-strawberry
+FUMi,Strawberry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-tangy-strawberry-strong
+FUMi,Strawberry Mini,nicotine,mini,4,berry,,,,yes,https://www.snusbolaget.se/fumi/fumi-strawberry-mini-regular
+FUMi,Watermelon Mint,nicotine,slim,4,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-watermelon-mint-regular
+FUMi,Watermelon Mint,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-watermelon-mint-strong
+FUMi,Watermelon Mint Mini,nicotine,mini,4,fruit,,,,yes,https://www.snusbolaget.se/fumi/fumi-watermelon-mint-mini-regular
+Greatest,Arctic Strong,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/greatest/greatest-arctic-edition
+Greatest,Cold Dry Berries Strong,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/greatest/greatest-cold-dry-berries-strong-10mg
+Greatest,Cold Dry Easy,nicotine,slim,4,mint,,,,yes,https://www.snusbolaget.se/greatest/greatest-cold-dry-easy-4mg
+Greatest,Cold Dry Intense,nicotine,slim,11.6,mint,,,,yes,https://www.snusbolaget.se/greatest/greatest-cold-dry-slim-16mg
+Greatest,Cold Dry Intense XL,nicotine,large,13.28,mint,,,,yes,https://www.snusbolaget.se/greatest/greatest-cold-dry-xl
+Greatest,Cold Dry Strong,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/greatest/greatest-cold-dry-slim-8mg
+Greatest,Lemonade Strong,nicotine,slim,10,citrus,,,,yes,https://www.snusbolaget.se/greatest/greatest-lemonade-edition
+Greatest,Smooth Mango,nicotine,slim,11.6,fruit,,,,yes,https://www.snusbolaget.se/greatest/greatest-smooth-mango-10mg
+Helwit,Acai,nicotine,slim,3.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-acai-slim
+Helwit,Apelsin Limited Edition,nicotine,slim,4.5,citrus,,,,yes,https://www.snusbolaget.se/helwit/helwit-apelsin-limited-edition-3
+Helwit,Banana,nicotine,slim,3.5,fruit,,,,yes,https://www.snusbolaget.se/helwit/helwit-banana-slim
+Helwit,Banana Extra Strong,nicotine,slim,7.5,fruit,,,,yes,https://www.snusbolaget.se/helwit/helwit-banana-extra-strong
+Helwit,Blueberry,nicotine,slim,4.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-blueberry-slim
+Helwit,Blueberry Extra Strong,nicotine,slim,7.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-blueberry-extra-strong
+Helwit,Cherry,nicotine,slim,4.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-cherry-slim
+Helwit,Cola,nicotine,slim,3.5,other,,,,yes,https://www.snusbolaget.se/helwit/helwit-cola-slim
+Helwit,Cola Extra Strong,nicotine,slim,7.5,other,,,,yes,https://www.snusbolaget.se/helwit/helwit-cola-extra-strong
+Helwit,Elderflower Limited Edition,nicotine,slim,2,other,,,,yes,https://www.snusbolaget.se/helwit/helwit-elderflower-1
+Helwit,Ginger Blood Orange Limited Edition,nicotine,slim,6,citrus,,,,yes,https://www.snusbolaget.se/helwit/helwit-ginger-blood-orange-4
+Helwit,Hjortron Limited Edition,nicotine,slim,3.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-hjortron-3-5mg-limited-edition
+Helwit,Liquorice,nicotine,slim,6,licorice,,,,yes,https://www.snusbolaget.se/helwit/helwit-salmiak-slim
+Helwit,Matcha Limited Edition,nicotine,slim,3.5,other,,,,yes,https://www.snusbolaget.se/helwit/helwit-matcha-2
+Helwit,Mint,nicotine,slim,3.5,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-mint-slim
+Helwit,Mint Extra Strong,nicotine,slim,7.5,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-mint-extra-strong
+Helwit,Mocha,nicotine,slim,4.5,coffee,,,,yes,https://www.snusbolaget.se/helwit/helwit-mocha-slim
+Helwit,Mocha Extra Strong,nicotine,slim,7.5,coffee,,,,yes,https://www.snusbolaget.se/helwit/helwit-mocha-extra-strong
+Helwit,Mocha Mint,nicotine,slim,2,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-mocha-mint-2mg
+Helwit,Mocha Mint Extra Strong,nicotine,slim,7.5,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-mocha-mint-extra-strong-7-5mg
+Helwit,Orange,nicotine,slim,4.5,citrus,,,,yes,https://www.snusbolaget.se/helwit/helwit-orange-slim
+Helwit,Peppermint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-menthol-slim
+Helwit,Pineapple Coconut Limited Edition,nicotine,slim,3.5,fruit,,,,yes,https://www.snusbolaget.se/helwit/helwit-pineapple-coconut-2
+Helwit,Raspberry Liquorice,nicotine,slim,3.5,licorice,,,,yes,https://www.snusbolaget.se/helwit/helwit-raspberry-liquorice-slim
+Helwit,Saffran Limited Edition,nicotine,slim,3.5,spicy,,,,yes,https://www.snusbolaget.se/helwit/helwit-saffran-limited-edition
+Helwit,Strawberry,nicotine,slim,4.5,berry,,,,yes,https://www.snusbolaget.se/helwit/helwit-strawberry-slim
+Helwit,Sweet Mint,nicotine,slim,4.5,mint,,,,yes,https://www.snusbolaget.se/helwit/helwit-sweet-mint-4-5mg
+Helwit,Violet,nicotine,slim,3.5,other,,,,yes,https://www.snusbolaget.se/helwit/helwit-violet-slim
+Helwit,Watermelon,nicotine,slim,3.5,fruit,,,,yes,https://www.snusbolaget.se/helwit/helwit-watermelon-slim
+HIT,Apelsin,nicotine,slim,15,citrus,,,,yes,https://www.snusbolaget.se/hit/hit-apelsin-slim-extra-strong
+HIT,Blackberry,nicotine,slim,15,berry,,,,yes,https://www.snusbolaget.se/hit/hit-blackberry-slim-extra-strong
+HIT,Blueberry,nicotine,slim,15,berry,,,,yes,https://www.snusbolaget.se/hit/hit-blueberry-slim-extra-strong
+IPOUCH,Arctic Mint,nicotine,slim,7.21,mint,,,,yes,https://www.snusbolaget.se/ipouch/ipouch-arctic-mint-7-2mg
+IPOUCH,Hot Spearmint,nicotine,slim,7.21,mint,,,,yes,https://www.snusbolaget.se/ipouch/ipouch-hot-spearmint-7-2mg
+IPOUCH,Juniper Fresh,nicotine,slim,7.21,spicy,,,,yes,https://www.snusbolaget.se/ipouch/ipouch-juniper-fresh-7-2mg
+IPOUCH,Tropical Twist,nicotine,slim,7.21,other,,,,yes,https://www.snusbolaget.se/ipouch/ipouch-tropical-twist-7-2mgong
+Juice Head,Arctic Mint Regular,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-arctic-mint-6mg
+Juice Head,Arctic Mint Strong,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-arctic-mint-9mg
+Juice Head,Arctic Mint Super Strong,nicotine,slim,14,mint,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-arctic-mint-14mg
+Juice Head,Blueberry Lemon Regular,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-blueberry-lemon-6mg
+Juice Head,Blueberry Lemon Strong,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-blueberry-lemon-9mg
+Juice Head,Blueberry Lemon Super Strong,nicotine,slim,14,berry,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-blueberry-lemon-14mg
+Juice Head,Peach Pineapple Regular,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-peach-pineapple-6mg
+Juice Head,Peach Pineapple Strong,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-peach-pineapple-9mg
+Juice Head,Peach Pineapple Super Strong,nicotine,slim,14,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-peach-pineapple-14mg
+Juice Head,Spicy Pineapple Regular,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-spicy-pineapple-6mg
+Juice Head,Spicy Pineapple Strong,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-spicy-pineapple-9mg
+Juice Head,Spicy Pineapple Super Strong,nicotine,slim,14,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-spicy-pineapple-14mg
+Juice Head,Watermelon Strawberry Regular,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-watermelon-strawberry-6mg
+Juice Head,Watermelon Strawberry Strong,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-watermelon-strawberry-9mg
+Juice Head,Watermelon Strawberry Super Strong,nicotine,slim,14,fruit,,,,yes,https://www.snusbolaget.se/juice-head/juice-head-watermelon-strawberry-14mg
+Kapz,Apple Mint Mini,nicotine,mini,4,fruit,,,,yes,https://www.snusbolaget.se/kapz/kapz-apple-mint-mini
+Kapz,Double Mint Mini,nicotine,mini,4,mint,,,,yes,https://www.snusbolaget.se/kapz/kapz-double-mint-mini
+Kapz,Frosty Apple Strong Mini,nicotine,mini,7.9,fruit,,,,yes,https://www.snusbolaget.se/kapz/kapz-frosty-apple-mini-strong
+Kapz,Frosty Mint Extra Strong Mini,nicotine,mini,11.86,mint,,,,yes,https://www.snusbolaget.se/kapz/kapz-frosty-mint-mini-extra-strong
+Kapz,Spicy Licorice Ice Strong Mini,nicotine,mini,7.9,licorice,,,,yes,https://www.snusbolaget.se/kapz/kapz-spicy-licorice-ice-mini-strong
+Kapz,Tropical Heat Strong Mini,nicotine,mini,7.9,fruit,,,,yes,https://www.snusbolaget.se/kapz/kapz-tropical-heat-mini-strong
+Kelly White,Cool Mint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-cool-mint-slim-strong
+Kelly White,Crispy Apple,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-crispy-apple-10mg
+Kelly White,Cucumber Mint Mini,nicotine,mini,5,mint,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-cucumber-mint-mini
+Kelly White,Hot Cherry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-hot-cherry-mini-strong
+Kelly White,Minty Grape,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-minty-grape-10mg
+Kelly White,Raspberry Lemon,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-raspberry-lemon-10mg
+Kelly White,Raspberry Lemon Mini,nicotine,mini,6,berry,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-raspberry-lemon-mini
+Kelly White,Sparkling Strawberry Mini,nicotine,mini,6,berry,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sparkling-strawberry-slim
+Kelly White,Strawberry Lime Mini,nicotine,mini,5,berry,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-strawberry-lime-mini
+Kelly White,Sweet Melon Mint Mini,nicotine,mini,6,fruit,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sweet-melon-mint-slim
+Kelly White,Sweet Peach,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sweet-peach-mini-strong
+Kelly White,Sweet Peach Mini,nicotine,mini,4,fruit,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sweet-peach-slim
+Kelly White,Sweet Peppermint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sweet-peppermint-10mg
+Kelly White,Sweet Peppermint Mini,nicotine,mini,6,mint,,,,yes,https://www.snusbolaget.se/kelly-white/kelly-white-sweet-peppermint-mini
+KLAR,Afterglow Edition Oolong Melon Mini,nicotine,mini,3.2,fruit,,,,yes,https://www.snusbolaget.se/klar/klar-afterglow-edition-oolong-melon-mini-regular
+KLAR,Afterglow Edition Oolong Melon Mini,nicotine,mini,6.4,fruit,,,,yes,https://www.snusbolaget.se/klar/klar-afterglow-edition-oolong-melon-mini-strong
+KLAR,Afterglow Edition Oolong Melon Mini,nicotine,mini,9.4,fruit,,,,yes,https://www.snusbolaget.se/klar/klar-afterglow-edition-oolong-melon-mini-extra-strong
+KLAR,BLANK Extra Strong Mini,nicotine,mini,9.4,other,,,,yes,https://www.snusbolaget.se/klar/klar-blank-mini-extra-strong
+KLAR,BLANK Regular Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/klar/klar-blank-mini
+KLAR,BLANK Strong Mini,nicotine,mini,6.4,other,,,,yes,https://www.snusbolaget.se/klar/klar-blank-mini-strong
+KLAR,Blueberry & Mint Extra Strong Mini,nicotine,mini,9.4,berry,,,,yes,https://www.snusbolaget.se/klar/klar-blueberry-mint-mini-extra-strong
+KLAR,Blueberry & Mint Regular Mini,nicotine,mini,3.2,berry,,,,yes,https://www.snusbolaget.se/klar/klar-blueberry-mint-mini-regular
+KLAR,Blueberry & Mint Strong Mini,nicotine,mini,6.4,berry,,,,yes,https://www.snusbolaget.se/klar/klar-blueberry-mint-mini-strong
+KLAR,Mint Extra Strong Mini,nicotine,mini,9.4,mint,,,,yes,https://www.snusbolaget.se/klar/klar-mint-mini-extra-strong
+KLAR,Mint Regular Mini,nicotine,mini,3,mint,,,,yes,https://www.snusbolaget.se/klar/klar-mint-mini
+KLAR,Mint Strong Mini,nicotine,mini,6,mint,,,,yes,https://www.snusbolaget.se/klar/klar-mint-mini-strong
+KLAR,Strawberry & Basil Extra Strong Mini,nicotine,mini,9.4,berry,,,,yes,https://www.snusbolaget.se/klar/klar-strawberry-basil-mini-extra-strong
+KLAR,Strawberry & Basil Regular Mini,nicotine,mini,3.2,berry,,,,yes,https://www.snusbolaget.se/klar/klar-strawberry-basil-mini-regular
+KLAR,Strawberry & Basil Strong Mini,nicotine,mini,6.4,berry,,,,yes,https://www.snusbolaget.se/klar/klar-strawberry-basil-mini-strong
+Klint,Apple Mint,nicotine,slim,11.5,fruit,,,,yes,https://www.snusbolaget.se/klint/klint-apple-mint-slim-x-strong
+Klint,Arctic Mint,nicotine,slim,11.5,mint,,,,yes,https://www.snusbolaget.se/klint/klint-arctic-mint-slim-x-strong
+Klint,Arctic Mint Max,nicotine,original,12.3,mint,,,,yes,https://www.snusbolaget.se/klint/klint-arctic-mint-max-12-3mg
+Klint,Blueberry Mini,nicotine,mini,6.4,berry,,,,yes,https://www.snusbolaget.se/klint/klint-blueberry-mini
+Klint,Breeze Mint,nicotine,slim,5.6,mint,,,,yes,https://www.snusbolaget.se/klint/klint-breeze-mint-slim
+Klint,Cola Lime,nicotine,slim,11.2,other,,,,yes,https://www.snusbolaget.se/klint/klint-cola-lime-slim-extra-strong
+Klint,Cola Lime Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/klint/klint-cola-lime-mini
+Klint,Crystal Mint,nicotine,slim,11.2,mint,,,,yes,https://www.snusbolaget.se/klint/klint-crystal-mint-11-2mg
+Klint,Easy Mint Mini,nicotine,mini,3.2,mint,,,,yes,https://www.snusbolaget.se/klint/klint-easy-mint-mini-3-2mg
+Klint,Freeze Mint,nicotine,slim,11.2,mint,,,,yes,https://www.snusbolaget.se/klint/klint-freeze-mint-slim-extra-strong
+Klint,Mint,nicotine,slim,4.2,mint,,,,yes,https://www.snusbolaget.se/klint/klint-mint-slim
+Klint,Polar Mint,nicotine,slim,8.4,mint,,,,yes,https://www.snusbolaget.se/klint/klint-polar-mint-slim-strong
+Klint,Rosé Mini Limited Edition,nicotine,mini,4.8,fruit,,,,yes,https://www.snusbolaget.se/klint/klint-rose-mini-4-8mg-limited-edition
+Klint,Salty Liquorice Mini,nicotine,mini,3.2,licorice,,,,yes,https://www.snusbolaget.se/klint/klint-salty-liquorice-mini-3-2mg
+Klint,Spearmint Mini,nicotine,mini,4.8,mint,,,,yes,https://www.snusbolaget.se/klint/klint-spearmint-mini
+Klint,Strawberry Mini,nicotine,mini,3.2,berry,,,,yes,https://www.snusbolaget.se/klint/klint-strawberry-mini
+Klint,Tropical Breeze,nicotine,slim,5.6,fruit,,,,yes,https://www.snusbolaget.se/klint/klint-tropical-breeze
+Klint,Watermelon Mini,nicotine,mini,4.8,fruit,,,,yes,https://www.snusbolaget.se/klint/klint-watermelon-mini
+KUMA,Arctic Apple Ultra Strong,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/kuma/kuma-arctic-apple-ultra-strong-11mg
+KUMA,Banana Toffee,nicotine,slim,5.5,fruit,,,,yes,https://www.snusbolaget.se/kuma/kuma-banana-toffee-5-5mg
+KUMA,Banana Toffee Ultra Strong,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/kuma/kuma-banana-toffee
+KUMA,Blood Orange,nicotine,slim,5.5,citrus,,,,yes,https://www.snusbolaget.se/kuma/kuma-blood-orange-5-5mg
+KUMA,Blood Orange Ultra Strong,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/kuma/kuma-blood-orange
+KUMA,Cherry,nicotine,slim,5.5,berry,,,,yes,https://www.snusbolaget.se/kuma/kuma-cherry-5-5mg
+KUMA,Cherry Ultra Strong,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/kuma/kuma-cherry
+KUMA,Ice Cool,nicotine,slim,5.5,mint,,,,yes,https://www.snusbolaget.se/kuma/kuma-ice-cool-5-5mg
+KUMA,Ice Cool Ultra Strong,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/kuma/kuma-ice-cool-ultra-strong
+KUMA,Wintergreen,nicotine,slim,5.5,mint,,,,yes,https://www.snusbolaget.se/kuma/kuma-wintergreen-5-5mg
+KUMA,Wintergreen Ultra Strong,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/kuma/kuma-wintergreen
+LOOP,Blackcurrant Strong,nicotine,slim,8.9,berry,,,,yes,https://www.snusbolaget.se/loop/loop-blackcurrant-strong
+LOOP,Blueberry Ice Strong,nicotine,slim,8.9,berry,,,,yes,https://www.snusbolaget.se/loop/loop-blueberry-ice-strong
+LOOP,Creamy Cappuccino Mini,nicotine,mini,6.3,coffee,,,,yes,https://www.snusbolaget.se/loop/loop-creamy-cappuccino-mini
+LOOP,Creamy Cappuccino Strong,nicotine,slim,8.9,coffee,,,,yes,https://www.snusbolaget.se/loop/loop-creamy-cappuccino-strong
+LOOP,Fresh Peppermint Hyper Strong,nicotine,slim,14.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-fresh-peppermint-hyper-strong
+LOOP,Fresh Peppermint Hyper Strong Mini,nicotine,mini,10.5,mint,,,,yes,https://www.snusbolaget.se/loop/loop-fresh-peppermint-mini-hyper-strong
+LOOP,Fresh Spearmint Hyper Strong,nicotine,slim,14.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-fresh-spearmint-hyper-strong
+LOOP,Fresh Spearmint Hyper Strong Mini,nicotine,mini,10.5,mint,,,,yes,https://www.snusbolaget.se/loop/loop-fresh-spearmint-mini-hyper-strong
+LOOP,Habanero Mint Extra Strong,nicotine,slim,11.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-habanero-mint-extra-strong
+LOOP,Habanero Mint Hyper Strong,nicotine,slim,14.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-habanero-mint-slim-hyper-strong
+LOOP,Hot Mango Strong,nicotine,slim,8.9,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-hot-mango-strong
+LOOP,Hot Peach Hyper Strong,nicotine,slim,14.8,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-hot-peach-hyper-strong
+LOOP,Hot Peach Mini,nicotine,mini,6.3,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-hot-peach-mini
+LOOP,Hot Peach Strong,nicotine,slim,8.9,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-hot-peach-strong
+LOOP,Hot Rhubarb Strong,nicotine,slim,8.9,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-hot-rhubarb-strong
+LOOP,Ice Cool Mint Hyper Strong,nicotine,slim,14.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-ice-cool-mint-hyper-strong
+LOOP,Jalapeño Lime,nicotine,slim,5.9,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-jalapeno-lime-medium
+LOOP,Jalapeño Lime Extra Strong,nicotine,slim,11.8,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-jalapeno-lime-extra-strong
+LOOP,Jalapeño Lime Hyper Strong,nicotine,slim,14.8,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-jalapeno-lime-slim-hyper-strong
+LOOP,Jalapeño Lime Mini,nicotine,mini,6.3,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-jalapeno-lime-mini
+LOOP,Jalapeño Lime Strong,nicotine,slim,8.9,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-jalapeno-lime-strong
+LOOP,Licorice Raspberry Strong,nicotine,slim,8.9,licorice,,,,yes,https://www.snusbolaget.se/loop/loop-licorice-fusion-strong
+LOOP,Pineapple Ice Strong,nicotine,slim,8.9,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-pineapple-ice-strong
+LOOP,Red Chili Melon,nicotine,slim,5.9,spicy,,,,yes,https://www.snusbolaget.se/loop/loop-red-chili-melon-medium
+LOOP,Red Chili Melon Extra Strong,nicotine,slim,11.8,spicy,,,,yes,https://www.snusbolaget.se/loop/loop-red-chili-melon-extra-strong
+LOOP,Red Chili Melon Hyper Strong,nicotine,slim,14.8,spicy,,,,yes,https://www.snusbolaget.se/loop/loop-red-chili-melon-hyper-strong
+LOOP,Red Chili Melon Mini,nicotine,mini,6.3,spicy,,,,yes,https://www.snusbolaget.se/loop/loop-red-chili-melon-mini
+LOOP,Red Chili Melon Strong,nicotine,slim,8.9,spicy,,,,yes,https://www.snusbolaget.se/loop/loop-red-chili-melon-strong
+LOOP,Sicily Spritz Strong,nicotine,slim,8.9,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-sicily-spritz-strong-8-9mg
+LOOP,Sicily Spritz Strong Summer Edition,nicotine,slim,8.9,citrus,,,,yes,https://www.snusbolaget.se/loop/loop-sicily-spritz-strong-summer-edition
+LOOP,Smooth Mint Extra Strong,nicotine,slim,11.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-extra-strong
+LOOP,Smooth Mint Hyper Strong,nicotine,slim,14.8,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-hyper-strong
+LOOP,Smooth Mint Hyper Strong Mini,nicotine,mini,11.25,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-mini-hyper-strong
+LOOP,Smooth Mint Mega Hyper Strong,nicotine,original,14.3,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-mega-hyper-strong
+LOOP,Smooth Mint Mini,nicotine,mini,6.3,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-mini
+LOOP,Smooth Mint Strong,nicotine,slim,8.9,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-strong
+LOOP,Smooth Mint Xtended Mini,nicotine,mini,7.1,mint,,,,yes,https://www.snusbolaget.se/loop/loop-smooth-mint-mini-xtended
+LOOP,Spicy Apple Hyper Strong Limited Edition,nicotine,slim,15.6,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-spicy-apple-hyper-strong-limited-edition
+LOOP,Spicy Apple Strong,nicotine,slim,8.9,fruit,,,,yes,https://www.snusbolaget.se/loop/loop-spicy-apple-strong
+LOOP,Strawberry Ice Strong,nicotine,slim,8.9,berry,,,,yes,https://www.snusbolaget.se/loop/loop-strawberry-ice-strong
+LOOP,Vintage Edition 2026,nicotine,slim,8.9,berry,,,,yes,https://www.snusbolaget.se/loop/loop-vintage-edition-2026
+LOOP,Wild Cherry Strong,nicotine,slim,8.9,berry,,,,yes,https://www.snusbolaget.se/loop/loop-wild-cherry-8-9mg
+Lundgrens,10x Rimfrost & 1x Rimfrost Riff Limited Edition Design,nicotine,original,10,mint,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-10x-rimfrost-1x-rimfrost-riff
+Lundgrens,Äng,nicotine,original,8,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-ang-all-white
+Lundgrens,Aros Dagg,nicotine,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-dagg-2
+Lundgrens,Aros Frostnatt,nicotine,original,10,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-frostnatt-10mg
+Lundgrens,Aros Skugga,nicotine,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-skugga-8mg
+Lundgrens,Aros Skugga Stark,nicotine,original,12.5,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-skugga-stark-12-5mg
+Lundgrens,Dunge,nicotine,original,8,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-dunge-all-white
+Lundgrens,Fjällskog,nicotine,original,8,berry,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-fjallskog-all-white
+Lundgrens,Höståker,nicotine,original,10,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-hostaker-all-white
+Lundgrens,Kvällsbris,nicotine,original,8,mint,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-kvallsbris-all-white
+Lundgrens,Månskära,nicotine,original,8,licorice,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-manskara-all-white
+Lundgrens,Mörk,nicotine,original,8,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-mork-all-white
+Lundgrens,Mörk Stark,nicotine,original,12.5,tobacco,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-mork-stark-all-white
+Lundgrens,Rimfrost,nicotine,original,10,mint,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-rimfrost-all-white
+Lundgrens,Tjäle,nicotine,original,6,mint,,,,yes,https://www.snusbolaget.se/lundgrens/lundgrens-all-white/lundgrens-tjale-all-white
+Lynx,Blueberry Strong,nicotine,slim,10.5,berry,,,,yes,https://www.snusbolaget.se/lynx/lynx-blueberry-strong
+Lynx,Cool Mint Extra Strong,nicotine,slim,12.3,mint,,,,yes,https://www.snusbolaget.se/lynx/lynx-cool-mint-extra-strong
+NOIS,Cool Strong,nicotine,slim,17.5,other,,,,yes,https://www.snusbolaget.se/nois/nois-cool-strong-17-5mg
+NOIS,Eucalypt,nicotine,slim,12.5,other,,,,yes,https://www.snusbolaget.se/nois/nois-eucalypt-12-5mg
+NOIS,Mango Ice,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/nois/nois-mango-ice-6mg
+NOIS,Mint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/nois/nois-mint-10mg
+NOIS,Spearmint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/nois/nois-spearmint-10mg
+Nordic Spirit,Blueberry,nicotine,slim,8.4,berry,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-blueberry-8-4mg
+Nordic Spirit,Dark Fizz,nicotine,slim,8.4,other,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-dark-fizz-8-4mg
+Nordic Spirit,Frosty Mint,nicotine,slim,10.5,mint,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-frosty-mint-10-5mg
+Nordic Spirit,Icy Peppermint,nicotine,slim,10.5,mint,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-icy-peppermint-10-5mg
+Nordic Spirit,Icy Peppermint Max,nicotine,slim,16.8,mint,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-icy-peppermint-max-16-8mg
+Nordic Spirit,Jalapeno Lime Max,nicotine,slim,16.8,citrus,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-jalapeno-lime-max-16-8mg
+Nordic Spirit,Raspberry,nicotine,slim,10.5,berry,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-raspberry-10-5mg
+Nordic Spirit,Raspberry Max,nicotine,slim,16.8,berry,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-raspberry-max-16-8mg
+Nordic Spirit,Sweet Mint,nicotine,slim,5.6,mint,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-sweet-mint-5-6mg
+Nordic Spirit,Sweet Mint,nicotine,slim,8.4,mint,,,,yes,https://www.snusbolaget.se/nordic-spirit/nordic-spirit-sweet-mint-8-4mg
+NOTO,Bergamia,nicotine,slim,8.4,other,,,,yes,https://www.snusbolaget.se/noto/noto-bergamia-3
+NOTO,Cedar,nicotine,slim,8.4,spicy,,,,yes,https://www.snusbolaget.se/noto/noto-cedar-3
+NOTO,Ginger,nicotine,slim,11.2,spicy,,,,yes,https://www.snusbolaget.se/noto/noto-ginger-4
+NOTO,Green Tea,nicotine,slim,5.6,other,,,,yes,https://www.snusbolaget.se/noto/noto-green-tea-2
+NOTO,Jasmine,nicotine,slim,5.6,other,,,,yes,https://www.snusbolaget.se/noto/noto-jasmine-2
+NOTO,Pimentón,nicotine,slim,11.2,spicy,,,,yes,https://www.snusbolaget.se/noto/noto-pimenton-4
+NOTO,Pine,nicotine,slim,8.4,spicy,,,,yes,https://www.snusbolaget.se/noto/noto-pine-3
+nued,Banana,nicotine,slim,7,fruit,,,,yes,https://www.snusbolaget.se/nued/nued-banana
+nued,Cola,nicotine,slim,7,other,,,,yes,https://www.snusbolaget.se/nued/nued-cola
+nued,Icy Mint,nicotine,slim,7,mint,,,,yes,https://www.snusbolaget.se/nued/nued-icy-mint
+nued,Lemon Lime,nicotine,slim,7,citrus,,,,yes,https://www.snusbolaget.se/nued/nued-lemon-lime
+nued,Salty Licorice,nicotine,slim,7,licorice,,,,yes,https://www.snusbolaget.se/nued/nued-salty-licorice-2
+nued,Strawberry,nicotine,slim,7,berry,,,,yes,https://www.snusbolaget.se/nued/nued-strawberry
+Siberia,80°C Ultra,nicotine,slim,16.5,mint,,,,yes,https://www.snusbolaget.se/siberia-snus/siberia-80-c-ultra-18-2mg
+Skruf,Intense No.005 Peppermint Ice,nicotine,slim,11.3,mint,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-005-peppermint-ice-s4
+Skruf,Intense No.008 Peppermint Ice,nicotine,slim,17,mint,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-008-peppermint-ice-17mg
+Skruf,Intense No.105 Spearmint Ice,nicotine,slim,11.3,mint,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-105-spearmint-ice-s4
+Skruf,Intense No.215 Strawberry Ice,nicotine,slim,11.3,berry,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-215-strawberry-ice-5
+Skruf,Intense No.217 Strawberry Ice,nicotine,slim,17,berry,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-217-strawberry-ice-17mg
+Skruf,Intense No.225 Blueberry Ice,nicotine,slim,11.3,berry,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-225-blueberry-ice-11-3mg
+Skruf,Intense No.227 Blueberry Ice,nicotine,slim,17,berry,,,,yes,https://www.snusbolaget.se/skruf-intense/skruf-intense-no-227-blueberry-ice-17mg
+Skruf,Superwhite Aloe Fresh,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-aloe-fresh
+Skruf,Superwhite Crystal Fresh,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-crystal-fresh-extra-strong
+Skruf,Superwhite No.52 Fresh Mint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-52-fresh-mint
+Skruf,Superwhite No.53 Fresh Mint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-53-fresh-mint-strong
+Skruf,Superwhite No.54 Fresh Mint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-54-fresh-mint-xtra-strong
+Skruf,Superwhite No.56 Nordic Liquorice,nicotine,slim,6,licorice,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-56-nordic-liquorice
+Skruf,Superwhite No.58 Nordic Liquorice,nicotine,slim,11.5,licorice,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-58-nordic-liquorice-xtra-strong
+Skruf,Superwhite No.60 Fresh Mint Mini,nicotine,mini,8,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-60-fresh-mint-mini-8mg
+Skruf,Superwhite No.60 Frozen Mint Xtra Superslim,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-60-frozen-mint-superslim-xtra-strong
+Skruf,Superwhite No.62 Indigo Berry,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-62-indigo-berry
+Skruf,Superwhite No.63 Purple Cassice,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-63-purple-cassice-strong
+Skruf,Superwhite No.64 Fresh Apple,nicotine,slim,12,fruit,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-64-fresh-apple-extra-strong
+Skruf,Superwhite No.67 Fresh Freeze,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-fresh-freeze-ultra-limited-edition
+Skruf,Superwhite No.71 Purple Cassice,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/skruf-super-white/skruf-superwhite-no-71-purple-cassice
+SOUL,Grand Apple Mini,nicotine,mini,3.2,fruit,,,,yes,https://www.snusbolaget.se/soul/soul-grand-apple-mini
+SOUL,Razmint Mini,nicotine,mini,6.4,mint,,,,yes,https://www.snusbolaget.se/soul/soul-razmint-mini
+SOUL,Stracciatella Mini,nicotine,mini,3.2,other,,,,yes,https://www.snusbolaget.se/soul/soul-stracciatella-mini
+SOUL,Toffee Breeze Mini,nicotine,mini,6.4,other,,,,yes,https://www.snusbolaget.se/soul/soul-toffee-breeze-mini
+SOUL,Unimint Mini,nicotine,mini,6.4,mint,,,,yes,https://www.snusbolaget.se/soul/soul-unimint-mini
+Strengbergs,Mint,nicotine,large,9,mint,,,,yes,https://www.snusbolaget.se/strengbergs/strengbergs-mint-strong
+Strengbergs,Original,nicotine,large,6.8,tobacco,,,,yes,https://www.snusbolaget.se/strengbergs/strengbergs-original
+Strengbergs,Salmiak,nicotine,large,9,licorice,,,,yes,https://www.snusbolaget.se/strengbergs/strengbergs-salmiak-strong
+Tectonic,Mint,nicotine,slim,15.7,mint,,,,yes,https://www.snusbolaget.se/tectonic/tectonic-mint-15mg
+Übbs,Berry,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-berry
+Übbs,Berry,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-berry-strong
+Übbs,Cherry,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-cherry-4mg
+Übbs,Coffee,nicotine,slim,4,coffee,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-coffee-4mg
+Übbs,Cola Ice,nicotine,slim,6,other,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-cola-ice
+Übbs,Cola Ice,nicotine,slim,11,other,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-cola-ice-strong
+Übbs,Ice Cold,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-ice-cold-6mg
+Übbs,Ice Cold,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-ice-cold-strong
+Übbs,Mango,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-mango-6mg
+Übbs,Menthol,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-menthol
+Übbs,Menthol,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-menthol-strong
+Übbs,Peach Passion,nicotine,slim,4,fruit,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-peach-passion-4mg
+Übbs,Peppermint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-peppermint
+Übbs,Peppermint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-peppermint-strong
+Übbs,Salted Caramel,nicotine,slim,6,other,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-salted-caramel
+Übbs,Salted Caramel,nicotine,slim,11,other,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-salted-caramel-strong
+Übbs,Spearmint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-spearmint
+Übbs,Spearmint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-spearmint-strong
+Übbs,Spicy Berry Regular,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-spicy-berry
+Übbs,Spicy Cherry Regular,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-spicy-cherry
+Übbs,Spicy Watermelon Strong,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-spicy-watermelon-strong
+Übbs,Watermelon,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-watermelon
+Übbs,Watermelon,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/ubbs-pouches/ubbs-watermelon-strong
+VELO,Arctic Grapefruit,nicotine,slim,6,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-arctic-grapefruit-normal
+VELO,Blue Raspberry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/velo/velo-blue-raspberry
+VELO,Blueberry Ice,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/velo/velo-blueberry-ice-8mg
+VELO,Bright Peppermint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/velo/velo-bright-peppermint
+VELO,Bright Spearmint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/velo/velo-bright-spearmint
+VELO,Bright Spearmint,nicotine,slim,14,mint,,,,yes,https://www.snusbolaget.se/velo/velo-bright-spearmint-14mg
+VELO,Bright Spearmint Mini,nicotine,mini,4,mint,,,,yes,https://www.snusbolaget.se/velo/velo-bright-spearmint-mini
+VELO,Coconut Lime,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-coconut-lime
+VELO,Crispy Peppermint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/velo/velo-crispy-peppermint
+VELO,Crispy Peppermint Mini,nicotine,mini,8,mint,,,,yes,https://www.snusbolaget.se/velo/velo-crispy-peppermint-mini
+VELO,Dark Blackcurrant,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/velo/velo-dark-blackcurrant
+VELO,Dark Cherry Mini,nicotine,mini,4,berry,,,,yes,https://www.snusbolaget.se/velo/velo-dark-cherry-mini
+VELO,Freezing Peppermint,nicotine,slim,10.9,mint,,,,yes,https://www.snusbolaget.se/velo/velo-freezing-peppermint
+VELO,Freezing Peppermint,nicotine,slim,14,mint,,,,yes,https://www.snusbolaget.se/velo/velo-freezing-peppermint-ultra-14mg
+VELO,Freezing Peppermint,nicotine,slim,17,mint,,,,yes,https://www.snusbolaget.se/velo/velo-freezing-peppermint-max-17mg
+VELO,Green Spearmint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/velo/velo-green-spearmint
+VELO,Guava Jalapeño,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-guava-jalapeno
+VELO,Guava Passionfruit,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-guava-passionfruit
+VELO,Icy Cherry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/velo/velo-icy-cherry
+VELO,Lime Flame,nicotine,slim,8,spicy,,,,yes,https://www.snusbolaget.se/velo/velo-lime-flame
+VELO,"Limited Edition Circuit Collection, Design Inspired by McLaren Racing",nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-mclaren-spicy-papaya-limited-edition
+VELO,Mango Flame,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-mango-flame
+VELO,Mango Ice,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-mango-ice-8mg
+VELO,Orange Spark,nicotine,slim,10.9,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-orange-spark
+VELO,Peppermint Storm,nicotine,slim,10.9,mint,,,,yes,https://www.snusbolaget.se/velo/velo-peppermint-storm
+VELO,Purple Grape,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-purple-grape
+VELO,Purple Grape Mini,nicotine,mini,6,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-purple-grape-mini
+VELO,Ruby Berry,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/velo/velo-ruby-berry
+VELO,Salty Liquorice,nicotine,slim,10,licorice,,,,yes,https://www.snusbolaget.se/velo/velo-salty-liquorice
+VELO,Shift Cool Peppermint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/velo/velo-shift-cool-peppermint
+VELO,Shift Hot Dragonfruit,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-shift-hot-dragonfruit
+VELO,Shift Hot Grape,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-shift-hot-grape
+VELO,Shift Hot Peach,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-shift-hot-peach
+VELO,Shift Hot Spearmint,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/velo/velo-shift-hot-spearmint
+VELO,Shift Kumquat Citron,nicotine,slim,8,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-shift-kumquat-citron-8mg
+VELO,Shift Mango Yuzu,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-shift-mango-yuzu-8mg
+VELO,Shift Pomelo Peppercorn,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-shift-pomelo-peppercorn-8mg
+VELO,Simply Spearmint Mini,nicotine,mini,4,mint,,,,yes,https://www.snusbolaget.se/velo/velo-simply-spearmint-mini
+VELO,Sour Lime,nicotine,slim,6,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-sour-lime
+VELO,Sour Lime Mini,nicotine,mini,4,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-sour-lime-mini
+VELO,Tomorrowland Limited Edition,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-tomorrowland-limited-edition-2026
+VELO,Tropical Mango,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-tropical-mango-6mg
+VELO,Tropical Mango,nicotine,slim,14,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-tropical-mango-14mg
+VELO,Wintery Watermelon Mini,nicotine,mini,6,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-wintery-watermelon-mini
+VELO,WRKS Cardamom Bread / Red Miso,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/velo/velo-wrks-cardamom-bread-red-miso
+VELO,WRKS Raspberry Lime / Strawberry Basil,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/velo/velo-wrks-raspberry-lime-strawberry-basil
+VELO,WRKS Tropical Orange / Lemongrass Ginger,nicotine,slim,8,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-wrks-tropical-orange-lemongrass-ginger
+VELO,Zesty Elderflower,nicotine,slim,10,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-zesty-elderflower
+VID,Black Orange,nicotine,slim,7.2,fruit,,,,yes,https://www.snusbolaget.se/vid/vid-black-orange
+VID,Blueberry Strong,nicotine,slim,9.6,berry,,,,yes,https://www.snusbolaget.se/vid/vid-blueberry
+VID,Coffee Caramel,nicotine,slim,7.2,coffee,,,,yes,https://www.snusbolaget.se/vid/vid-coffee-caramel-slim-strong
+VID,Coffee Caramel Strong,nicotine,slim,9.6,coffee,,,,yes,https://www.snusbolaget.se/vid/vid-coffee-caramel-slim-extra-strong
+VID,Cola Sour,nicotine,slim,7.2,other,,,,yes,https://www.snusbolaget.se/vid/vid-cola-sour-slim-strong
+VID,Cola Sour Strong,nicotine,slim,9.6,other,,,,yes,https://www.snusbolaget.se/vid/vid-cola-sour-slim-extra-strong
+VID,Cool Lemon,nicotine,slim,7.2,citrus,,,,yes,https://www.snusbolaget.se/vid/vid-cool-lemon-slim-strong
+VID,Crispy Mint Strong,nicotine,slim,9.6,mint,,,,yes,https://www.snusbolaget.se/vid/vid-crispy-mint-slim-extra-strong
+VID,Perfect Pear,nicotine,slim,7.2,fruit,,,,yes,https://www.snusbolaget.se/vid/vid-perfect-pear-slim-strong
+VID,Perfect Pear Strong,nicotine,slim,9.6,fruit,,,,yes,https://www.snusbolaget.se/vid/vid-perfect-pear-slim-extra-strong
+VID,Racing Raspberry,nicotine,slim,7.2,berry,,,,yes,https://www.snusbolaget.se/vid/vid-racing-raspberry-slim-strong
+VID,Salty Liquorice,nicotine,slim,7.2,licorice,,,,yes,https://www.snusbolaget.se/vid/vid-salty-liquorice-slim-strong
+VID,Violet Velvet,nicotine,slim,7.2,licorice,,,,yes,https://www.snusbolaget.se/vid/vid-violet-velvet-slim-strong
+VID,Watermelon,nicotine,slim,7.2,fruit,,,,yes,https://www.snusbolaget.se/vid/vid-watermelon-slim-strong
+White Fox,12mg,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/white-fox/white-fox-slim
+White Fox,Double Mint,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/white-fox/white-fox-double-mint-slim
+White Fox,Full Charge Large,nicotine,original,16,mint,,,,yes,https://www.snusbolaget.se/white-fox/white-fox-full-charge-large-extra-strong
+White Fox,Peppered Mint,nicotine,slim,12,mint,,,,yes,https://www.snusbolaget.se/white-fox/white-fox-peppered-mint-slim
+X,Berry Fresh Extra Strong,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/x-all-white/x-berry-fresh-slim-extra-strong
+X,Cold Blast Extra Strong,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/x-all-white/x-cold-blast-slim-extra-strong
+X,Cold Blast Strong,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/x-all-white/x-cold-blast-slim-strong
+X,Cosmic Blast Extra Strong,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/x-all-white/x-cosmic-blast-slim-extra-strong
+XQS,Apple Crisp,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-apple-crisp-slim-strong
+XQS,Arctic Freeze,nicotine,slim,11.2,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-arctic-freeze-slim-ultra-strong
+XQS,Berrynana Twist,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/xqs/xqs-berrynana-twist-slim-strong
+XQS,Black Cherry,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-black-cherry-slim
+XQS,Black Cherry,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-black-cherry-slim-strong
+XQS,Blueberry Mint,nicotine,slim,4,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-blueberry-mint-slim
+XQS,Blueberry Mint,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-blueberry-mint-slim-strong
+XQS,Cactus Sour,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/xqs/xqs-cactus-sour-slim-strong
+XQS,Citrus Burning,nicotine,slim,10,spicy,,,,yes,https://www.snusbolaget.se/xqs/xqs-citrus-burning-10mg
+XQS,Citrus Cooling,nicotine,slim,4,citrus,,,,yes,https://www.snusbolaget.se/xqs/xqs-citrus-cooling-slim
+XQS,Citrus Cooling,nicotine,slim,8,citrus,,,,yes,https://www.snusbolaget.se/xqs/xqs-citrus-cooling-slim-strong
+XQS,Cola Lime,nicotine,slim,8,other,,,,yes,https://www.snusbolaget.se/xqs/xqs-cola-lime-strong
+XQS,Cool Ice,nicotine,slim,9.6,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-cool-ice-slim-x-strong
+XQS,Cucumber Fizz Limited Edition,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-cucumber-fizz-10mg-limited-edition
+XQS,Dark Banana,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-dark-banana-slim-strong
+XQS,Elderflower,nicotine,slim,4,other,,,,yes,https://www.snusbolaget.se/xqs/xqs-elderflower-slim
+XQS,Fizzy Peach,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-fizzy-peach-slim-strong
+XQS,Fruzzle,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-fruzzle-slim-strong
+XQS,Hallon Lakrits,nicotine,slim,8,licorice,,,,yes,https://www.snusbolaget.se/xqs/xqs-hallon-lakrits-slim-strong
+XQS,Hallonsoda,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-hallonsoda-slim-strong
+XQS,Hot Lime,nicotine,slim,14,spicy,,,,yes,https://www.snusbolaget.se/xqs/xqs-hot-lime-14mg
+XQS,Orange Apple,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-orange-apple-slim-strong
+XQS,Orange Squeeze,nicotine,slim,8,citrus,,,,yes,https://www.snusbolaget.se/xqs/xqs-orange-squeeze-slim-strong
+XQS,Pink Lemon Fizz Limited Edition,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-pink-lemon-fizz-10mg
+XQS,Pink Lemon Fizz Limited Edition,nicotine,slim,14,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-pink-lemon-fizz-14mg-limited-edition
+XQS,Raspberry Blackcurrant,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-raspberry-blackcurrant-slim-strong
+XQS,Strawberry Kiwi,nicotine,slim,8,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-strawberry-kiwi-slim-strong
+XQS,The Menthol,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-the-menthol-11mg
+XQS,The Menthol,nicotine,slim,17,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-the-menthol-17mg
+XQS,The Peppermint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-the-peppermint-10mg
+XQS,The Spearmint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-the-spearmint-6mg
+XQS,Tropical,nicotine,slim,4,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-tropical-slim
+XQS,Tropical,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-tropical-slim-strong
+XQS,Twin Apple,nicotine,slim,8,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-twin-apple-slim-strong
+XQS,Wintergreen,nicotine,slim,4,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-wintergreen-slim
+XQS,Wintergreen,nicotine,slim,8,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-wintergreen-strong
+ZONE,No13 Sweet Mint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/zone/zone-no13-sweet-mint-strong
+ZONE,No14 Sweet Mint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/zone/zone-no15-sweet-mint-ultra-strong
+ZONE,No23 Berry Blast,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no23-berry-blast-strong
+ZONE,No24 Berry Blast,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no25-berry-blast-ultra-strong
+ZONE,No3 Cool Mint,nicotine,slim,10,mint,,,,yes,https://www.snusbolaget.se/zone/zone-no3-cool-mint-strong
+ZONE,No33 Juicy Peach,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/zone/zone-no33-juicy-peach-strong
+ZONE,No34 Juicy Peach,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/zone/zone-no35-juicy-peach-ultra-strong
+ZONE,No4 Cool Mint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/zone/zone-no5-cool-mint-ultra-strong
+ZONE,No53 Watermelon Ice,nicotine,slim,10,fruit,,,,yes,https://www.snusbolaget.se/zone/zone-no53-watermelon-ice-strong
+ZONE,No54 Watermelon Ice,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/zone/zone-no55-watermelon-ice-ultra-strong
+ZONE,No63 Orange Razz,nicotine,slim,10,citrus,,,,yes,https://www.snusbolaget.se/zone/zone-no63-orange-razz-strong
+ZONE,No65 Orange Razz,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/zone/zone-no65-orange-razz-ultra-strong
+ZONE,No7 Cool Mint,nicotine,slim,17,mint,,,,yes,https://www.snusbolaget.se/zone/zone-cool-mint-17mg
+ZONE,No73 Blueberry Burst,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no73-blueberry-burst-10mg
+ZONE,No74 Blueberry Burst,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no74-blueberry-burst-11mg
+ZONE,No77 Blueberry Burst,nicotine,slim,17,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no77-blueberry-burst-17mg
+ZONE,No83 Strawberry Splash,nicotine,slim,10,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no83-strawberry-splash-3
+ZONE,No84 Strawberry Splash,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no84-strawberry-splash-4
+ZONE,No87 Strawberry Splash,nicotine,slim,17,berry,,,,yes,https://www.snusbolaget.se/zone/zone-no87-strawberry-splash-17mg
+ZYN,Apple Mint,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-slim-strong-apple-mint
+ZYN,Apple Mint,nicotine,slim,11,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-slim-apple-mint-extra-strong
+ZYN,Apple Mint Mini,nicotine,mini,3,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-apple-mint-mini-s2
+ZYN,Beyond Cherioni,nicotine,slim,9,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-beyond-cherioni-9mg
+ZYN,Beyond Orangino,nicotine,slim,9,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-beyond-orangino-9mg
+ZYN,Black Cherry,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-black-cherry-slim-s3
+ZYN,Black Cherry Mini,nicotine,mini,3,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-black-cherry-mini-s2
+ZYN,Black Cherry Mini,nicotine,mini,6,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-black-cherry-mini-s4
+ZYN,Black Licorice Mini,nicotine,mini,3,licorice,,,,yes,https://www.snusbolaget.se/zyn/zyn-black-licorice-mini-s2
+ZYN,Blackcurrant Ice,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-blackcurrant-ice-slim-s4
+ZYN,Blackcurrant Ice,nicotine,slim,13.5,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-blackcurrant-ice-slim-s5
+ZYN,Blueberry Mint,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-blueberry-mint-s4
+ZYN,Cactus Spice,nicotine,slim,9,spicy,,,,yes,https://www.snusbolaget.se/zyn/zyn-cactus-spice-slim-s3
+ZYN,Cactus Spice,nicotine,slim,11,spicy,,,,yes,https://www.snusbolaget.se/zyn/zyn-cactus-spice-slim-s4
+ZYN,Citrus,nicotine,slim,9,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-slim-citrus-strong
+ZYN,Citrus,nicotine,slim,11,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-slim-citrus-extra-strong
+ZYN,Citrus Mini,nicotine,mini,3,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-citrus-mini-s2
+ZYN,Coffee Mini,nicotine,mini,3,coffee,,,,yes,https://www.snusbolaget.se/zyn/zyn-coffee-mini-s2
+ZYN,Coffee Mini,nicotine,mini,6,coffee,,,,yes,https://www.snusbolaget.se/zyn/zyn-coffee-mini-s4
+ZYN,Cool Mint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-slim-s2
+ZYN,Cool Mint,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-slim-s3
+ZYN,Cool Mint,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-slim-s4
+ZYN,Cool Mint Ice,nicotine,slim,16.5,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-ice-slim-s6
+ZYN,Cool Mint Mini,nicotine,mini,3,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-mini-s2
+ZYN,Cool Mint Mini,nicotine,mini,6,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-cool-mint-mini-s4
+ZYN,Dark Roast Limited Edition,nicotine,slim,11,coffee,,,,yes,https://www.snusbolaget.se/zyn/zyn-dark-roast-slim-s4-limited-edition
+ZYN,Gentle Mint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-gentle-mint-slim-s2
+ZYN,Gentle Mint Moist Mini,nicotine,mini,3,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-gentle-mint-mini-s1
+ZYN,Lemon Spritz,nicotine,slim,6,citrus,,,,yes,https://www.snusbolaget.se/zyn/zyn-slim-lemon-spritz
+ZYN,Lychee,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-lychee-9mg
+ZYN,Macchiato Limited Edition,nicotine,slim,9,coffee,,,,yes,https://www.snusbolaget.se/zyn/zyn-macchiato-slim-s3-limited-edition
+ZYN,Macchiato Mini,nicotine,mini,6,coffee,,,,yes,https://www.snusbolaget.se/zyn/zyn-coffee-mini-moist-s2
+ZYN,Menthol Ice,nicotine,slim,11,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-menthol-ice-slim-s4
+ZYN,Menthol Ice,nicotine,slim,13.5,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-menthol-ice-slim-s5
+ZYN,Menthol Ice,nicotine,slim,16.5,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-menthol-ice-slim-s6
+ZYN,Passion Pineapple,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-passion-pineapple-9mg
+ZYN,Peach Mini,nicotine,mini,3,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-peach-mini-s2
+ZYN,Peppermint,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-peppermint-slim-s3
+ZYN,Raspberry Spice,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-raspberry-spice-9mg
+ZYN,Red Berry Fizz,nicotine,slim,6,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-red-berry-fizz-slim-s2
+ZYN,Red Berry Fizz,nicotine,slim,9,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-red-berry-fizz-slim-s3
+ZYN,Red Berry Fizz,nicotine,slim,11,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-red-berry-fizz-slim-s4
+ZYN,Red Fruits,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-red-fruits-slim-s2
+ZYN,Red Fruits,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-red-fruits-slim-s3
+ZYN,Sour Apple Mini,nicotine,mini,3,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-sour-apple-mini-3mg
+ZYN,Sour Cherry Mini,nicotine,mini,3,berry,,,,yes,https://www.snusbolaget.se/zyn/zyn-sour-cherry-mini-3mg
+ZYN,Spearmint,nicotine,slim,6,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-spearmint-slim-s2
+ZYN,Spearmint,nicotine,slim,9,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-spearmint-slim-s3
+ZYN,Spearmint Extra Low Mini,nicotine,mini,1.5,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-spearmint-mini-s1
+ZYN,Spearmint Mini,nicotine,mini,3,mint,,,,yes,https://www.snusbolaget.se/zyn/zyn-spearmint-mini-s2
+ZYN,Violet Licorice,nicotine,slim,6,licorice,,,,yes,https://www.snusbolaget.se/zyn/zyn-violet-licorice-slim-s2
+ZYN,Violet Licorice,nicotine,slim,9,licorice,,,,yes,https://www.snusbolaget.se/zyn/zyn-violet-licorice-slim-s3
+ZYN,Watermelon Mint,nicotine,slim,6,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-watermelon-mint-s2
+ZYN,Watermelon Mint,nicotine,slim,9,fruit,,,,yes,https://www.snusbolaget.se/zyn/zyn-watermelon-mint-9mg
+Après,ZERO No.12 Blueberry,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/apres/apres-no-12-blueberry-zero-nikotinfritt-snus
+Après,ZERO No.13 Mochaccino,nicotine_free,slim,0,coffee,,,,yes,https://www.snusbolaget.se/apres/apres-zero-no-13-mochaccino-nikotinfri
+Après,ZERO No.2 Mint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/apres/apres-no-2-mint-zero-nikotinfritt-snus
+Après,ZERO No.5 Ice Tea Peach,nicotine_free,slim,0,other,,,,yes,https://www.snusbolaget.se/apres/apres-no-5-ice-tea-peach-zero-nikotinfritt-snus
+Après,ZERO No.8 Raspberry Licorice,nicotine_free,slim,0,licorice,,,,yes,https://www.snusbolaget.se/apres/apres-no-9-raspberry-licorice-zero-nikotinfritt-snus
+FIX,Zero Blueberry Ice,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/fix/fix-blueberry-ice-zero-nikotinfritt-snus
+FIX,Zero Cola Lime,nicotine_free,slim,0,other,,,,yes,https://www.snusbolaget.se/fix/fix-cola-lime-zero-nikotinfritt-snus
+FIX,Zero Peach Rhubarb,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/fix/fix-peach-rhubarb-zero-nikotinfritt-snus
+FIX,Zero Peppermint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/fix/fix-peppermint-zero-nikotinfritt-snus
+FIX,Zero Strawberry Kiwi,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/fix/fix-strawberry-kiwi-zero-nikotinfritt-snus
+FIX,Zero Watermelon Ice,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/fix/fix-watermelon-ice-zero-nikotinfritt-snus
+Klint,Zero Racing Edition Mint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/klint/klint-zero-racing-edition-mint-nikotinfri
+LEWA,Classic Liquorice,nicotine_free,large,0,licorice,,,,yes,https://www.snusbolaget.se/lewa/lewa-classic-liquorice-nikotinfritt-snus
+LEWA,Classic Taste of Tobacco,nicotine_free,original,0,tobacco,,,,yes,https://www.snusbolaget.se/lewa/lewa-classic-nikotinfritt-snus
+LEWA,Nothing Arctic Peach,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/lewa/lewa-nothing-arctic-peach-nikotinfritt-snus
+LEWA,Nothing Nordic Mint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/lewa/lewa-nothing-nordic-mint-nikotinfritt-snus
+LOOP,Zero Cool Mint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/loop/loop-zero-cool-mint-nikotinfritt-snus
+Onico,Black Cherry,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/onico/onico-black-cherry-nikotinfri
+Onico,Cool Mint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/onico/onico-cool-mint-nikotinfri
+Onico,Lakrits,nicotine_free,original,0,licorice,,,,yes,https://www.snusbolaget.se/onico/onico-lakrits-nikotinfritt-snus
+Onico,Mint Pure White Slim,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/onico/onico-pure-white-slim-nikotinfritt-snus
+Onico,Original,nicotine_free,original,0,tobacco,,,,yes,https://www.snusbolaget.se/onico/onico-original-nikotinfritt-snus
+Onico,Original Mini,nicotine_free,mini,0,tobacco,,,,yes,https://www.snusbolaget.se/onico/onico-mini-nikotinfritt-snus
+Onico,Pepparmint,nicotine_free,original,0,mint,,,,yes,https://www.snusbolaget.se/onico/onico-pepparmint-nikotinfritt-snus
+VELO,Bright Peppermint ZERO,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/velo/velo-bright-peppermint-zero-nikotinfritt-snus
+VELO,Green Lime ZERO,nicotine_free,slim,0,citrus,,,,yes,https://www.snusbolaget.se/velo/velo-green-lime-zero-nikotinfri
+VELO,Purple Grape ZERO,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-purple-grape-zero-nikotinfritt-snus
+VELO,Tropical Mango ZERO,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-tropical-mango-zero-nikotinfritt-snus
+VELO,Wintery Watermelon ZERO,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/velo/velo-wintery-watermelon-zero-nikotinfritt-snus
+XQS,Virgin Peppermint,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/xqs/xqs-virgin-peppermint-nikotinfritt-snus
+Zeronito,Black Cherry Slim,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-black-cherry-slim-nikotinfritt-snus
+Zeronito,Blue Raspberry Slim,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-blue-raspberry-slim-nikotinfritt-snus
+Zeronito,Blueberry Chilli Slim,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-blueberry-chilli-slim-nikotinfritt-snus
+Zeronito,Cola Slim,nicotine_free,slim,0,other,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-cola-slim-nikotinfritt-snus
+Zeronito,Espresso,nicotine_free,original,0,coffee,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-espresso-nikotinfritt-snus
+Zeronito,Espresso Slim,nicotine_free,slim,0,coffee,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-espresso-slim-nikotinfritt-snus
+Zeronito,Exotic Slim,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-exotic-slim-nikotinfritt-snus
+Zeronito,Honey Melon Ice,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-honey-melon-ice-nikotinfritt-snus
+Zeronito,Icy Mint,nicotine_free,original,0,mint,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-icy-mint-nikotinfritt-snus
+Zeronito,Icy Mint Mini,nicotine_free,mini,0,mint,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-icy-mint-mini-nikotinfri
+Zeronito,Icy Mint Slim,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-icy-mint-slim-nikotinfritt-snus
+Zeronito,Jalapeño Lime Slim,nicotine_free,slim,0,citrus,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-jalapeno-lime-slim-nikotinfritt-snus
+Zeronito,Lakrits,nicotine_free,original,0,licorice,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-lakrits-nikotinfritt
+Zeronito,Lakrits Mini,nicotine_free,mini,0,licorice,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-lakrits-mini-nikotinfri
+Zeronito,Lakrits Slim,nicotine_free,slim,0,licorice,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-lakrits-slim-nikotinfritt-snus
+Zeronito,Melon Rush,nicotine_free,original,0,fruit,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-melon-nikotinfritt
+Zeronito,Melon Rush Slim,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-melon-rush-slim-nikotinfritt-snus
+Zeronito,Mint,nicotine_free,original,0,mint,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-mint-nikotinfritt-snus
+Zeronito,Peach Ice,nicotine_free,slim,0,fruit,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-peach-ice-nikotinfritt-snus
+Zeronito,Peppermint Fire Slim,nicotine_free,slim,0,mint,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-peppermint-fire-slim-nikotinfritt-snus
+Zeronito,Stark,nicotine_free,original,0,tobacco,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-stark-nikotinfritt-snus
+Zeronito,Stark Original,nicotine_free,original,0,tobacco,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-stark-original-nikotinfritt-snus
+Zeronito,Strawberry Lime Mini,nicotine_free,mini,0,berry,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-strawberry-lime-mini-nikotinfri
+Zeronito,Strawberry Lime Slim,nicotine_free,slim,0,berry,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-strawberry-lime-slim-nikotinfritt-snus
+Zeronito,Tobacco Mini,nicotine_free,mini,0,tobacco,,,,yes,https://www.snusbolaget.se/zeronito/zeronito-tobacco-mini-nikotinfri
+CAFERO,Americano,caffeine,slim,80,coffee,,,,yes,https://www.snusbolaget.se/cafero/cafero-americano-nikotinfritt-snus
+CAFERO,Cappuccino,caffeine,slim,80,coffee,,,,yes,https://www.snusbolaget.se/cafero/cafero-cappuccino-nikotinfritt-snus
+CAFERO,Vanilla Latte,caffeine,slim,80,coffee,,,,yes,https://www.snusbolaget.se/cafero/cafero-vanilla-latte-nikotinfritt-snus
+CAMO,Cherry Cola Lime,caffeine,slim,77,other,,,,yes,https://www.snusbolaget.se/camo/camo-cherry-cola-lime-energy-pouches-77mg
+CAMO,Creamy Latte,caffeine,slim,77,coffee,,,,yes,https://www.snusbolaget.se/camo/camo-creamy-latte-energy-pouches-77-mg
+CAMO,Creamy Mint,caffeine,slim,77,mint,,,,yes,https://www.snusbolaget.se/camo/camo-creamy-mint-energy-pouches-77mg
+CAMO,Iced Mocha,caffeine,slim,77,coffee,,,,yes,https://www.snusbolaget.se/camo/camo-iced-mocha-energy-pouches-77mg
+CAMO,Peppermint,caffeine,slim,77,mint,,,,yes,https://www.snusbolaget.se/camo/camo-peppermint-energy-pouches-77mg
+Fuzion,Blueberry Mint,caffeine,slim,50,berry,,,,yes,https://www.snusbolaget.se/fuzion/fuzion-blueberry-mint-nikotinfritt-snus
+Fuzion,Fresh Mint,caffeine,slim,50,mint,,,,yes,https://www.snusbolaget.se/fuzion/fuzion-fresh-mint-nikotinfritt-snus
+Fuzion,Raspberry Liquorice,caffeine,slim,50,licorice,,,,yes,https://www.snusbolaget.se/fuzion/fuzion-raspberry-liquorice-nikotinfritt-snus
+Fuzion,Sweet Cola,caffeine,slim,50,other,,,,yes,https://www.snusbolaget.se/fuzion/fuzion-sweet-cola-nikotinfritt-snus
+Fuzion,Watermelon,caffeine,slim,50,fruit,,,,yes,https://www.snusbolaget.se/fuzion/fuzion-watermelon-nikotinfritt-snus
+Hicaff,Classic Cola,caffeine,slim,100,other,,,,yes,https://www.snusbolaget.se/hicaff/hicaff-classic-cola-nikotinfritt-snus
+Hicaff,Energy Rush,caffeine,slim,100,other,,,,yes,https://www.snusbolaget.se/hicaff/hicaff-energy-rush-nikotinfritt-snus
+Hicaff,Fresh Mint,caffeine,slim,100,mint,,,,yes,https://www.snusbolaget.se/hicaff/hicaff-fresh-mint-nikotinfritt-snus
+LEWA,Focus Cucumber & Mint,caffeine,slim,20,mint,,,,yes,https://www.snusbolaget.se/lewa/lewa-cucumber-mint-nikotinfritt-snus
+LEWA,Power Apple & Spruce,caffeine,slim,50,fruit,,,,yes,https://www.snusbolaget.se/lewa/lewa-apple-spruce-nikotinfritt-snus
+LEWA,Power Cola & Lime,caffeine,slim,50,other,,,,yes,https://www.snusbolaget.se/lewa/lewa-cola-lime-nikotinfritt-snus
+LEWA,Power Liquorice & Raspberries,caffeine,slim,50,licorice,,,,yes,https://www.snusbolaget.se/lewa/lewa-liquorice-raspberries-nikotinfritt-snus
+LEWA,Power Spearmint,caffeine,slim,50,mint,,,,yes,https://www.snusbolaget.se/lewa/lewa-spearmint-nikotinfritt-snus
+LEWA,Power Wintermint,caffeine,slim,50,mint,,,,yes,https://www.snusbolaget.se/lewa/lewa-wintermint-nikotinfritt-snus
+XQS,Black Cherry,caffeine,slim,50,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-black-cherry-nikotinfritt-snus
+XQS,Blueberry Mint,caffeine,slim,50,berry,,,,yes,https://www.snusbolaget.se/xqs/xqs-blueberry-mint-nikotinfritt-snus
+XQS,Citrus Cooling,caffeine,slim,50,citrus,,,,yes,https://www.snusbolaget.se/xqs/xqs-citrus-cooling-nikotinfritt-snus
+XQS,Tropical,caffeine,slim,50,fruit,,,,yes,https://www.snusbolaget.se/xqs/xqs-tropical-nikotinfritt-snus

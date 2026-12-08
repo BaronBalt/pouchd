@@ -1,0 +1,255 @@
+export const POUCH_TYPES = ['snus', 'nicotine', 'nicotine_free', 'caffeine'] as const;
+export type PouchType = (typeof POUCH_TYPES)[number];
+
+export type PouchFormat = 'mini' | 'slim' | 'original' | 'large';
+
+export type Flavor =
+  'mint' | 'fruit' | 'berry' | 'citrus' | 'tobacco' | 'coffee' | 'licorice' | 'spicy' | 'other';
+
+/** Who made an image and under which licence, with a link to its source page. */
+export interface Credit {
+  text: string;
+  url: string | null;
+}
+
+export interface Product {
+  id: string;
+  brand: string;
+  name: string;
+  type: PouchType;
+  format: PouchFormat;
+  /** Active ingredient per pouch, in mg (nicotine or caffeine); 0 for nicotine-free pouches. */
+  strengthMg: number;
+  flavor: Flavor;
+  description?: { en: string; sv: string };
+  /**
+   * The product's own picture, like a beer label on Untappd: the official packshot, else a
+   * freely licensed photo, else null (then the brand's logo or our tile is shown).
+   * Check-in photos never stand in; they belong to the check-in.
+   */
+  imageUrl: string | null;
+  /** Who took the photo and under which licence; shown under it when set. */
+  imageCredit?: Credit | null;
+  /** The brand's logo (a free text logo, or uploaded by the brand itself). */
+  brandLogo?: { url: string; credit: Credit | null } | null;
+  /** The company behind the brand has claimed its page (approved by a moderator). */
+  brandVerified?: boolean;
+}
+
+export interface ProductWithStats extends Product {
+  avgRating: number | null;
+  ratingCount: number;
+}
+
+export interface Profile {
+  id: string;
+  username: string;
+  displayName: string;
+  /** False until the user has picked a username after first sign-in. */
+  onboarded: boolean;
+  avatarUrl: string | null;
+  bannerUrl: string | null;
+}
+
+export type ProfileImageKind = 'avatar' | 'banner';
+
+export interface ProfileUpdate {
+  username: string;
+  /** Kept private; others see "First L." (see shortName). */
+  firstName: string;
+  lastName: string;
+  /** Set when the user ticks "I accept the terms" during onboarding. */
+  acceptedTerms?: boolean;
+}
+
+export type ReportTarget = 'checkin' | 'comment' | 'user';
+export const REPORT_REASONS = [
+  'spam',
+  'harassment',
+  'inappropriate',
+  'sales',
+  'minor',
+  'other',
+] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+export interface NewReport {
+  targetType: ReportTarget;
+  targetId: string;
+  reason: ReportReason;
+  details?: string;
+}
+
+export const NAME_MAX_LENGTH = 40;
+
+/**
+ * "Ella P.": how others see a name. The last name itself is never shown or shared.
+ * The database trigger on profile_names builds display_name the same way.
+ */
+export function shortName(firstName: string, lastName: string) {
+  const first = firstName.trim().replace(/\s+/g, ' ');
+  const initial = lastName.trim().charAt(0).toUpperCase();
+  return initial ? `${first} ${initial}.` : first;
+}
+
+/** Thrown when the user picks a username someone else already has. */
+export class UsernameTakenError extends Error {
+  constructor() {
+    super('Username taken');
+  }
+}
+
+/** A check-in as stored, before likes and comments are counted. */
+export interface CheckInBase {
+  id: string;
+  user: Profile;
+  product: Product;
+  /** 0.5–5 in half steps, or null for an unrated check-in. */
+  rating: number | null;
+  note: string;
+  photoUrl: string | null;
+  createdAt: string;
+}
+
+export interface CheckIn extends CheckInBase {
+  likeCount: number;
+  commentCount: number;
+  /** Whether the signed-in user has liked it. */
+  likedByMe: boolean;
+}
+
+export interface Comment {
+  id: string;
+  checkInId: string;
+  user: Profile;
+  body: string;
+  createdAt: string;
+}
+
+export const COMMENT_MAX_LENGTH = 500;
+
+/** How another user relates to you. outgoing = you asked them, incoming = they asked you. */
+export type FriendStatus = 'self' | 'none' | 'outgoing' | 'incoming' | 'friends';
+
+/** Whose check-ins to show: your friends' (and your own), or everyone's. */
+export type CheckInScope = 'friends' | 'all';
+
+export interface NewCheckIn {
+  productId: string;
+  rating: number | null;
+  note: string;
+  /** Local file URI of an already resized photo, uploaded on save. */
+  photoUri?: string | null;
+}
+
+export type BrandClaimStatus = 'pending' | 'approved' | 'rejected';
+
+/** What the signed-in user may do for a brand. */
+export interface BrandAccess {
+  /** Approved: may replace the brand's product photos and logo. */
+  member: boolean;
+  /** Your own claim on the brand, if you have filed one. */
+  claim: BrandClaimStatus | null;
+}
+
+export interface NewBrandClaim {
+  brand: string;
+  company: string;
+  contactEmail: string;
+  jobTitle?: string;
+  message?: string;
+}
+
+export const BRAND_CLAIM_MESSAGE_MAX = 1000;
+
+export interface Repository {
+  listProducts(opts?: { query?: string; type?: PouchType }): Promise<ProductWithStats[]>;
+  getProduct(id: string): Promise<ProductWithStats | null>;
+  /** Check-ins from your friends and yourself, newest first. */
+  listFeed(): Promise<CheckIn[]>;
+  listProductCheckIns(productId: string, scope?: CheckInScope): Promise<CheckIn[]>;
+  listMyCheckIns(): Promise<CheckIn[]>;
+  listUserCheckIns(userId: string): Promise<CheckIn[]>;
+  getProfile(userId: string): Promise<Profile | null>;
+  /** Other people by username or name, for finding friends. */
+  searchUsers(query: string): Promise<Profile[]>;
+  getFriendStatus(userId: string): Promise<FriendStatus>;
+  listFriends(): Promise<Profile[]>;
+  /** People who have asked to be your friend. */
+  listFriendRequests(): Promise<Profile[]>;
+  /** Asks to be friends; if they already asked you, this accepts instead. */
+  sendFriendRequest(userId: string): Promise<void>;
+  acceptFriendRequest(userId: string): Promise<void>;
+  /** Unfriends, cancels your request or declines theirs. */
+  removeFriend(userId: string): Promise<void>;
+  /** The signed-in user's profile, or null when signed out. */
+  getMe(): Promise<Profile | null>;
+  updateMyProfile(update: ProfileUpdate): Promise<Profile>;
+  /** Your own first and last name (private), e.g. as Apple or Google gave them. */
+  getMyNames(): Promise<{ firstName: string; lastName: string } | null>;
+  /** Uploads a local (already resized) image as the avatar or banner; null removes it. */
+  setProfileImage(kind: ProfileImageKind, localUri: string | null): Promise<Profile>;
+  createCheckIn(input: NewCheckIn): Promise<CheckIn>;
+  getCheckIn(id: string): Promise<CheckIn | null>;
+  /** Likes (true) or unlikes (false) a check-in as the signed-in user. */
+  setLike(checkInId: string, liked: boolean): Promise<void>;
+  /** Oldest first, like a conversation. */
+  listComments(checkInId: string): Promise<Comment[]>;
+  addComment(checkInId: string, body: string): Promise<Comment>;
+  /** Your own comments, or any comment on your own check-in. */
+  deleteComment(commentId: string): Promise<void>;
+  /** Sends a report to the moderators. Reporting the same thing twice is a no-op. */
+  report(report: NewReport): Promise<void>;
+  /**
+   * Hides their check-ins and comments from you, ends any friendship, and stops them
+   * from commenting on, liking or friending you.
+   */
+  blockUser(userId: string): Promise<void>;
+  unblockUser(userId: string): Promise<void>;
+  isBlocked(userId: string): Promise<boolean>;
+  listBlocked(): Promise<Profile[]>;
+  getBrandAccess(brand: string): Promise<BrandAccess>;
+  /** Asks the moderators to make you a member of the brand. A rejected claim is replaced. */
+  submitBrandClaim(claim: NewBrandClaim): Promise<void>;
+  /** For brand members: uploads a local (already resized) photo as the product's packshot. */
+  setProductImage(productId: string, localUri: string): Promise<void>;
+  /** For brand members: uploads a local (already resized) image as the brand's logo. */
+  setBrandLogo(brand: string, localUri: string): Promise<void>;
+}
+
+export type AuthProvider = 'apple' | 'google';
+
+/** Thrown when the user closes the sign-in sheet; callers should stay silent. */
+export class AuthCanceledError extends Error {
+  constructor() {
+    super('Sign-in canceled');
+  }
+}
+
+/** The emailed code was wrong or has expired. */
+export class InvalidEmailCodeError extends Error {
+  constructor() {
+    super('Invalid or expired code');
+  }
+}
+
+/** An Apple account can only be deleted where Sign in with Apple is available (iOS). */
+export class AppleReauthRequiredError extends Error {
+  constructor() {
+    super('Apple re-authentication required');
+  }
+}
+
+export interface AuthBackend {
+  getUserId(): Promise<string | null>;
+  /** Emails a 6-digit sign-in code; creates the account on first use. */
+  sendEmailCode(email: string): Promise<void>;
+  /** Signs in with the code from the email. Throws InvalidEmailCodeError if it's wrong. */
+  verifyEmailCode(email: string, code: string): Promise<void>;
+  /** Calls back with the new user id (or null) whenever the session changes. */
+  subscribe(cb: (userId: string | null) => void): () => void;
+  signIn(provider: AuthProvider): Promise<void>;
+  signOut(): Promise<void>;
+  /** Permanently deletes the account and all of the user's check-ins. */
+  deleteAccount(): Promise<void>;
+}

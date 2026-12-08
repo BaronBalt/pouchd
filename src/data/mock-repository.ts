@@ -1,0 +1,323 @@
+import {
+  seedCheckIns,
+  seedComments,
+  seedFriendships,
+  seedLikes,
+  seedProducts,
+  seedProfiles,
+} from './seed';
+import {
+  InvalidEmailCodeError,
+  shortName,
+  UsernameTakenError,
+  type AuthBackend,
+  type CheckIn,
+  type CheckInBase,
+  type Comment,
+  type FriendStatus,
+  type Product,
+  type ProductWithStats,
+  type Profile,
+  type Repository,
+} from './types';
+
+/** In-memory repository + fake auth, used when no Supabase project is configured. */
+export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
+  const checkIns: CheckInBase[] = [...seedCheckIns];
+  const comments: Comment[] = [...seedComments];
+  const likes = new Map(Object.entries(seedLikes).map(([id, users]) => [id, new Set(users)]));
+  let friendships = seedFriendships.map((f) => ({ ...f }));
+  const blocked = new Set<string>();
+  const reports: { key: string }[] = [];
+  const visibleTo = <T extends { user: Profile }>(items: T[]) =>
+    items.filter((x) => !blocked.has(x.user.id));
+  const me: Profile = { ...seedProfiles[0] };
+  let myNames: { firstName: string; lastName: string } | null = null;
+  // Brand claims are approved on the spot in demo mode, so the brand tools can be tried.
+  const brandMembers = new Set<string>();
+  const productImages = new Map<string, string>();
+  const brandLogos = new Map<string, string>();
+  /** Applies images uploaded by brand members, like the database does. */
+  const withBrandUploads = (p: Product): Product => {
+    const image = productImages.get(p.id);
+    const logo = brandLogos.get(p.brand);
+    return {
+      ...p,
+      imageUrl: image ?? p.imageUrl,
+      imageCredit: image ? null : p.imageCredit,
+      brandLogo: logo ? { url: logo, credit: null } : p.brandLogo,
+      brandVerified: brandMembers.has(p.brand),
+    };
+  };
+
+  const between = (a: string, b: string) =>
+    friendships.find((f) => (f.from === a && f.to === b) || (f.from === b && f.to === a));
+  const friendIds = () =>
+    friendships
+      .filter((f) => f.accepted && (f.from === me.id || f.to === me.id))
+      .map((f) => (f.from === me.id ? f.to : f.from));
+  const profileById = (id: string) => (id === me.id ? me : seedProfiles.find((p) => p.id === id));
+  const statusWith = (id: string): FriendStatus => {
+    if (id === me.id) return 'self';
+    const f = between(me.id, id);
+    if (!f) return 'none';
+    if (f.accepted) return 'friends';
+    return f.from === me.id ? 'outgoing' : 'incoming';
+  };
+  let signedIn = false;
+  const authListeners = new Set<(id: string | null) => void>();
+  const emit = () => authListeners.forEach((l) => l(signedIn ? me.id : null));
+
+  const byNewest = (a: CheckInBase, b: CheckInBase) => b.createdAt.localeCompare(a.createdAt);
+
+  const withStats = (seed: Product): ProductWithStats => {
+    const p = withBrandUploads(seed);
+    const rated = checkIns.filter((c) => c.product.id === p.id && c.rating != null);
+    const sum = rated.reduce((acc, c) => acc + (c.rating ?? 0), 0);
+    return {
+      ...p,
+      avgRating: rated.length ? sum / rated.length : null,
+      ratingCount: rated.length,
+    };
+  };
+
+  const withSocial = (c: CheckInBase): CheckIn => ({
+    ...c,
+    product: withBrandUploads(c.product),
+    likeCount: likes.get(c.id)?.size ?? 0,
+    commentCount: comments.filter((m) => m.checkInId === c.id).length,
+    likedByMe: likes.get(c.id)?.has(me.id) ?? false,
+  });
+
+  const repo: Repository = {
+    async listProducts({ query, type } = {}) {
+      const q = query?.trim().toLowerCase();
+      return (
+        seedProducts
+          .filter((p) => !type || p.type === type)
+          .filter((p) => !q || `${p.brand} ${p.name}`.toLowerCase().includes(q))
+          // Same order as the database query: brand, name, strength.
+          .sort(
+            (a, b) =>
+              a.brand.localeCompare(b.brand, 'sv') ||
+              a.name.localeCompare(b.name, 'sv') ||
+              a.strengthMg - b.strengthMg,
+          )
+          .map(withStats)
+      );
+    },
+    async getProduct(id) {
+      const p = seedProducts.find((x) => x.id === id);
+      return p ? withStats(p) : null;
+    },
+    async listFeed() {
+      const visible = new Set([me.id, ...friendIds()]);
+      return visibleTo(checkIns)
+        .filter((c) => visible.has(c.user.id))
+        .sort(byNewest)
+        .map(withSocial);
+    },
+    async listProductCheckIns(productId, scope = 'all') {
+      const visible = new Set([me.id, ...friendIds()]);
+      return visibleTo(checkIns)
+        .filter((c) => c.product.id === productId)
+        .filter((c) => scope === 'all' || visible.has(c.user.id))
+        .sort(byNewest)
+        .map(withSocial);
+    },
+    async listMyCheckIns() {
+      return checkIns
+        .filter((c) => c.user.id === me.id)
+        .sort(byNewest)
+        .map(withSocial);
+    },
+    async listUserCheckIns(userId) {
+      return checkIns
+        .filter((c) => c.user.id === userId)
+        .sort(byNewest)
+        .map(withSocial);
+    },
+    async getProfile(userId) {
+      const p = profileById(userId);
+      return p ? { ...p } : null;
+    },
+    async searchUsers(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      return seedProfiles.filter(
+        (p) =>
+          p.id !== me.id &&
+          !blocked.has(p.id) &&
+          (p.username.includes(q) || p.displayName.toLowerCase().includes(q)),
+      );
+    },
+    async getFriendStatus(userId) {
+      return statusWith(userId);
+    },
+    async listFriends() {
+      return friendIds()
+        .map(profileById)
+        .filter((p): p is Profile => !!p);
+    },
+    async listFriendRequests() {
+      return friendships
+        .filter((f) => !f.accepted && f.to === me.id)
+        .map((f) => profileById(f.from))
+        .filter((p): p is Profile => !!p);
+    },
+    async sendFriendRequest(userId) {
+      const status = statusWith(userId);
+      if (status === 'incoming') return repo.acceptFriendRequest(userId);
+      if (status === 'none') friendships.push({ from: me.id, to: userId, accepted: false });
+    },
+    async acceptFriendRequest(userId) {
+      const f = friendships.find((x) => x.from === userId && x.to === me.id);
+      if (f) f.accepted = true;
+    },
+    async removeFriend(userId) {
+      const f = between(me.id, userId);
+      friendships = friendships.filter((x) => x !== f);
+    },
+    async getMe() {
+      return signedIn ? { ...me } : null;
+    },
+    async updateMyProfile({ username, firstName, lastName }) {
+      if (seedProfiles.some((p) => p.id !== me.id && p.username === username)) {
+        throw new UsernameTakenError();
+      }
+      myNames = { firstName: firstName.trim(), lastName: lastName.trim() };
+      Object.assign(me, { username, displayName: shortName(firstName, lastName), onboarded: true });
+      // Demo mode keeps no record of terms acceptance; Supabase stores terms_accepted_at.
+      return { ...me };
+    },
+    async getMyNames() {
+      return myNames;
+    },
+    async setProfileImage(kind, localUri) {
+      // Demo mode keeps the local file URI; it is shown straight from the device.
+      if (kind === 'avatar') me.avatarUrl = localUri;
+      else me.bannerUrl = localUri;
+      return { ...me };
+    },
+    async createCheckIn({ productId, rating, note, photoUri }) {
+      const product = seedProducts.find((p) => p.id === productId);
+      if (!product) throw new Error(`Unknown product ${productId}`);
+      const checkIn: CheckInBase = {
+        id: `local-${Date.now()}`,
+        user: me,
+        product,
+        rating,
+        note,
+        photoUrl: photoUri ?? null,
+        createdAt: new Date().toISOString(),
+      };
+      checkIns.push(checkIn);
+      return withSocial(checkIn);
+    },
+    async getCheckIn(id) {
+      const c = checkIns.find((x) => x.id === id);
+      return c ? withSocial(c) : null;
+    },
+    async setLike(checkInId, liked) {
+      const set = likes.get(checkInId) ?? new Set<string>();
+      if (liked) set.add(me.id);
+      else set.delete(me.id);
+      likes.set(checkInId, set);
+    },
+    async listComments(checkInId) {
+      return visibleTo(comments)
+        .filter((m) => m.checkInId === checkInId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    },
+    async addComment(checkInId, body) {
+      const comment: Comment = {
+        id: `local-${Date.now()}`,
+        checkInId,
+        user: me,
+        body,
+        createdAt: new Date().toISOString(),
+      };
+      comments.push(comment);
+      return comment;
+    },
+    async deleteComment(commentId) {
+      const i = comments.findIndex((m) => m.id === commentId);
+      if (i >= 0) comments.splice(i, 1);
+    },
+    async report({ targetType, targetId }) {
+      const key = `${targetType}:${targetId}`;
+      if (!reports.some((r) => r.key === key)) reports.push({ key });
+    },
+    async blockUser(userId) {
+      blocked.add(userId);
+      friendships = friendships.filter((f) => f !== between(me.id, userId));
+    },
+    async unblockUser(userId) {
+      blocked.delete(userId);
+    },
+    async isBlocked(userId) {
+      return blocked.has(userId);
+    },
+    async listBlocked() {
+      return [...blocked].map(profileById).filter((p): p is Profile => !!p);
+    },
+    async getBrandAccess(brand) {
+      const member = brandMembers.has(brand);
+      return { member, claim: member ? 'approved' : null };
+    },
+    async submitBrandClaim({ brand }) {
+      brandMembers.add(brand);
+    },
+    async setProductImage(productId, localUri) {
+      const p = seedProducts.find((x) => x.id === productId);
+      if (!p || !brandMembers.has(p.brand)) throw new Error('Not a member of this brand');
+      productImages.set(productId, localUri);
+    },
+    async setBrandLogo(brand, localUri) {
+      if (!brandMembers.has(brand)) throw new Error('Not a member of this brand');
+      brandLogos.set(brand, localUri);
+    },
+  };
+
+  const auth: AuthBackend = {
+    async getUserId() {
+      return signedIn ? me.id : null;
+    },
+    subscribe(cb) {
+      authListeners.add(cb);
+      return () => authListeners.delete(cb);
+    },
+    async signIn() {
+      signedIn = true;
+      emit();
+    },
+    async sendEmailCode() {
+      // Demo mode sends nothing; any 6-digit code signs you in.
+    },
+    async verifyEmailCode(_email, code) {
+      if (!/^\d{6}$/.test(code)) throw new InvalidEmailCodeError();
+      signedIn = true;
+      emit();
+    },
+    async signOut() {
+      signedIn = false;
+      emit();
+    },
+    async deleteAccount() {
+      for (let i = checkIns.length - 1; i >= 0; i--) {
+        if (checkIns[i].user.id === me.id) checkIns.splice(i, 1);
+      }
+      for (let i = comments.length - 1; i >= 0; i--) {
+        if (comments[i].user.id === me.id) comments.splice(i, 1);
+      }
+      likes.forEach((set) => set.delete(me.id));
+      friendships = seedFriendships.map((f) => ({ ...f }));
+      blocked.clear();
+      Object.assign(me, seedProfiles[0]);
+      signedIn = false;
+      emit();
+    },
+  };
+
+  return { repo, auth };
+}
