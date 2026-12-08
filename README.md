@@ -1,6 +1,6 @@
 # Pouchd
 
-Rate and log snus, nicotine pouches and caffeine pouches, the way Untappd works for beer.
+Rate and log snus, nicotine pouches and caffeine pouches.
 
 **iOS leaves out snus.** To stay clear of App Store guideline 1.4.3 (tobacco), the iOS app hides every snus product, check-in and filter, and its texts only mention nicotine and caffeine pouches; a `tobacco` flavour shows as "Classic". Android, the web and the database keep snus. The switch is `src/data/platform-catalog.ts` (data) and `src/i18n/ios.ts` (texts). Keep App Store metadata (name, subtitle, description, keywords, screenshots) free of snus and tobacco too.
 Built with Expo (React Native) for iOS and Android, in Swedish and English.
@@ -30,7 +30,7 @@ The product catalog lives in `supabase/catalog.csv`, one row per product and str
 
 ## Product photos
 
-Products show their own picture, like labels on Untappd. Each product uses, in order: an official photo (uploaded with the script below, or by the brand itself, see below); a freely licensed photo linked in `catalog.csv` (`image_url`, with `image_credit` and `image_credit_url`, shown under the photo as licences like CC BY-SA require); its brand's logo; otherwise our own tile with the brand name. Check-in photos never stand in for the product's picture: they stay on the check-ins.
+Products show their own picture. Each product uses, in order: an official photo (uploaded with the script below, or by the brand itself, see below); a freely licensed photo linked in `catalog.csv` (`image_url`, with `image_credit` and `image_credit_url`, shown under the photo as licences like CC BY-SA require); its brand's logo; otherwise our own tile with the brand name. Check-in photos never stand in for the product's picture: they stay on the check-ins.
 
 To add official photos, put them in `product-images/` named after the product (`zyn-cool-mint.jpg`, or `zyn-cool-mint-6.jpg` for one strength), add `SUPABASE_SERVICE_ROLE_KEY` to `.env`, then run `npm run upload-product-images` (add `-- --dry-run` to check the names first). Only use images you have the right to use: a manufacturer's press kit, their permission, or your own photos.
 
@@ -41,7 +41,7 @@ Linked free images (today only the Skruf logo) are hotlinked from Wikimedia, whi
 Every brand has a row in `brands` (created automatically when a product with a new brand is added). Without a photo, a product shows its brand's logo on a white tin, or else our own tile: the brand name on a tin in the flavour's colour.
 
 - **Free logos**: `supabase/brands.csv` lists logos under a free licence (e.g. public-domain text logos on Wikimedia Commons), with the credit shown under the logo. Run `npm run build-seed` after editing it. Don't add logos that aren't freely licensed: they belong to the brand, which can upload them itself.
-- **Brand claims**: on a product page, "Do you represent …?" lets a company claim its brand, as on Untappd. Claims land in `brand_claims` with status `pending`. Check the person really works there (e.g. an email on the company's domain), then approve in the SQL editor:
+- **Brand claims**: on a product page, "Do you represent …?" lets a company claim its brand. Claims land in `brand_claims` with status `pending`. Check the person really works there (e.g. an email on the company's domain), then approve in the SQL editor:
   ```sql
   select public.approve_brand_claim('<claim id>');
   ```
