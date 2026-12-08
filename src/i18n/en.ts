@@ -19,7 +19,12 @@ const en = {
     nicotine_free: 'Nicotine-free pouch',
     caffeine: 'Caffeine pouch',
   },
-  typesShort: { snus: 'Snus', nicotine: 'Nicotine', nicotine_free: 'Nicotine-free', caffeine: 'Caffeine' },
+  typesShort: {
+    snus: 'Snus',
+    nicotine: 'Nicotine',
+    nicotine_free: 'Nicotine-free',
+    caffeine: 'Caffeine',
+  },
   formats: { mini: 'Mini', slim: 'Slim', original: 'Original', large: 'Large' },
   flavors: {
     mint: 'Mint',
@@ -129,6 +134,7 @@ const en = {
     body: 'Log your pouches, rate them and see what your friends are trying.',
     google: 'Continue with Google',
     email: 'Continue with email',
+    unavailable: 'For now, sign-in is only available in the iOS app.',
     demo: 'Demo mode: every button signs you in locally, and any 6-digit code works.',
     error: 'Sign-in failed. Please try again.',
   },
@@ -146,6 +152,7 @@ const en = {
     sendError: 'Could not send the code. Check the address and try again.',
   },
   onboarding: {
+    privacyLink: 'How we handle your data',
     title: 'Create your profile',
     body: 'How others find and recognise you on Pouchd.',
     username: 'Username',
@@ -201,6 +208,52 @@ const en = {
       {
         heading: 'Contact',
         body: 'Questions or urgent reports: %{email}',
+      },
+    ],
+  },
+  privacy: {
+    title: 'Privacy policy',
+    updated: 'Last updated 8 December 2026',
+    sections: [
+      {
+        heading: 'Who is responsible',
+        body: '%{controller} is the data controller for Pouchd. For questions about your data, or to use your rights below, email %{email}.',
+      },
+      {
+        heading: 'What we store',
+        body: 'Account: an ID from Apple or Google, or your email address, depending on how you sign in. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, photo and time), comments, likes, friends and friend requests, who you have blocked, and reports you make.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language choice, that you confirmed you are 18, and your sign-in session.',
+      },
+      {
+        heading: "What we don't collect",
+        body: "We don't store where you are. Photos are re-saved before upload, which removes metadata such as location. Pouchd has no ads, doesn't track you across apps and websites, uses no third-party analytics and never sells your data.",
+      },
+      {
+        heading: 'Who sees what',
+        body: 'Other users see your username, your first name with the first letter of your last name (for example "Ella P."), your pictures, check-ins, comments and likes. Your full last name and your email address are never shown. Only we see reports and brand claims.\n\nKeep in mind that your check-ins show others that you use nicotine or caffeine products. You choose what you post.',
+      },
+      {
+        heading: 'Why we use it',
+        body: 'To provide Pouchd under the terms of use: your account, profile, feed, friends and ratings (contract). To keep Pouchd safe: reviewing reports, stopping abuse and fake accounts, and checking brand claims (legitimate interest). And where the law requires it (legal obligation).',
+      },
+      {
+        heading: 'Who helps us',
+        body: 'Supabase stores the database, photos and sign-in on servers in Stockholm, Sweden. Apple and Google handle sign-in if you choose them. If you sign in with email, the code is sent through an email service. They only get the data needed for that and may not use it for anything else.',
+      },
+      {
+        heading: 'How long we keep it',
+        body: 'For as long as you keep your account. When you delete it under Profile, your profile, names, check-ins, comments, likes, friends, reports and photos are removed straight away. Copies in backups may remain for a short time until they are overwritten.',
+      },
+      {
+        heading: 'Your rights',
+        body: "You have the right to know what data we hold about you and get a copy, to have mistakes corrected, to have it deleted, to object to how we use it, and to get it in a format you can take elsewhere. Email %{email} and we will reply within a month. If you're not happy, you can complain to the Swedish Authority for Privacy Protection (imy.se) or your local data protection authority.",
+      },
+      {
+        heading: 'Age',
+        body: 'Pouchd is only for people aged 18 or over. We delete accounts that belong to anyone younger.',
+      },
+      {
+        heading: 'Changes',
+        body: 'We update this policy when the app changes. For bigger changes, we will tell you in the app.',
       },
     ],
   },

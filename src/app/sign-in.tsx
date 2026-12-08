@@ -9,13 +9,15 @@ import { GoogleSignInButton } from '@/components/google-sign-in-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { AuthCanceledError, isDemoMode, type AuthProvider } from '@/data';
+import { AuthCanceledError, isDemoMode, signInMethods, type AuthProvider } from '@/data';
 import { useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
 const BUTTON_HEIGHT = 54;
+const showGoogle = signInMethods.includes('google');
+const showEmail = signInMethods.includes('email');
 
 export default function SignInScreen() {
   const { t } = useI18n();
@@ -80,7 +82,7 @@ export default function SignInScreen() {
           ) : (
             <View style={styles.actions}>
               {/* Apple requires its own button design: use the native one. */}
-              {appleAvailable && (
+              {appleAvailable && signInMethods.includes('apple') && (
                 <AppleAuthentication.AppleAuthenticationButton
                   buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                   buttonStyle={
@@ -94,25 +96,38 @@ export default function SignInScreen() {
                 />
               )}
 
-              <GoogleSignInButton
-                label={t('signIn.google')}
-                onPress={() => run('google')}
-                busy={busy === 'google'}
-                disabled={!!busy}
-                height={BUTTON_HEIGHT}
-              />
+              {showGoogle && (
+                <GoogleSignInButton
+                  label={t('signIn.google')}
+                  onPress={() => run('google')}
+                  busy={busy === 'google'}
+                  disabled={!!busy}
+                  height={BUTTON_HEIGHT}
+                />
+              )}
 
-              <Pressable
-                onPress={() => setWithEmail(true)}
-                disabled={!!busy}
-                accessibilityRole="button"
-                style={({ pressed }) => [
-                  styles.emailButton,
-                  { borderColor: theme.separator, backgroundColor: theme.backgroundElement },
-                  pressed && { opacity: 0.8 },
-                ]}>
-                <ThemedText style={styles.emailLabel}>{t('signIn.email')}</ThemedText>
-              </Pressable>
+              {showEmail && (
+                <Pressable
+                  onPress={() => setWithEmail(true)}
+                  disabled={!!busy}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [
+                    styles.emailButton,
+                    { borderColor: theme.separator, backgroundColor: theme.backgroundElement },
+                    pressed && { opacity: 0.8 },
+                  ]}>
+                  <ThemedText style={styles.emailLabel}>{t('signIn.email')}</ThemedText>
+                </Pressable>
+              )}
+
+              {/* E.g. Apple-only sign-in on Android or the web. */}
+              {!showGoogle &&
+                !showEmail &&
+                !(appleAvailable && signInMethods.includes('apple')) && (
+                  <ThemedText themeColor="textSecondary" style={styles.center}>
+                    {t('signIn.unavailable')}
+                  </ThemedText>
+                )}
 
               {error && (
                 <ThemedText type="small" style={[styles.center, { color: '#E5484D' }]}>

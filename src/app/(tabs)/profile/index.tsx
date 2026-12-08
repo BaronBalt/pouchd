@@ -164,6 +164,11 @@ export default function ProfileScreen() {
               <ThemedText>{t('terms.title')}</ThemedText>
             </GlassSurface>
           </Pressable>
+          <Pressable onPress={() => router.push('/privacy')} accessibilityRole="button">
+            <GlassSurface interactive style={styles.accountButton}>
+              <ThemedText>{t('privacy.title')}</ThemedText>
+            </GlassSurface>
+          </Pressable>
           <Pressable onPress={() => signOut()} accessibilityRole="button">
             <GlassSurface interactive style={styles.accountButton}>
               <ThemedText>{t('account.signOut')}</ThemedText>

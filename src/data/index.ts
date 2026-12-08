@@ -16,6 +16,24 @@ const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 /** Uses Supabase when configured in .env, otherwise an in-memory demo catalog. */
 export const isDemoMode = !url || !anonKey;
 
+export type SignInMethod = 'apple' | 'google' | 'email';
+const ALL_METHODS: SignInMethod[] = ['apple', 'google', 'email'];
+
+/**
+ * Which sign-in buttons to show, from EXPO_PUBLIC_SIGN_IN_METHODS (e.g. "apple" or
+ * "apple,email"). Unset means all of them; demo mode always shows all.
+ */
+export const signInMethods: readonly SignInMethod[] = (() => {
+  const raw = process.env.EXPO_PUBLIC_SIGN_IN_METHODS;
+  if (isDemoMode || !raw) return ALL_METHODS;
+  return ALL_METHODS.filter((m) =>
+    raw
+      .split(',')
+      .map((s) => s.trim())
+      .includes(m),
+  );
+})();
+
 function createBackend(): { repo: Repository; auth: AuthBackend } {
   if (!url || !anonKey) return createMockBackend();
   const supabase = createSupabaseClient(url, anonKey);

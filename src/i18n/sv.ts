@@ -21,7 +21,12 @@ const sv: Translations = {
     nicotine_free: 'Nikotinfri portion',
     caffeine: 'Koffeinportion',
   },
-  typesShort: { snus: 'Snus', nicotine: 'Nikotin', nicotine_free: 'Nikotinfritt', caffeine: 'Koffein' },
+  typesShort: {
+    snus: 'Snus',
+    nicotine: 'Nikotin',
+    nicotine_free: 'Nikotinfritt',
+    caffeine: 'Koffein',
+  },
   formats: { mini: 'Mini', slim: 'Slim', original: 'Original', large: 'Large' },
   flavors: {
     mint: 'Mint',
@@ -131,6 +136,7 @@ const sv: Translations = {
     body: 'Logga dina portioner, betygsätt dem och se vad dina vänner testar.',
     google: 'Fortsätt med Google',
     email: 'Fortsätt med e-post',
+    unavailable: 'Just nu kan du bara logga in i iOS-appen.',
     demo: 'Demoläge: alla knappar loggar in dig lokalt, och vilken sexsiffrig kod som helst fungerar.',
     error: 'Inloggningen misslyckades. Försök igen.',
   },
@@ -148,6 +154,7 @@ const sv: Translations = {
     sendError: 'Kunde inte skicka koden. Kontrollera adressen och försök igen.',
   },
   onboarding: {
+    privacyLink: 'Så hanterar vi dina uppgifter',
     title: 'Skapa din profil',
     body: 'Så hittar och känner andra igen dig på Pouchd.',
     username: 'Användarnamn',
@@ -203,6 +210,52 @@ const sv: Translations = {
       {
         heading: 'Kontakt',
         body: 'Frågor eller brådskande anmälningar: %{email}',
+      },
+    ],
+  },
+  privacy: {
+    title: 'Integritetspolicy',
+    updated: 'Senast uppdaterad 8 december 2026',
+    sections: [
+      {
+        heading: 'Vem som ansvarar',
+        body: '%{controller} är personuppgiftsansvarig för Pouchd. Har du frågor om dina uppgifter, eller vill du använda dina rättigheter nedan, mejla %{email}.',
+      },
+      {
+        heading: 'Uppgifter vi sparar',
+        body: 'Konto: ett id från Apple eller Google, eller din e-postadress, beroende på hur du loggar in. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat och anmälningar du gör.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språkval, att du har bekräftat att du är 18 år och din inloggning.',
+      },
+      {
+        heading: 'Det vi inte samlar in',
+        body: 'Vi sparar inte var du är. Bilder sparas om innan de laddas upp, så att metadata som plats tas bort. Pouchd har ingen reklam, spårar dig inte mellan appar och webbplatser, använder inga analystjänster från tredje part och säljer aldrig dina uppgifter.',
+      },
+      {
+        heading: 'Vem som ser vad',
+        body: 'Andra användare ser ditt användarnamn, ditt förnamn med första bokstaven i efternamnet (till exempel "Ella P."), dina bilder, incheckningar, kommentarer och gillningar. Ditt fullständiga efternamn och din e-postadress visas aldrig. Anmälningar och varumärkesanspråk ser bara vi.\n\nTänk på att dina incheckningar visar för andra att du använder nikotin- eller koffeinprodukter. Du väljer själv vad du lägger upp.',
+      },
+      {
+        heading: 'Varför vi använder uppgifterna',
+        body: 'För att kunna erbjuda Pouchd enligt användarvillkoren: ditt konto, din profil, flödet, vänner och betyg (avtal). För att hålla Pouchd säkert: gå igenom anmälningar, stoppa missbruk och falska konton och kontrollera varumärkesanspråk (berättigat intresse). Och när lagen kräver det (rättslig förpliktelse).',
+      },
+      {
+        heading: 'Vilka som hjälper oss',
+        body: 'Supabase lagrar databasen, bilderna och inloggningen på servrar i Stockholm. Apple och Google sköter inloggningen om du väljer dem. Om du loggar in med e-post skickas koden via en e-posttjänst. De får bara de uppgifter som behövs för det, och får inte använda dem till något annat.',
+      },
+      {
+        heading: 'Hur länge vi sparar',
+        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar och bilder bort direkt. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
+      },
+      {
+        heading: 'Dina rättigheter',
+        body: 'Du har rätt att få veta vilka uppgifter vi har om dig och få en kopia av dem, att få fel rättade, att få dem raderade, att invända mot hur vi använder dem och att få ut dem i ett format du kan ta med dig. Mejla %{email}, så svarar vi inom en månad. Är du inte nöjd kan du klaga hos Integritetsskyddsmyndigheten (imy.se).',
+      },
+      {
+        heading: 'Ålder',
+        body: 'Pouchd är bara för dig som är 18 år eller äldre. Vi raderar konton som tillhör någon yngre.',
+      },
+      {
+        heading: 'Ändringar',
+        body: 'Vi uppdaterar policyn när appen ändras. Vid större ändringar berättar vi det i appen.',
       },
     ],
   },

@@ -51,7 +51,9 @@ In demo mode, claims are approved on the spot so you can try the brand tools.
 
 ## Sign-in
 
-The flow is: age gate → sign in → pick a username → app. Profile → Account has **Sign out** and **Delete account** (the App Store requires account deletion).
+The flow is: age gate → sign in → pick a username → app.
+
+Which buttons the sign-in screen shows comes from `EXPO_PUBLIC_SIGN_IN_METHODS` in `.env` (`apple`, `google`, `email`, comma-separated; unset shows all, and so does demo mode). It's `apple` for now: email codes need custom SMTP before the template can include `{{ .Token }}`, and Google isn't set up yet. Where no shown method is available (Android and the web with Apple only), the screen says sign-in is iOS-only for now. Profile → Account has **Sign out** and **Delete account** (the App Store requires account deletion).
 
 **Apple** (iOS only, using the native sheet). Apple requires it on iOS because Google sign-in is offered.
 1. In the Apple Developer portal, enable *Sign in with Apple* on the App ID `app.pouchd`.
@@ -81,6 +83,10 @@ The flow is: age gate → sign in → pick a username → app. Profile → Accou
 Tests: `deno test supabase/functions/delete-account`.
 
 In demo mode (no `.env`), every button signs you in locally so you can try the whole flow, and any 6-digit email code works.
+
+## Privacy policy
+
+The privacy policy lives in `src/i18n/{sv,en}.ts` under `privacy` and shows in the app (Profile → Privacy policy, and linked from onboarding). It describes what the app stores today: if you add analytics, crash reporting, location or another service, update it. Before launch, set `DATA_CONTROLLER` and `SUPPORT_EMAIL` in `src/constants/legal.ts`. App Store Connect also needs it at a public URL.
 
 ## Moderation
 

@@ -12,9 +12,16 @@
       "bundleIdentifier": "app.pouchd",
       "supportsTablet": false,
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "sv"
+        ]
       },
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -76,6 +83,17 @@
     "locales": {
       "en": "./languages/en.json",
       "sv": "./languages/sv.json"
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "bb9516bf-8521-4f74-82e0-b7d5afdf2a12"
+      }
+    },
+    "owner": "surerox"
   }
 }

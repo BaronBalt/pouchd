@@ -53,13 +53,12 @@ export default function OnboardingScreen() {
       .catch(() => {});
   }, []);
   const [accepted, setAccepted] = useState(false);
-  const [showTerms, setShowTerms] = useState(false);
+  const [showDoc, setShowDoc] = useState<'terms' | 'privacy' | null>(null);
   const insets = useSafeAreaInsets();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<'taken' | 'error' | null>(null);
 
-  const valid =
-    USERNAME_RE.test(username) && !!firstName.trim() && !!lastName.trim() && accepted;
+  const valid = USERNAME_RE.test(username) && !!firstName.trim() && !!lastName.trim() && accepted;
   const preview = firstName.trim() ? shortName(firstName, lastName) : null;
 
   async function save() {
@@ -191,12 +190,22 @@ export default function OnboardingScreen() {
               />
               <ThemedText>{t('terms.accept')}</ThemedText>
             </Pressable>
-            <Pressable onPress={() => setShowTerms(true)} accessibilityRole="link" hitSlop={8}>
+            <Pressable onPress={() => setShowDoc('terms')} accessibilityRole="link" hitSlop={8}>
               <ThemedText style={{ color: theme.tint, fontWeight: '600' }}>
                 {t('terms.acceptLink')}
               </ThemedText>
             </Pressable>
           </View>
+
+          <Pressable
+            onPress={() => setShowDoc('privacy')}
+            accessibilityRole="link"
+            hitSlop={8}
+            style={styles.privacyLink}>
+            <ThemedText type="small" style={{ color: theme.tint }}>
+              {t('onboarding.privacyLink')}
+            </ThemedText>
+          </Pressable>
 
           {error === 'error' && (
             <ThemedText style={{ color: '#E5484D' }}>{t('onboarding.error')}</ThemedText>
@@ -221,22 +230,22 @@ export default function OnboardingScreen() {
 
       {/* An overlay, not a route: during onboarding only that screen is reachable. */}
       <Modal
-        visible={showTerms}
+        visible={showDoc !== null}
         animationType="slide"
         presentationStyle="pageSheet"
-        onRequestClose={() => setShowTerms(false)}>
+        onRequestClose={() => setShowDoc(null)}>
         <ThemedView style={[styles.flex, Platform.OS !== 'ios' && { paddingTop: insets.top }]}>
           <View style={[styles.termsHeader, { borderBottomColor: theme.separator }]}>
             <ThemedText type="smallBold" style={styles.flex}>
-              {t('terms.title')}
+              {t(showDoc === 'privacy' ? 'privacy.title' : 'terms.title')}
             </ThemedText>
-            <Pressable onPress={() => setShowTerms(false)} accessibilityRole="button" hitSlop={8}>
+            <Pressable onPress={() => setShowDoc(null)} accessibilityRole="button" hitSlop={8}>
               <ThemedText style={{ color: theme.tint, fontWeight: '600' }}>
                 {t('terms.close')}
               </ThemedText>
             </Pressable>
           </View>
-          <TermsContent bottomInset={insets.bottom} />
+          <TermsContent doc={showDoc ?? 'terms'} bottomInset={insets.bottom} />
         </ThemedView>
       </Modal>
     </ThemedView>
@@ -273,6 +282,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   termsRow: { flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap' },
+  privacyLink: { alignSelf: 'flex-start', marginTop: -Spacing.two },
   termsCheck: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   button: { height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
 });

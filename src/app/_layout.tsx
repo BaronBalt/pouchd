@@ -57,6 +57,7 @@ function RootStack() {
         <Stack.Screen name="report" options={{ title: t('report.title') }} />
         <Stack.Screen name="brand-claim" options={{ title: t('brandClaim.title') }} />
         <Stack.Screen name="terms" options={{ title: t('terms.title') }} />
+        <Stack.Screen name="privacy" options={{ title: t('privacy.title') }} />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
       </Stack.Protected>
       <Stack.Protected guard={!confirmed}>
