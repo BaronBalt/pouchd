@@ -72,7 +72,8 @@ type CheckInRow = {
 };
 
 // Liker ids come along so one request gives both the count and whether you liked it.
-const CHECKIN_SELECT = `id, rating, note, photo_path, created_at, user:profiles!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
+// checkins reach profiles twice (author, and through checkin_likes), so name the author key.
+const CHECKIN_SELECT = `id, rating, note, photo_path, created_at, user:profiles!checkins_user_id_fkey!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
 
 type CommentRow = {
   id: string;
