@@ -1,11 +1,8 @@
-/**
- * Where users reach you about reports and their data. Shown in the terms.
- * TODO before launch: replace with an address you read. App Store review checks it.
- */
-export const SUPPORT_EMAIL = 'support@pouchd.app';
+/** Where users reach you about reports and their data. Shown in the terms and privacy policy. */
+export const SUPPORT_EMAIL = 'walteralmgren@proton.me';
 
 /**
  * Who is responsible for users' data (the "data controller"), named in the privacy policy.
- * TODO before launch: your legal name, or your company's once you have one.
+ * Change to the company's name if one takes over the app.
  */
-export const DATA_CONTROLLER = 'Pouchd';
+export const DATA_CONTROLLER = 'Walter Almgren';
