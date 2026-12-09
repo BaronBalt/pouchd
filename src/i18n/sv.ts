@@ -189,11 +189,11 @@ const sv: Translations = {
     close: 'Klar',
     acceptLink: 'användarvillkoren',
     required: 'Du behöver godkänna villkoren för att fortsätta.',
-    updated: 'Senast uppdaterade 8 december 2026',
+    updated: 'Senast uppdaterade 9 december 2026',
     sections: [
       {
         heading: 'Om Pouchd',
-        body: 'Pouchd är en gemenskap där vuxna betygsätter och loggar snus, nikotinportioner och koffeinportioner. Pouchd säljer inga produkter och får inte betalt av någon för att visa, lyfta fram eller ranka produkter. Betyg och topplistor bygger bara på användarnas egna incheckningar.',
+        body: 'Pouchd är en gemenskap där vuxna betygsätter och loggar snus, nikotinportioner och koffeinportioner. Pouchd säljer inga produkter och får inte betalt av någon för att visa, lyfta fram eller ranka produkter. Betygen bygger bara på användarnas egna incheckningar.',
       },
       {
         heading: 'Åldersgräns',
@@ -201,7 +201,7 @@ const sv: Translations = {
       },
       {
         heading: 'Ditt innehåll',
-        body: 'Du ansvarar för det du lägger upp: incheckningar, kommentarer, bilder och din profil. Lägg bara upp bilder du själv har tagit eller har rätt att dela. Genom att lägga upp innehåll ger du Pouchd rätt att visa det i appen, till exempel ditt foto på din incheckning.',
+        body: 'Du ansvarar för det du lägger upp: incheckningar, kommentarer, bilder och din profil. Lägg bara upp bilder du själv har tagit eller har rätt att dela, och koppla bara en streckkod till den portion den sitter på. Genom att lägga upp innehåll ger du Pouchd rätt att visa det i appen, till exempel ditt foto på din incheckning.',
       },
       {
         heading: 'Det här är inte tillåtet',
@@ -209,11 +209,11 @@ const sv: Translations = {
       },
       {
         heading: 'Varumärken',
-        body: 'Ett företag kan göra anspråk på sitt varumärke. Vi kontrollerar varje anspråk innan det godkänns. Godkända varumärken får en verifierad markering och kan ladda upp produktbilder och logga för sina egna produkter, men inget annat. Varumärken betalar inte för att synas, kan inte påverka betyg, ordning eller topplistor, och kan inte ändra, svara på eller ta bort användarnas incheckningar och kommentarer. Bilderna ska visa produkten, inte vara reklam.',
+        body: 'Ett företag kan göra anspråk på sitt varumärke. Vi kontrollerar varje anspråk innan det godkänns. Godkända varumärken får en verifierad markering och kan ladda upp produktbilder och logga för sina egna produkter, men inget annat. Varumärken betalar inte för att synas, kan inte påverka betyg eller i vilken ordning produkter visas, och kan inte ändra, svara på eller ta bort användarnas incheckningar och kommentarer. Bilderna ska visa produkten, inte vara reklam.',
       },
       {
         heading: 'Anmäla och blockera',
-        body: 'Du kan anmäla incheckningar, kommentarer och profiler, och blockera andra användare. Vi går igenom anmälningar, normalt inom 24 timmar, och tar bort innehåll och konton som bryter mot villkoren.',
+        body: 'Du kan anmäla incheckningar, kommentarer, profiler och streckkoder som är kopplade till fel portion, och blockera andra användare. Vi går igenom anmälningar, normalt inom 24 timmar, och tar bort innehåll och konton som bryter mot villkoren.',
       },
       {
         heading: 'Hälsa',
@@ -221,7 +221,7 @@ const sv: Translations = {
       },
       {
         heading: 'Ditt konto',
-        body: 'Du kan radera ditt konto när som helst under Profil → Inställningar. Då raderas din profil, dina incheckningar, kommentarer, gillningar och bilder.',
+        body: 'Du kan radera ditt konto när som helst under Profil → Inställningar. Då raderas din profil, dina incheckningar, kommentarer, gillningar och bilder. Streckkoder du har kopplat till en portion ligger kvar, men utan koppling till dig.',
       },
       {
         heading: 'Kontakt',
@@ -231,7 +231,7 @@ const sv: Translations = {
   },
   privacy: {
     title: 'Integritetspolicy',
-    updated: 'Senast uppdaterad 8 december 2026',
+    updated: 'Senast uppdaterad 9 december 2026',
     sections: [
       {
         heading: 'Vem som ansvarar',
@@ -239,7 +239,7 @@ const sv: Translations = {
       },
       {
         heading: 'Uppgifter vi sparar',
-        body: 'Konto: ett id från Apple eller Google, eller din e-postadress, beroende på hur du loggar in. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språkval, att du har bekräftat att du är 18 år och din inloggning.',
+        body: 'Konto: ett id och din e-postadress från Apple eller Google, beroende på vilket du loggar in med, och när du godkände användarvillkoren. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språk, utseende (ljust eller mörkt), att du har bekräftat att du är 18 år och din inloggning.\n\nTekniska loggar: när du använder appen sparar Supabase loggar med bland annat IP-adress och tidpunkt, för drift och säkerhet. De raderas automatiskt efter en kort tid.',
       },
       {
         heading: 'Det vi inte samlar in',
@@ -247,7 +247,7 @@ const sv: Translations = {
       },
       {
         heading: 'Vem som ser vad',
-        body: 'Andra användare ser ditt användarnamn, ditt förnamn med första bokstaven i efternamnet (till exempel "Ella P."), dina bilder, incheckningar, kommentarer och gillningar. Ditt fullständiga efternamn och din e-postadress visas aldrig. Anmälningar och varumärkesanspråk ser bara vi.\n\nTänk på att dina incheckningar visar för andra att du använder nikotin- eller koffeinprodukter. Du väljer själv vad du lägger upp.',
+        body: 'Alla med ett Pouchd-konto, inte bara dina vänner, ser ditt användarnamn, ditt förnamn med första bokstaven i efternamnet (till exempel "Ella P."), dina bilder, incheckningar, kommentarer och gillningar. Bilder lagras med långa, slumpmässiga länkar och kan öppnas av den som har länken. Ditt fullständiga efternamn och din e-postadress visas aldrig. Anmälningar och varumärkesanspråk ser bara vi.\n\nTänk på att dina incheckningar visar för andra att du använder nikotin- eller koffeinprodukter. Du väljer själv vad du lägger upp.',
       },
       {
         heading: 'Varför vi använder uppgifterna',
@@ -255,11 +255,11 @@ const sv: Translations = {
       },
       {
         heading: 'Vilka som hjälper oss',
-        body: 'Supabase lagrar databasen, bilderna och inloggningen på servrar i Stockholm. Apple och Google sköter inloggningen om du väljer dem. Om du loggar in med e-post skickas koden via en e-posttjänst. De får bara de uppgifter som behövs för det, och får inte använda dem till något annat.',
+        body: 'Supabase lagrar databasen, bilderna och inloggningen på servrar i Stockholm. Apple eller Google sköter inloggningen, beroende på vilket du väljer. De får bara de uppgifter som behövs för det, och får inte använda dem till något annat.',
       },
       {
         heading: 'Hur länge vi sparar',
-        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil → Inställningar tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar och bilder bort direkt. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
+        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil → Inställningar tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar, varumärkesanspråk och bilder bort direkt. Streckkoder du har kopplat ligger kvar utan koppling till dig. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
       },
       {
         heading: 'Dina rättigheter',

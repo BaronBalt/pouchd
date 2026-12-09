@@ -186,11 +186,11 @@ const en = {
     close: 'Done',
     acceptLink: 'terms of use',
     required: 'You need to accept the terms to continue.',
-    updated: 'Last updated 8 December 2026',
+    updated: 'Last updated 9 December 2026',
     sections: [
       {
         heading: 'About Pouchd',
-        body: "Pouchd is a community where adults rate and log snus, nicotine pouches and caffeine pouches. Pouchd does not sell any products and is not paid by anyone to show, feature or rank products. Ratings and top lists are based only on users' own check-ins.",
+        body: "Pouchd is a community where adults rate and log snus, nicotine pouches and caffeine pouches. Pouchd does not sell any products and is not paid by anyone to show, feature or rank products. Ratings are based only on users' own check-ins.",
       },
       {
         heading: 'Age limit',
@@ -198,7 +198,7 @@ const en = {
       },
       {
         heading: 'Your content',
-        body: 'You are responsible for what you post: check-ins, comments, photos and your profile. Only post photos you took yourself or have the right to share. By posting, you give Pouchd permission to show the content in the app, for example your photo on your check-in.',
+        body: 'You are responsible for what you post: check-ins, comments, photos and your profile. Only post photos you took yourself or have the right to share, and only link a barcode to the pouch it’s on. By posting, you give Pouchd permission to show the content in the app, for example your photo on your check-in.',
       },
       {
         heading: 'Not allowed',
@@ -206,11 +206,11 @@ const en = {
       },
       {
         heading: 'Brands',
-        body: "A company can claim its brand. We check every claim before approving it. Approved brands get a verified badge and can upload product photos and a logo for their own products, and nothing else. Brands do not pay to be shown, cannot influence ratings, ordering or top lists, and cannot edit, reply to or remove users' check-ins and comments. Images must show the product, not advertise it.",
+        body: "A company can claim its brand. We check every claim before approving it. Approved brands get a verified badge and can upload product photos and a logo for their own products, and nothing else. Brands do not pay to be shown, cannot influence ratings or the order products are shown in, and cannot edit, reply to or remove users' check-ins and comments. Images must show the product, not advertise it.",
       },
       {
         heading: 'Reporting and blocking',
-        body: 'You can report check-ins, comments and profiles, and block other users. We review reports, normally within 24 hours, and remove content and accounts that break these terms.',
+        body: 'You can report check-ins, comments, profiles and barcodes linked to the wrong pouch, and block other users. We review reports, normally within 24 hours, and remove content and accounts that break these terms.',
       },
       {
         heading: 'Health',
@@ -218,7 +218,7 @@ const en = {
       },
       {
         heading: 'Your account',
-        body: 'You can delete your account at any time under Profile → Settings. Your profile, check-ins, comments, likes and photos are then deleted.',
+        body: 'You can delete your account at any time under Profile → Settings. Your profile, check-ins, comments, likes and photos are then deleted. Barcodes you linked to a pouch stay, but no longer connected to you.',
       },
       {
         heading: 'Contact',
@@ -228,7 +228,7 @@ const en = {
   },
   privacy: {
     title: 'Privacy policy',
-    updated: 'Last updated 8 December 2026',
+    updated: 'Last updated 9 December 2026',
     sections: [
       {
         heading: 'Who is responsible',
@@ -236,7 +236,7 @@ const en = {
       },
       {
         heading: 'What we store',
-        body: 'Account: an ID from Apple or Google, or your email address, depending on how you sign in. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language choice, that you confirmed you are 18, and your sign-in session.',
+        body: 'Account: an ID and your email address from Apple or Google, depending on which you sign in with, and when you accepted the terms of use. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language, your appearance setting (light or dark), that you confirmed you are 18, and your sign-in session.\n\nTechnical logs: when you use the app, Supabase keeps logs including your IP address and the time, for running and securing the service. They are deleted automatically after a short time.',
       },
       {
         heading: "What we don't collect",
@@ -244,7 +244,7 @@ const en = {
       },
       {
         heading: 'Who sees what',
-        body: 'Other users see your username, your first name with the first letter of your last name (for example "Ella P."), your pictures, check-ins, comments and likes. Your full last name and your email address are never shown. Only we see reports and brand claims.\n\nKeep in mind that your check-ins show others that you use nicotine or caffeine products. You choose what you post.',
+        body: 'Everyone with a Pouchd account, not only your friends, sees your username, your first name with the first letter of your last name (for example "Ella P."), your pictures, check-ins, comments and likes. Photos are stored at long, random links and can be opened by anyone who has the link. Your full last name and your email address are never shown. Only we see reports and brand claims.\n\nKeep in mind that your check-ins show others that you use nicotine or caffeine products. You choose what you post.',
       },
       {
         heading: 'Why we use it',
@@ -252,11 +252,11 @@ const en = {
       },
       {
         heading: 'Who helps us',
-        body: 'Supabase stores the database, photos and sign-in on servers in Stockholm, Sweden. Apple and Google handle sign-in if you choose them. If you sign in with email, the code is sent through an email service. They only get the data needed for that and may not use it for anything else.',
+        body: 'Supabase stores the database, photos and sign-in on servers in Stockholm, Sweden. Apple or Google handles sign-in, depending on which you choose. They only get the data needed for that and may not use it for anything else.',
       },
       {
         heading: 'How long we keep it',
-        body: 'For as long as you keep your account. When you delete it under Profile → Settings, your profile, names, check-ins, comments, likes, friends, reports and photos are removed straight away. Copies in backups may remain for a short time until they are overwritten.',
+        body: 'For as long as you keep your account. When you delete it under Profile → Settings, your profile, names, check-ins, comments, likes, friends, reports, brand claims and photos are removed straight away. Barcodes you linked stay, no longer connected to you. Copies in backups may remain for a short time until they are overwritten.',
       },
       {
         heading: 'Your rights',
