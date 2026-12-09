@@ -19,6 +19,13 @@ export function withPlatformCatalog(repo: Repository): Repository {
       if (opts.type && !visible(opts.type)) return [];
       return (await repo.listProducts(opts)).filter((p) => visible(p.type));
     },
+    async getFavorites(userId) {
+      return (await repo.getFavorites(userId)).filter((f) => visible(f.product.type));
+    },
+    async listTopRated(opts = {}) {
+      if (opts.type && !visible(opts.type)) return [];
+      return (await repo.listTopRated(opts)).filter((p) => visible(p.type));
+    },
     async getProduct(id) {
       const p = await repo.getProduct(id);
       return p && visible(p.type) ? p : null;

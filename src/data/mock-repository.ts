@@ -18,6 +18,7 @@ import {
   type BarcodeLink,
   type CheckIn,
   type CheckInBase,
+  type CheckInTag,
   type Comment,
   type FriendStatus,
   type Product,
@@ -36,6 +37,16 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
   const reports: { key: string }[] = [];
   const barcodes = new Map<string, BarcodeLink>();
   let nameChosen = false;
+  // Ella's favourites, so other people's profiles have something to show.
+  const favorites = new Map<string, (string | null)[]>([
+    [
+      'u1',
+      seedCheckIns
+        .filter((c) => c.user.id === 'u1')
+        .map((c) => c.product.id)
+        .slice(0, 3),
+    ],
+  ]);
   let notificationSettings = { ...DEFAULT_NOTIFICATION_SETTINGS };
   const checkInAlerts = new Set<string>();
   // A few to look at: the pending friend request and a friend's latest check-in.
@@ -264,7 +275,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       else me.bannerUrl = localUri;
       return { ...me };
     },
-    async createCheckIn({ productId, rating, note, location, photoUri }) {
+    async createCheckIn({ productId, rating, note, location, tags, photoUri }) {
       const product = seedProducts.find((p) => p.id === productId);
       if (!product) throw new Error(`Unknown product ${productId}`);
       const checkIn: CheckInBase = {
@@ -274,6 +285,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
         rating,
         note,
         location: location?.trim() || null,
+        tags: tags ?? [],
         photoUrl: photoUri ?? null,
         createdAt: new Date().toISOString(),
       };
@@ -306,12 +318,13 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       comments.push(comment);
       return comment;
     },
-    async updateCheckIn(id, { rating, note, location, photoUri }) {
+    async updateCheckIn(id, { rating, note, location, tags, photoUri }) {
       const c = checkIns.find((x) => x.id === id && x.user.id === me.id);
       if (!c) throw new Error('Check-in not found or not yours');
       c.rating = rating;
       c.note = note.trim();
       c.location = location?.trim() || null;
+      c.tags = tags;
       if (photoUri !== undefined) c.photoUrl = photoUri;
       return withSocial(c);
     },
@@ -360,6 +373,54 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
     async setBrandLogo(brand, localUri) {
       if (!brandMembers.has(brand)) throw new Error('Not a member of this brand');
       brandLogos.set(brand, localUri);
+    },
+    async setBio(bio) {
+      me.bio = bio?.trim() || null;
+      return { ...me };
+    },
+    async listUserFriends(userId) {
+      // Your own friends, or a friend's; in demo mode friends' friends are made up.
+      if (userId === me.id) return this.listFriends();
+      if (!friendIds().includes(userId)) return [];
+      return seedProfiles.filter((p) => p.id !== userId && p.id !== me.id).slice(0, 2);
+    },
+    async getFavorites(userId) {
+      const list = favorites.get(userId) ?? [];
+      return list.flatMap((id, i) => {
+        const p = id ? seedProducts.find((x) => x.id === id) : undefined;
+        return p ? [{ position: i + 1, product: withStats(p) }] : [];
+      });
+    },
+    async setFavorite(position, productId) {
+      const list = (favorites.get(me.id) ?? [null, null, null]).map((id) =>
+        id === productId ? null : id,
+      );
+      list[position - 1] = productId;
+      favorites.set(me.id, list);
+    },
+    async getRatingCounts(productId) {
+      const counts = Array<number>(10).fill(0);
+      for (const c of checkIns) {
+        if (c.product.id === productId && c.rating != null) counts[Math.round(c.rating * 2) - 1]++;
+      }
+      return counts;
+    },
+    async getTagCounts(productId) {
+      const counts = new Map<CheckInTag, number>();
+      for (const c of checkIns) {
+        if (c.product.id !== productId) continue;
+        for (const tag of c.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+      return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count);
+    },
+    async listTopRated({ type } = {}) {
+      // Demo mode has few ratings, so any rated product counts.
+      return seedProducts
+        .filter((p) => !type || p.type === type)
+        .map(withStats)
+        .filter((p) => p.ratingCount > 0)
+        .sort((a, b) => (b.avgRating ?? 0) - (a.avgRating ?? 0) || b.ratingCount - a.ratingCount)
+        .slice(0, 50);
     },
     async listNotifications() {
       return notifications.filter((n) => !blocked.has(n.actor.id)).map((n) => ({ ...n }));

@@ -1,18 +1,22 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CheckInAlertButton } from '@/components/checkin-alert-button';
 import { CheckInCard } from '@/components/checkin-card';
+import { FavoritesSection } from '@/components/favorites-section';
 import { FriendButton } from '@/components/friend-button';
 import { GlassSurface } from '@/components/glass-surface';
 import { HeaderMenuButton } from '@/components/header-menu-button';
 import { ProfileHero, ProfileStats } from '@/components/profile-hero';
 import { QueryState } from '@/components/query-state';
+import { countRatings, RatingChart } from '@/components/rating-chart';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { repo, useQuery } from '@/data';
+import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { showActions } from '@/lib/actions';
 import { blockWithConfirm, openReport, unblock } from '@/lib/moderation';
@@ -91,6 +95,9 @@ export default function UserScreen() {
             <FriendButton user={u} />
           )}
           {!isBlocked && <ProfileStats checkIns={list} />}
+          {!isBlocked && <FavoritesSection userId={u.id} />}
+          {!isBlocked && <RatingChart counts={countRatings(list.map((c) => c.rating))} />}
+          {!isBlocked && friendStatus.data === 'friends' && <TheirFriendsRow userId={u.id} />}
           {!isBlocked && (
             <View style={styles.section}>
               <ThemedText type="smallBold">{t('user.checkIns')}</ThemedText>
@@ -112,7 +119,44 @@ export default function UserScreen() {
   );
 }
 
+/** "12 friends ›" on a friend's profile, to the list of their friends. */
+function TheirFriendsRow({ userId }: { userId: string }) {
+  const { t } = useI18n();
+  const theme = useTheme();
+  const friends = useQuery(`user-friends:${userId}`, () => repo.listUserFriends(userId));
+  return (
+    <Pressable
+      onPress={() => router.push({ pathname: '/friends-of/[id]', params: { id: userId } })}
+      accessibilityRole="button">
+      <GlassSurface interactive style={styles.friendsRow}>
+        <SymbolView
+          name={{ ios: 'person.2.fill', android: 'group', web: 'group' }}
+          size={20}
+          tintColor={theme.tint}
+        />
+        <ThemedText type="smallBold" style={styles.flex}>
+          {friends.data ? t('friends.count', { count: friends.data.length }) : t('friends.title')}
+        </ThemedText>
+        <SymbolView
+          name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+          size={14}
+          tintColor={theme.textSecondary}
+        />
+      </GlassSurface>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  friendsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two + 4,
+    borderRadius: 18,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.three - 2,
+    borderCurve: 'continuous',
+  },
   flex: { flex: 1 },
   content: { paddingHorizontal: Spacing.three, gap: Spacing.four, marginTop: Spacing.three },
   section: { gap: Spacing.two + 4 },

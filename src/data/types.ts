@@ -49,6 +49,44 @@ export interface Profile {
   onboarded: boolean;
   avatarUrl: string | null;
   bannerUrl: string | null;
+  /** A short text about themselves, up to BIO_MAX_LENGTH characters. */
+  bio: string | null;
+}
+
+export const BIO_MAX_LENGTH = 160;
+
+/** How a pouch tastes. Same list as the database's check on checkins.tags. */
+export const FLAVOR_TAGS = [
+  'mint',
+  'sweet',
+  'sour',
+  'fruit',
+  'berry',
+  'citrus',
+  'vanilla',
+  'chocolate',
+  'coffee',
+  'licorice',
+  'spicy',
+  'cooling',
+] as const;
+/** How the pouch itself feels. */
+export const POUCH_TAGS = ['slim', 'thick', 'plump', 'soft', 'dry', 'moist'] as const;
+export type CheckInTag = (typeof FLAVOR_TAGS)[number] | (typeof POUCH_TAGS)[number];
+
+export interface TagCount {
+  tag: CheckInTag;
+  count: number;
+}
+/** A product needs this many ratings to appear among the highest rated. */
+export const MIN_RATINGS_FOR_TOP = 5;
+/** How many favourite pouches a profile shows. */
+export const FAVORITE_SLOTS = 3;
+
+export interface Favorite {
+  /** 1 to FAVORITE_SLOTS. */
+  position: number;
+  product: ProductWithStats;
 }
 
 export type ProfileImageKind = 'avatar' | 'banner';
@@ -121,6 +159,8 @@ export interface CheckInBase {
   note: string;
   /** Where it was made, as text ("Södermalm, Stockholm"), or null. */
   location: string | null;
+  /** Flavour and pouch tags, from FLAVOR_TAGS and POUCH_TAGS. */
+  tags: CheckInTag[];
   photoUrl: string | null;
   createdAt: string;
 }
@@ -153,6 +193,7 @@ export interface NewCheckIn {
   rating: number | null;
   note: string;
   location?: string | null;
+  tags?: CheckInTag[];
   /** Local file URI of an already resized photo, uploaded on save. */
   photoUri?: string | null;
 }
@@ -161,6 +202,7 @@ export interface CheckInEdit {
   rating: number | null;
   note: string;
   location: string | null;
+  tags: CheckInTag[];
   /** Leave out to keep the photo, null removes it, a local URI replaces it. */
   photoUri?: string | null;
 }
@@ -280,6 +322,18 @@ export interface Repository {
   setProductImage(productId: string, localUri: string): Promise<void>;
   /** For brand members: uploads a local (already resized) image as the brand's logo. */
   setBrandLogo(brand: string, localUri: string): Promise<void>;
+  setBio(bio: string | null): Promise<Profile>;
+  /** Someone's friends: your own, or a friend's. Others get an empty list. */
+  listUserFriends(userId: string): Promise<Profile[]>;
+  getFavorites(userId: string): Promise<Favorite[]>;
+  /** Puts a pouch in one of your favourite slots (null empties it). */
+  setFavorite(position: number, productId: string | null): Promise<void>;
+  /** Check-ins per rating, index 0 = 0.5 stars up to index 9 = 5 stars. */
+  getRatingCounts(productId: string): Promise<number[]>;
+  /** How often each tag was used on a product's check-ins, most used first. */
+  getTagCounts(productId: string): Promise<TagCount[]>;
+  /** Highest average rating, from products with at least MIN_RATINGS_FOR_TOP ratings. */
+  listTopRated(opts?: { type?: PouchType }): Promise<ProductWithStats[]>;
   /** Your notifications, newest first. */
   listNotifications(): Promise<AppNotification[]>;
   countUnreadNotifications(): Promise<number>;

@@ -10,6 +10,7 @@ import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
 import { PouchBadge } from '@/components/pouch-badge';
 import { QueryState } from '@/components/query-state';
+import { RatingChart } from '@/components/rating-chart';
 import { RatingStars } from '@/components/rating-stars';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -37,6 +38,8 @@ export default function ProductScreen() {
   const access = useQuery(`brand-access:${product.data?.brand ?? ''}`, () =>
     product.data ? repo.getBrandAccess(product.data.brand) : Promise.resolve(null),
   );
+  const ratingCounts = useQuery(`rating-counts:${id}`, () => repo.getRatingCounts(id));
+  const tagCounts = useQuery(`tag-counts:${id}`, () => repo.getTagCounts(id));
   const [uploading, setUploading] = useState<'photo' | 'logo' | null>(null);
   const p = product.data;
 
@@ -131,6 +134,19 @@ export default function ProductScreen() {
         </View>
 
         {p.description && <ThemedText>{p.description[language]}</ThemedText>}
+
+        {ratingCounts.data && <RatingChart counts={ratingCounts.data} />}
+
+        {!!tagCounts.data?.length && (
+          <View style={styles.tagsBlock}>
+            <ThemedText type="smallBold">{t('tags.common')}</ThemedText>
+            <View style={styles.tagRow}>
+              {tagCounts.data.slice(0, 8).map((c) => (
+                <Chip key={c.tag} label={`${t(`tags.${c.tag}`)} · ${c.count}`} />
+              ))}
+            </View>
+          </View>
+        )}
 
         <View style={styles.section}>
           <View style={styles.recentHeader}>
@@ -233,6 +249,8 @@ function CreditLine({ label, credit }: { label: string; credit: Credit }) {
 }
 
 const styles = StyleSheet.create({
+  tagsBlock: { gap: Spacing.two },
+  tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   flex: { flex: 1 },
   credit: { fontSize: 11, textAlign: 'center', textDecorationLine: 'underline' },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },

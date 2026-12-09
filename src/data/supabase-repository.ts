@@ -5,9 +5,11 @@ import { normalizeSearch } from '@/lib/search-text';
 
 import {
   DEFAULT_NOTIFICATION_SETTINGS,
+  MIN_RATINGS_FOR_TOP,
   shortName,
   UsernameTakenError,
   type BarcodeLink,
+  type CheckInTag,
   type NotificationKind,
   type BrandClaimStatus,
   type CheckIn,
@@ -60,9 +62,10 @@ type ProfileRow = {
   onboarded: boolean;
   avatar_path: string | null;
   banner_path: string | null;
+  bio: string | null;
 };
 
-const PROFILE_COLUMNS = 'id, username, display_name, onboarded, avatar_path, banner_path';
+const PROFILE_COLUMNS = 'id, username, display_name, onboarded, avatar_path, banner_path, bio';
 
 type NotificationRow = {
   id: string;
@@ -80,6 +83,7 @@ type CheckInRow = {
   rating: number | null;
   note: string | null;
   location: string | null;
+  tags: CheckInTag[] | null;
   photo_path: string | null;
   created_at: string;
   user: ProfileRow;
@@ -90,7 +94,7 @@ type CheckInRow = {
 
 // Liker ids come along so one request gives both the count and whether you liked it.
 // checkins reach profiles twice (author, and through checkin_likes), so name the author key.
-const CHECKIN_SELECT = `id, rating, note, location, photo_path, created_at, user:profiles!checkins_user_id_fkey!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
+const CHECKIN_SELECT = `id, rating, note, location, tags, photo_path, created_at, user:profiles!checkins_user_id_fkey!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
 
 type CommentRow = {
   id: string;
@@ -173,6 +177,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     onboarded: r.onboarded,
     avatarUrl: publicUrl('profile-images', r.avatar_path),
     bannerUrl: publicUrl('profile-images', r.banner_path),
+    bio: r.bio,
   });
 
   const toCheckIn = (r: CheckInRow, uid: string | null): CheckIn => ({
@@ -181,6 +186,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     product: toProduct(r.product),
     rating: r.rating == null ? null : Number(r.rating),
     note: r.note ?? '',
+    tags: r.tags ?? [],
     location: r.location ?? null,
     photoUrl: publicUrl('checkin-photos', r.photo_path),
     createdAt: r.created_at,
@@ -564,7 +570,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       }
       return toProfile(data as ProfileRow);
     },
-    async createCheckIn({ productId, rating, note, location, photoUri }) {
+    async createCheckIn({ productId, rating, note, location, tags, photoUri }) {
       const uid = await userId();
       const photoPath = photoUri ? await upload('checkin-photos', photoUri) : null;
       const { data, error } = await supabase
@@ -575,6 +581,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
           rating,
           note: note || null,
           location: location?.trim() || null,
+          tags: tags ?? [],
           photo_path: photoPath,
         })
         .select(CHECKIN_SELECT)
@@ -626,12 +633,13 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       if (error) throw error;
       return toComment(data as unknown as CommentRow);
     },
-    async updateCheckIn(id, { rating, note, location, photoUri }) {
+    async updateCheckIn(id, { rating, note, location, tags, photoUri }) {
       const uid = await userId();
       const changes: Record<string, unknown> = {
         rating,
         note: note.trim() || null,
         location: location?.trim() || null,
+        tags,
       };
       let oldPhoto: string | null = null;
       if (photoUri !== undefined) {
@@ -779,6 +787,86 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
           .catch(() => {});
         throw error;
       }
+    },
+    async setBio(bio) {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({ bio: bio?.trim() || null })
+        .eq('id', uid)
+        .select(PROFILE_COLUMNS)
+        .single();
+      if (error) throw error;
+      return toProfile(data as ProfileRow);
+    },
+    async listUserFriends(target) {
+      const { data, error } = await supabase
+        .rpc('list_user_friends', { p_user: target })
+        .select(PROFILE_COLUMNS);
+      if (error) throw error;
+      return (data as unknown as ProfileRow[]).map(toProfile);
+    },
+    async getFavorites(target) {
+      const { data: rows, error } = await supabase
+        .from('profile_favorites')
+        .select('position, product_id')
+        .eq('user_id', target)
+        .order('position');
+      if (error) throw error;
+      if (!rows.length) return [];
+      const { data: products, error: productError } = await supabase
+        .from('products_with_stats')
+        .select('*')
+        .in(
+          'id',
+          rows.map((r) => r.product_id),
+        );
+      if (productError) throw productError;
+      const byId = new Map((products as ProductRow[]).map((p) => [p.id, toProductWithStats(p)]));
+      return rows.flatMap((r) => {
+        const product = byId.get(r.product_id);
+        return product ? [{ position: r.position, product }] : [];
+      });
+    },
+    async setFavorite(position, productId) {
+      const { error } = await supabase.rpc('set_favorite', {
+        p_position: position,
+        p_product: productId,
+      });
+      if (error) throw error;
+    },
+    async getRatingCounts(productId) {
+      const { data, error } = await supabase.rpc('product_rating_counts', {
+        p_product: productId,
+      });
+      if (error) throw error;
+      const counts = Array<number>(10).fill(0);
+      for (const r of data as { rating: number | string; count: number | string }[]) {
+        const i = Math.round(Number(r.rating) * 2) - 1;
+        if (i >= 0 && i < 10) counts[i] = Number(r.count);
+      }
+      return counts;
+    },
+    async getTagCounts(productId) {
+      const { data, error } = await supabase.rpc('product_tag_counts', { p_product: productId });
+      if (error) throw error;
+      return (data as { tag: CheckInTag; count: number | string }[]).map((r) => ({
+        tag: r.tag,
+        count: Number(r.count),
+      }));
+    },
+    async listTopRated({ type } = {}) {
+      let q = supabase
+        .from('products_with_stats')
+        .select('*')
+        .gte('rating_count', MIN_RATINGS_FOR_TOP)
+        .order('avg_rating', { ascending: false })
+        .order('rating_count', { ascending: false })
+        .limit(50);
+      if (type) q = q.eq('type', type);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data as ProductRow[]).map(toProductWithStats);
     },
     async listNotifications() {
       const { data, error } = await supabase

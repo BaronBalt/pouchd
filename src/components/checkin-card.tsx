@@ -87,6 +87,11 @@ export function CheckInCard({
             )}
             {checkIn.rating != null && <RatingStars value={checkIn.rating} size={14} />}
             {!!checkIn.note && <ThemedText type="small">{checkIn.note}</ThemedText>}
+            {checkIn.tags.length > 0 && (
+              <ThemedText type="small" themeColor="textSecondary">
+                {checkIn.tags.map((tag) => t(`tags.${tag}`)).join(' · ')}
+              </ThemedText>
+            )}
             {/* With the author shown, the place is already in the header line. */}
             {!showUser && checkIn.location && <CheckInLocation location={checkIn.location} />}
             {checkIn.photoUrl && (

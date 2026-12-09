@@ -6,7 +6,7 @@ import { GlassSurface } from '@/components/glass-surface';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { NAME_MAX_LENGTH, repo, shortName, useQuery } from '@/data';
+import { BIO_MAX_LENGTH, NAME_MAX_LENGTH, repo, shortName, useQuery } from '@/data';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
@@ -28,13 +28,15 @@ function EditProfileForm({ saved }: { saved: { firstName: string; lastName: stri
   const savedFirst = saved?.firstName ?? '';
   const savedLast = saved?.lastName ?? '';
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '');
+  const [bio, setBio] = useState(profile?.bio ?? '');
   const [firstName, setFirstName] = useState(savedFirst);
   const [lastName, setLastName] = useState(savedLast);
   const [saving, setSaving] = useState(false);
 
   const namesChanged = firstName.trim() !== savedFirst || lastName.trim() !== savedLast;
   const displayChanged = displayName.trim() !== (profile?.displayName ?? '');
-  const changed = namesChanged || displayChanged;
+  const bioChanged = bio.trim() !== (profile?.bio ?? '');
+  const changed = namesChanged || displayChanged || bioChanged;
   const fallback = shortName(firstName, lastName) || (profile ? `@${profile.username}` : '');
 
   async function save() {
@@ -46,6 +48,7 @@ function EditProfileForm({ saved }: { saved: { firstName: string; lastName: stri
         await repo.updateMyProfile({ username: profile.username, firstName, lastName });
       }
       if (displayChanged) await repo.setDisplayName(displayName.trim() || null);
+      if (bioChanged) await repo.setBio(bio.trim() || null);
       await refreshProfile();
       router.back();
     } catch {
@@ -81,6 +84,23 @@ function EditProfileForm({ saved }: { saved: { firstName: string; lastName: stri
           />
           <ThemedText type="small" themeColor="textSecondary">
             {t('editProfile.displayNameHint', { fallback })}
+          </ThemedText>
+        </View>
+
+        <View style={styles.field}>
+          <ThemedText type="smallBold">{t('editProfile.bio')}</ThemedText>
+          <TextInput
+            value={bio}
+            onChangeText={setBio}
+            placeholder={t('editProfile.bioPlaceholder')}
+            placeholderTextColor={theme.textSecondary}
+            maxLength={BIO_MAX_LENGTH}
+            multiline
+            accessibilityLabel={t('editProfile.bio')}
+            style={[inputStyle, styles.bioInput]}
+          />
+          <ThemedText type="small" themeColor="textSecondary" style={styles.counter}>
+            {bio.length}/{BIO_MAX_LENGTH}
           </ThemedText>
         </View>
 
@@ -145,6 +165,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     borderCurve: 'continuous',
   },
+  bioInput: { height: 96, paddingTop: Spacing.three, textAlignVertical: 'top' },
+  counter: { alignSelf: 'flex-end' },
   button: { height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   dim: { opacity: 0.5 },
 });

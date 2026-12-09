@@ -5,12 +5,14 @@ import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
 import { RatingStars } from '@/components/rating-stars';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { FLAVOR_TAGS, POUCH_TAGS, type CheckInTag } from '@/data';
 import { useI18n } from '@/i18n';
 import type { PickedImage } from '@/lib/pick-image';
 import { selectImage } from '@/lib/select-image';
@@ -22,6 +24,7 @@ export interface CheckInFormValues {
   rating: number | null;
   note: string;
   location: string | null;
+  tags: CheckInTag[];
   /** Undefined when the photo wasn't touched, null when removed, else the new local file. */
   photoUri: string | null | undefined;
 }
@@ -41,6 +44,7 @@ export function CheckInForm({
     rating: number | null;
     note: string;
     location: string | null;
+    tags: CheckInTag[];
     photoUrl: string | null;
   };
   saveLabel: string;
@@ -55,6 +59,11 @@ export function CheckInForm({
   const [rating, setRating] = useState<number | null>(initial?.rating ?? null);
   const [note, setNote] = useState(initial?.note ?? '');
   const [location, setLocation] = useState(initial?.location ?? '');
+  const [tags, setTags] = useState<CheckInTag[]>(initial?.tags ?? []);
+  const toggleTag = (tag: CheckInTag) =>
+    setTags((current) =>
+      current.includes(tag) ? current.filter((x) => x !== tag) : [...current, tag],
+    );
   const [photo, setPhoto] = useState<FormPhoto | null>(
     initial?.photoUrl ? { uri: initial.photoUrl } : null,
   );
@@ -75,6 +84,7 @@ export function CheckInForm({
         rating,
         note: note.trim(),
         location: location.trim() || null,
+        tags,
         photoUri: photoChanged ? (photo?.uri ?? null) : undefined,
       });
     } catch {
@@ -171,6 +181,19 @@ export function CheckInForm({
           )}
         </View>
 
+        <TagPicker
+          title={t('tags.flavor')}
+          options={FLAVOR_TAGS}
+          selected={tags}
+          onToggle={toggleTag}
+        />
+        <TagPicker
+          title={t('tags.pouch')}
+          options={POUCH_TAGS}
+          selected={tags}
+          onToggle={toggleTag}
+        />
+
         {photo ? (
           <View>
             {/* Tap the photo to replace it; the x removes it. Siblings, not nested buttons. */}
@@ -232,7 +255,38 @@ export function CheckInForm({
   );
 }
 
+function TagPicker({
+  title,
+  options,
+  selected,
+  onToggle,
+}: {
+  title: string;
+  options: readonly CheckInTag[];
+  selected: CheckInTag[];
+  onToggle: (tag: CheckInTag) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <View style={styles.tagBlock}>
+      <ThemedText type="smallBold">{title}</ThemedText>
+      <View style={styles.tagRow}>
+        {options.map((tag) => (
+          <Chip
+            key={tag}
+            label={t(`tags.${tag}`)}
+            selected={selected.includes(tag)}
+            onPress={() => onToggle(tag)}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  tagBlock: { gap: Spacing.two },
+  tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   flex: { flex: 1 },
   content: { padding: Spacing.four, gap: Spacing.four },
   title: { fontSize: 26, lineHeight: 32 },

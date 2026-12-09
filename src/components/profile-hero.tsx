@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,9 +8,11 @@ import { Spacing } from '@/constants/theme';
 import type { CheckIn, Profile, ProfileImageKind } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
+import { showActions } from '@/lib/actions';
 
 import { Avatar } from './avatar';
 import { GlassSurface } from './glass-surface';
+import { ImageViewer } from './image-viewer';
 import { ThemedText } from './themed-text';
 
 /**
@@ -34,6 +36,24 @@ export function ProfileHero({
   const insets = useSafeAreaInsets();
   // On iOS the banner runs up under the transparent glass header and status bar.
   const bannerTop = Platform.OS === 'ios' ? insets.top : 0;
+  const [viewing, setViewing] = useState<string | null>(null);
+
+  // Your own picture: look at it or change it. Someone else's: look at it.
+  function onAvatarPress() {
+    const url = profile.avatarUrl;
+    if (!onEdit) {
+      if (url) setViewing(url);
+      return;
+    }
+    if (!url) return onEdit('avatar');
+    showActions(
+      [
+        { label: t('images.viewAvatar'), onPress: () => setViewing(url) },
+        { label: t('images.changeAvatar'), onPress: () => onEdit('avatar') },
+      ],
+      t('images.cancel'),
+    );
+  }
 
   const banner = (
     <View style={[styles.banner, { height: 150 + bannerTop, backgroundColor: theme.tint + '33' }]}>
@@ -74,7 +94,7 @@ export function ProfileHero({
         <View style={styles.avatarRow}>
           {onEdit ? (
             <Pressable
-              onPress={() => onEdit('avatar')}
+              onPress={onAvatarPress}
               accessibilityRole="button"
               accessibilityLabel={t('images.changeAvatar')}
               style={styles.avatarWrap}>
@@ -95,6 +115,14 @@ export function ProfileHero({
                 )}
               </View>
             </Pressable>
+          ) : profile.avatarUrl ? (
+            <Pressable
+              onPress={onAvatarPress}
+              accessibilityRole="imagebutton"
+              accessibilityLabel={t('images.viewAvatar')}
+              style={styles.avatarWrap}>
+              {avatar}
+            </Pressable>
           ) : (
             <View style={styles.avatarWrap}>{avatar}</View>
           )}
@@ -104,7 +132,9 @@ export function ProfileHero({
         <ThemedText type="smallBold" themeColor="textSecondary">
           @{profile.username}
         </ThemedText>
+        {profile.bio && <ThemedText style={styles.bio}>{profile.bio}</ThemedText>}
       </View>
+      <ImageViewer url={viewing} onClose={() => setViewing(null)} />
     </View>
   );
 }
@@ -143,6 +173,7 @@ const styles = StyleSheet.create({
   identity: { marginTop: -48, gap: 2, paddingHorizontal: Spacing.three },
   avatarRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.two },
   avatarWrap: { alignSelf: 'flex-start' },
+  bio: { marginTop: Spacing.two, lineHeight: 22 },
   // The avatar's top half overlaps the banner; this sits level with its lower half.
   action: { marginTop: 48 + Spacing.two },
   cameraBadge: {

@@ -95,6 +95,18 @@ function RootStack() {
         />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
         <Stack.Screen
+          name="top-rated"
+          options={{ title: t('topRated.title'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
+          name="pick-favorite"
+          options={{ title: t('favorites.pickTitle'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
+          name="friends-of/[id]"
+          options={{ title: t('friends.title'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
           name="notifications"
           options={{ title: t('notifications.title'), headerTransparent: isIOS }}
         />

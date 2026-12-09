@@ -5,9 +5,11 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CheckInCard } from '@/components/checkin-card';
+import { FavoritesSection } from '@/components/favorites-section';
 import { GlassSurface } from '@/components/glass-surface';
 import { ProfileHero, ProfileStats } from '@/components/profile-hero';
 import { QueryState } from '@/components/query-state';
+import { countRatings, RatingChart } from '@/components/rating-chart';
 import { ThemedText } from '@/components/themed-text';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { repo, useQuery, type ProfileImageKind } from '@/data';
@@ -81,6 +83,13 @@ export default function ProfileScreen() {
 
         <View style={styles.content}>
           <ProfileStats checkIns={checkIns} />
+
+          {profile && <FavoritesSection userId={profile.id} editable />}
+
+          <RatingChart
+            counts={countRatings(checkIns.map((c) => c.rating))}
+            title={t('ratingChart.mine')}
+          />
 
           <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">
             <GlassSurface interactive style={styles.friendsRow}>
