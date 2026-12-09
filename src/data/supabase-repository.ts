@@ -537,6 +537,23 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       if (error) throw error;
       return toComment(data as unknown as CommentRow);
     },
+    async deleteCheckIn(id) {
+      // Likes and comments go with the row (on delete cascade); the photo doesn't.
+      const { data, error } = await supabase
+        .from('checkins')
+        .delete()
+        .eq('id', id)
+        .select('photo_path')
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error('Check-in not found or not yours');
+      if (data.photo_path) {
+        await supabase.storage
+          .from('checkin-photos')
+          .remove([data.photo_path])
+          .catch(() => {});
+      }
+    },
     async deleteComment(commentId) {
       const { error } = await supabase.from('checkin_comments').delete().eq('id', commentId);
       if (error) throw error;
@@ -618,7 +635,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         p_path: path,
       });
       if (error) {
-        await supabase.storage.from('product-images').remove([path]).catch(() => {});
+        await supabase.storage
+          .from('product-images')
+          .remove([path])
+          .catch(() => {});
         throw error;
       }
     },
@@ -626,7 +646,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       const path = await upload('product-images', localUri);
       const { error } = await supabase.rpc('set_brand_logo', { p_brand: brand, p_path: path });
       if (error) {
-        await supabase.storage.from('product-images').remove([path]).catch(() => {});
+        await supabase.storage
+          .from('product-images')
+          .remove([path])
+          .catch(() => {});
         throw error;
       }
     },

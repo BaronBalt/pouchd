@@ -76,6 +76,8 @@ export function createSupabaseAuth(supabase: SupabaseClient): AuthBackend {
   /** Supabase-hosted Google OAuth in a system browser sheet (works on iOS and Android). */
   async function signInWithGoogle() {
     const redirectTo = Linking.createURL('auth/callback');
+    // Must match a Redirect URL in Supabase, or the browser ends up on the Site URL instead.
+    if (__DEV__) console.log('[auth] Google redirect:', redirectTo);
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo, skipBrowserRedirect: true },

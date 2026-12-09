@@ -191,6 +191,8 @@ export interface Repository {
   setProfileImage(kind: ProfileImageKind, localUri: string | null): Promise<Profile>;
   createCheckIn(input: NewCheckIn): Promise<CheckIn>;
   getCheckIn(id: string): Promise<CheckIn | null>;
+  /** Deletes one of your own check-ins, with its photo, likes and comments. */
+  deleteCheckIn(id: string): Promise<void>;
   /** Likes (true) or unlikes (false) a check-in as the signed-in user. */
   setLike(checkInId: string, liked: boolean): Promise<void>;
   /** Oldest first, like a conversation. */

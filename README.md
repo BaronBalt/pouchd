@@ -53,7 +53,7 @@ In demo mode, claims are approved on the spot so you can try the brand tools.
 
 The flow is: age gate → sign in → pick a username → app.
 
-Which buttons the sign-in screen shows comes from `EXPO_PUBLIC_SIGN_IN_METHODS` in `.env` (`apple`, `google`, `email`, comma-separated; unset shows all, and so does demo mode). It's `apple` for now: email codes need custom SMTP before the template can include `{{ .Token }}`, and Google isn't set up yet. Where no shown method is available (Android and the web with Apple only), the screen says sign-in is iOS-only for now. Profile → Account has **Sign out** and **Delete account** (the App Store requires account deletion).
+Which buttons the sign-in screen shows comes from `EXPO_PUBLIC_SIGN_IN_METHODS` in `.env` (`apple`, `google`, `email`, comma-separated; unset shows all, and so does demo mode). It's `apple,google` for now: email codes need custom SMTP before the template can include `{{ .Token }}`. Where no shown method is available (Android and the web with Apple only), the screen says sign-in is iOS-only for now. Profile → Account has **Sign out** and **Delete account** (the App Store requires account deletion).
 
 **Apple** (iOS only, using the native sheet). Apple requires it on iOS because Google sign-in is offered.
 1. In the Apple Developer portal, enable *Sign in with Apple* on the App ID `app.pouchd`.
@@ -62,7 +62,13 @@ Which buttons the sign-in screen shows comes from `EXPO_PUBLIC_SIGN_IN_METHODS` 
 **Google** (iOS and Android, using a browser sheet through Supabase OAuth).
 1. In Google Cloud Console, create an OAuth client of type *Web application*. Add the Supabase callback URL shown on the Google provider page as an authorized redirect URI.
 2. In Supabase → Authentication → Providers → Google, paste the client ID and secret.
-3. In Supabase → Authentication → URL Configuration, add the redirect URLs `pouchd://**` and, for Expo Go, `exp://**`.
+3. In Supabase → Authentication → URL Configuration, set the Site URL to `pouchd://` and add these redirect URLs:
+   - `pouchd://**` (the real app)
+   - `exps://*.on.expo.app/**` and `exp://*.on.expo.app/**` (Expo Go with `npx expo start --tunnel`; the tunnel address changes every start, and it's `exps://`). Plain `exp://**` doesn't match, and LAN addresses like `exp://192.168.x.x:8081` were rejected even when listed, so use the tunnel.
+   - `http://localhost:8081/**` (the web preview)
+
+   If the return address isn't on the list, Supabase sends the browser to the Site URL instead, and the sign-in sheet just keeps loading. In development the app logs the address it uses (`[auth] Google redirect: …`).
+4. While the consent screen is in testing mode, only the Google accounts listed as test users can sign in. Publish it before launch.
 
 **Email** (all platforms, passwordless): the user enters their email, gets a 6-digit code and types it in. The first sign-in creates the account.
 1. In Supabase → Authentication → Providers → Email, keep it enabled. Passwords aren't used, so "Confirm email" doesn't matter for this flow.

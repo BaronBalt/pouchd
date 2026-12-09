@@ -240,6 +240,15 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       comments.push(comment);
       return comment;
     },
+    async deleteCheckIn(id) {
+      const i = checkIns.findIndex((c) => c.id === id && c.user.id === me.id);
+      if (i < 0) throw new Error('Check-in not found or not yours');
+      checkIns.splice(i, 1);
+      for (let j = comments.length - 1; j >= 0; j--) {
+        if (comments[j].checkInId === id) comments.splice(j, 1);
+      }
+      likes.delete(id);
+    },
     async deleteComment(commentId) {
       const i = comments.findIndex((m) => m.id === commentId);
       if (i >= 0) comments.splice(i, 1);

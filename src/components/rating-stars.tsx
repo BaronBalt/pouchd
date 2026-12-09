@@ -6,7 +6,10 @@ import { useTheme } from '@/hooks/use-theme';
 type Props = {
   value: number | null;
   size?: number;
-  /** When set, the stars become an input with half-star steps. */
+  /**
+   * When set, the stars become an input. Tapping a star gives that many stars; tapping
+   * the same star again takes off half a star, then a whole: 5 → 4.5 → 4.
+   */
   onChange?: (value: number) => void;
 };
 
@@ -18,7 +21,13 @@ export function RatingStars({ value, size = 16, onChange }: Props) {
     <View
       style={styles.row}
       accessibilityRole={onChange ? 'adjustable' : 'image'}
-      accessibilityValue={{ min: 0, max: 5, now: v }}>
+      accessibilityValue={{ min: 0, max: 5, now: v }}
+      accessibilityActions={onChange ? [{ name: 'increment' }, { name: 'decrement' }] : undefined}
+      onAccessibilityAction={(e) => {
+        if (!onChange) return;
+        if (e.nativeEvent.actionName === 'increment') onChange(Math.min(5, v + 0.5));
+        if (e.nativeEvent.actionName === 'decrement') onChange(Math.max(0.5, v - 0.5));
+      }}>
       {[1, 2, 3, 4, 5].map((i) => {
         const fill = v >= i ? 'full' : v >= i - 0.5 ? 'half' : 'empty';
         const icon = (
@@ -38,13 +47,13 @@ export function RatingStars({ value, size = 16, onChange }: Props) {
         return (
           <View key={i} style={{ width: size, height: size }}>
             {icon}
-            {/* Two hit areas per star: left half = x.5, right half = x */}
-            <View style={StyleSheet.absoluteFill}>
-              <View style={styles.halves}>
-                <Pressable style={styles.half} hitSlop={4} onPress={() => onChange(i - 0.5)} />
-                <Pressable style={styles.half} hitSlop={4} onPress={() => onChange(i)} />
-              </View>
-            </View>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              hitSlop={4}
+              accessibilityRole="button"
+              accessibilityLabel={`${i}`}
+              onPress={() => onChange(nextRating(v, i))}
+            />
           </View>
         );
       })}
@@ -52,8 +61,13 @@ export function RatingStars({ value, size = 16, onChange }: Props) {
   );
 }
 
+/** Star i pressed while the rating is v: i, then i - 0.5, then i - 1 (never below half a star). */
+export function nextRating(v: number, i: number) {
+  if (v === i) return i - 0.5;
+  if (v === i - 0.5 && i > 1) return i - 1;
+  return i;
+}
+
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 2, alignItems: 'center' },
-  halves: { flex: 1, flexDirection: 'row' },
-  half: { flex: 1 },
 });

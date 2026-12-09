@@ -20,10 +20,17 @@ import {
   type ProfileImageKind,
 } from '@/data';
 import { useAuth } from '@/hooks/use-auth';
+import {
+  setAppearancePref,
+  useAppearancePref,
+  type AppearancePref,
+} from '@/hooks/use-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n, type LanguagePref } from '@/i18n';
 import { confirmDestructive, notify } from '@/lib/confirm';
 import { selectImage } from '@/lib/select-image';
+
+const APPEARANCES: AppearancePref[] = ['system', 'light', 'dark'];
 
 const LANGS: { pref: LanguagePref; label?: string }[] = [
   { pref: 'system' },
@@ -33,6 +40,7 @@ const LANGS: { pref: LanguagePref; label?: string }[] = [
 
 export default function ProfileScreen() {
   const { t, pref, setPref } = useI18n();
+  const appearance = useAppearancePref();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { profile, signOut, deleteAccount, refreshProfile } = useAuth();
@@ -133,6 +141,20 @@ export default function ProfileScreen() {
                 label={l.label ?? t('profile.system')}
                 selected={pref === l.pref}
                 onPress={() => setPref(l.pref)}
+              />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText type="smallBold">{t('profile.appearance')}</ThemedText>
+          <View style={styles.row}>
+            {APPEARANCES.map((a) => (
+              <Chip
+                key={a}
+                label={t(`profile.${a}`)}
+                selected={appearance === a}
+                onPress={() => setAppearancePref(a)}
               />
             ))}
           </View>

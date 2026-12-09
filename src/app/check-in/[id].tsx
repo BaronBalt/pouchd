@@ -37,6 +37,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatRelative, useI18n, type I18nT } from '@/i18n';
 import { productSubtitle } from '@/lib/product-text';
 import { showActions } from '@/lib/actions';
+import { confirmDestructive, notify } from '@/lib/confirm';
 import { blockWithConfirm, openReport } from '@/lib/moderation';
 
 /** One check-in on its own page: details, likes and the comment thread. */
@@ -128,8 +129,33 @@ export default function CheckInDetailScreen() {
   }
 
   const isMine = c.user.id === me?.id;
-  /** Header "…" on someone else's check-in: report it or block its author. */
+
+  async function deleteCheckIn() {
+    const ok = await confirmDestructive(
+      t('checkInDetail.deleteCheckInTitle'),
+      t('checkInDetail.deleteCheckInBody'),
+      t('checkInDetail.delete'),
+      t('checkInDetail.cancel'),
+    );
+    if (!ok) return;
+    try {
+      await repo.deleteCheckIn(c!.id);
+      invalidateQueries();
+      router.back();
+    } catch {
+      notify(t('checkInDetail.deleteError'));
+    }
+  }
+
+  /** Header "…": delete your own check-in, or report someone else's / block its author. */
   function checkInMenu() {
+    if (isMine) {
+      showActions(
+        [{ label: t('checkInDetail.deleteCheckIn'), destructive: true, onPress: deleteCheckIn }],
+        t('checkInDetail.cancel'),
+      );
+      return;
+    }
     showActions(
       [
         { label: t('report.checkin'), onPress: () => openReport('checkin', c!.id) },
@@ -151,7 +177,7 @@ export default function CheckInDetailScreen() {
     <ThemedView style={styles.flex}>
       <Stack.Screen
         options={{
-          headerRight: isMine ? undefined : () => <HeaderMenuButton onPress={checkInMenu} />,
+          headerRight: () => <HeaderMenuButton onPress={checkInMenu} />,
         }}
       />
       <KeyboardAvoidingView
@@ -184,7 +210,7 @@ export default function CheckInDetailScreen() {
             ) : undefined
           }
           renderItem={({ item }) => (
-            <CommentRow comment={item} t={t} onLongPress={() => commentMenu(item)} />
+            <CommentRow comment={item} t={t} onMenu={() => commentMenu(item)} />
           )}
         />
 
@@ -334,18 +360,11 @@ function CheckInHeader({
   );
 }
 
-function CommentRow({
-  comment,
-  t,
-  onLongPress,
-}: {
-  comment: Comment;
-  t: I18nT;
-  onLongPress: () => void;
-}) {
+function CommentRow({ comment, t, onMenu }: { comment: Comment; t: I18nT; onMenu: () => void }) {
+  const theme = useTheme();
   const openProfile = useOpenProfile();
   const author = () => openProfile(comment.user.id);
-  // Avatar (profile) and text (long press: delete/report) are sibling buttons.
+  // Avatar, text (profile; long press opens the menu too) and "…" are sibling buttons.
   return (
     <View style={styles.comment}>
       <Pressable
@@ -354,17 +373,25 @@ function CommentRow({
         accessibilityLabel={comment.user.displayName}>
         <Avatar url={comment.user.avatarUrl} name={comment.user.displayName} size={32} />
       </Pressable>
-      <Pressable
-        onPress={author}
-        onLongPress={onLongPress}
-        delayLongPress={350}
-        style={styles.flex}>
+      <Pressable onPress={author} onLongPress={onMenu} delayLongPress={350} style={styles.flex}>
         <ThemedText type="small" themeColor="textSecondary">
           <ThemedText type="smallBold">{comment.user.displayName}</ThemedText>
           {'  '}
           {formatRelative(comment.createdAt, t)}
         </ThemedText>
         <ThemedText type="small">{comment.body}</ThemedText>
+      </Pressable>
+      <Pressable
+        onPress={onMenu}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={t('checkInDetail.commentMenu')}
+        style={({ pressed }) => [styles.commentMenu, pressed && { opacity: 0.5 }]}>
+        <SymbolView
+          name={{ ios: 'ellipsis', android: 'more_horiz', web: 'more_horiz' }}
+          size={16}
+          tintColor={theme.textSecondary}
+        />
       </Pressable>
     </View>
   );
@@ -394,6 +421,7 @@ const styles = StyleSheet.create({
   commentsTitle: { marginTop: Spacing.one },
   noComments: { paddingVertical: Spacing.three },
   comment: { flexDirection: 'row', gap: Spacing.two + 4, paddingVertical: Spacing.two },
+  commentMenu: { paddingTop: 2, paddingHorizontal: 2 },
   composer: {
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: Spacing.three,
