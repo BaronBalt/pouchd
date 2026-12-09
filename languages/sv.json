@@ -2,7 +2,9 @@
   "ios": {
     "CFBundleDisplayName": "Pouchd",
     "NSPhotoLibraryUsageDescription": "Pouchd använder dina bilder så att du kan lägga till bilder på incheckningar och din profil.",
-    "NSCameraUsageDescription": "Pouchd använder kameran så att du kan fotografera dina portioner."
+    "NSCameraUsageDescription": "Pouchd använder kameran så att du kan fotografera dina portioner och skanna streckkoden på en dosa."
   },
-  "android": { "app_name": "Pouchd" }
+  "android": {
+    "app_name": "Pouchd"
+  }
 }

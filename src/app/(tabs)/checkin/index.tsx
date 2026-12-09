@@ -4,6 +4,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { ProductRow } from '@/components/product-row';
 import { QueryState } from '@/components/query-state';
+import { canScan, ScanRow } from '@/components/scan-button';
 import { ThemedText } from '@/components/themed-text';
 import { TypeChips } from '@/components/type-chips';
 import { Spacing } from '@/constants/theme';
@@ -44,6 +45,7 @@ export default function CheckInPickerScreen() {
         keyExtractor={(p) => p.id}
         ListHeaderComponent={
           <>
+            {canScan && <ScanRow then="checkin" />}
             <TypeChips value={type} onChange={setType} />
             <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
               {t('checkInPicker.hint')}

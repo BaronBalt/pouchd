@@ -13,10 +13,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleLocalizations": [
-          "en",
-          "sv"
-        ]
+        "CFBundleLocalizations": ["en", "sv"]
       },
       "usesAppleSignIn": true,
       "config": {
@@ -54,14 +51,8 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": [
-              "en",
-              "sv"
-            ],
-            "android": [
-              "en",
-              "sv"
-            ]
+            "ios": ["en", "sv"],
+            "android": ["en", "sv"]
           }
         }
       ],
@@ -71,8 +62,17 @@
         "expo-image-picker",
         {
           "photosPermission": "Pouchd uses your photos so you can add pictures to check-ins and your profile.",
-          "cameraPermission": "Pouchd uses the camera so you can photograph your pouches.",
+          "cameraPermission": "Pouchd uses the camera so you can photograph your pouches and scan the barcode on a can.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Pouchd uses the camera so you can photograph your pouches and scan the barcode on a can.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
         }
       ]
     ],

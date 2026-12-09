@@ -13,6 +13,8 @@ import { I18nProvider, useI18n } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
 
+const isIOS = Platform.OS === 'ios';
+
 function RootStack() {
   const { ready: ageReady, confirmed } = useAgeGate();
   const { status } = useAuth();
@@ -38,9 +40,26 @@ function RootStack() {
           name="product/[id]"
           options={{ title: '', headerTransparent: Platform.OS === 'ios', headerLargeTitle: false }}
         />
-        {/* Full pages pushed on top of the tabs (not sheets). */}
-        <Stack.Screen name="check-in/new/[productId]" options={{ title: t('checkIn.title') }} />
-        <Stack.Screen name="check-in/edit/[id]" options={{ title: t('checkIn.editTitle') }} />
+        {/* Full pages pushed on top of the tabs (not sheets). Pages opened straight from a
+            tab get the see-through header: the tabs have no header, and an opaque one that
+            appears during the push sometimes left the page laid out behind it. With a
+            see-through header the list insets itself whenever the header settles. */}
+        <Stack.Screen
+          name="check-in/new/[productId]"
+          options={{ title: t('checkIn.title'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
+          name="check-in/edit/[id]"
+          options={{ title: t('checkIn.editTitle'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
+          name="scan/index"
+          options={{ presentation: 'fullScreenModal', headerShown: false }}
+        />
+        <Stack.Screen
+          name="scan/link"
+          options={{ title: t('scan.linkTitle'), headerTransparent: isIOS }}
+        />
         <Stack.Screen
           name="check-in/[id]"
           options={{ title: t('checkInDetail.title'), headerTransparent: Platform.OS === 'ios' }}
@@ -60,7 +79,10 @@ function RootStack() {
         <Stack.Screen name="brand-claim" options={{ title: t('brandClaim.title') }} />
         <Stack.Screen name="terms" options={{ title: t('terms.title') }} />
         <Stack.Screen name="privacy" options={{ title: t('privacy.title') }} />
-        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+        <Stack.Screen
+          name="settings"
+          options={{ title: t('settings.title'), headerTransparent: isIOS }}
+        />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
       </Stack.Protected>
       <Stack.Protected guard={!confirmed}>

@@ -4,6 +4,7 @@ import { File } from 'expo-file-system';
 
 import {
   UsernameTakenError,
+  type BarcodeLink,
   type BrandClaimStatus,
   type CheckIn,
   type Comment,
@@ -198,6 +199,27 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     return new Set((data as { blocked_id: string }[]).map((b) => b.blocked_id));
   }
 
+  type BarcodeRow = {
+    id: string;
+    code: string;
+    product_id: string;
+    added_by: string | null;
+    product: { brand: string };
+  };
+
+  async function toBarcodeLink(r: BarcodeRow, uid: string): Promise<BarcodeLink> {
+    let canRemove = r.added_by === uid;
+    if (!canRemove) {
+      const { data } = await supabase
+        .from('brand_members')
+        .select('brand')
+        .eq('user_id', uid)
+        .eq('brand', r.product.brand);
+      canRemove = !!data?.length;
+    }
+    return { id: r.id, code: r.code, productId: r.product_id, canRemove };
+  }
+
   async function toCheckIns(data: unknown) {
     const [uid, blocked] = await Promise.all([currentUserId(), blockedIds()]);
     return (data as CheckInRow[])
@@ -304,6 +326,37 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         .maybeSingle();
       if (error) throw error;
       return data ? toProductWithStats(data as ProductRow) : null;
+    },
+    async findBarcode(code) {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('product_barcodes')
+        .select('id, code, product_id, added_by, product:products!inner(brand)')
+        .eq('code', code)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? toBarcodeLink(data as unknown as BarcodeRow, uid) : null;
+    },
+    async linkBarcode(code, productId) {
+      const uid = await userId();
+      const { error } = await supabase
+        .from('product_barcodes')
+        .insert({ code, product_id: productId, added_by: uid });
+      // 23505: someone linked this code first; theirs stands.
+      if (error && error.code !== '23505') throw error;
+      const link = await this.findBarcode(code);
+      if (!link) throw new Error('Barcode link not found after linking');
+      return link;
+    },
+    async removeBarcode(id) {
+      const { data, error } = await supabase
+        .from('product_barcodes')
+        .delete()
+        .eq('id', id)
+        .select('id')
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error('Barcode link not found or not yours to remove');
     },
     async listFeed() {
       const uid = await userId();

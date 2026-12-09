@@ -4,6 +4,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { ProductRow } from '@/components/product-row';
 import { QueryState } from '@/components/query-state';
+import { canScan, ScanButton } from '@/components/scan-button';
 import { TypeChips } from '@/components/type-chips';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { repo, useQuery, type PouchType } from '@/data';
@@ -24,6 +25,7 @@ export default function SearchScreen() {
     <>
       <Stack.Screen
         options={{
+          headerRight: canScan ? () => <ScanButton then="product" /> : undefined,
           headerSearchBarOptions: {
             placeholder: t('search.placeholder'),
             onChangeText: (e) => setQuery(e.nativeEvent.text),
@@ -37,9 +39,7 @@ export default function SearchScreen() {
         contentContainerStyle={{ paddingBottom: BottomTabInset + Spacing.four }}
         data={data ?? []}
         keyExtractor={(p) => p.id}
-        ListHeaderComponent={
-          <TypeChips value={type} onChange={setType} />
-        }
+        ListHeaderComponent={<TypeChips value={type} onChange={setType} />}
         renderItem={({ item }) => <ProductRow product={item} />}
         ItemSeparatorComponent={() => (
           <View style={[styles.separator, { backgroundColor: theme.separator }]} />

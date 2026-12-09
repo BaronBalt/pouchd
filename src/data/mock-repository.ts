@@ -11,6 +11,7 @@ import {
   shortName,
   UsernameTakenError,
   type AuthBackend,
+  type BarcodeLink,
   type CheckIn,
   type CheckInBase,
   type Comment,
@@ -29,6 +30,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
   let friendships = seedFriendships.map((f) => ({ ...f }));
   const blocked = new Set<string>();
   const reports: { key: string }[] = [];
+  const barcodes = new Map<string, BarcodeLink>();
   const visibleTo = <T extends { user: Profile }>(items: T[]) =>
     items.filter((x) => !blocked.has(x.user.id));
   const me: Profile = { ...seedProfiles[0] };
@@ -109,6 +111,19 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
     async getProduct(id) {
       const p = seedProducts.find((x) => x.id === id);
       return p ? withStats(p) : null;
+    },
+    async findBarcode(code) {
+      return barcodes.get(code) ?? null;
+    },
+    async linkBarcode(code, productId) {
+      const existing = barcodes.get(code);
+      if (existing) return existing;
+      const link = { id: `bc-${code}`, code, productId, canRemove: true };
+      barcodes.set(code, link);
+      return link;
+    },
+    async removeBarcode(id) {
+      for (const [code, link] of barcodes) if (link.id === id) barcodes.delete(code);
     },
     async listFeed() {
       const visible = new Set([me.id, ...friendIds()]);

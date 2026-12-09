@@ -13,6 +13,7 @@ import { QueryState } from '@/components/query-state';
 import { RatingStars } from '@/components/rating-stars';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { ScannedBarcodeNote } from '@/components/scanned-barcode-note';
 import { Spacing } from '@/constants/theme';
 import { invalidateQueries, repo, useQuery, type CheckInScope, type Credit } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
@@ -22,7 +23,8 @@ import { hasNicotine } from '@/lib/product-text';
 import { selectImage } from '@/lib/select-image';
 
 export default function ProductScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // barcode: opened from a scan; offers "Wrong product?".
+  const { id, barcode } = useLocalSearchParams<{ id: string; barcode?: string }>();
   const { t, language } = useI18n();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -74,6 +76,7 @@ export default function ProductScreen() {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 100 }]}>
+        {!!barcode && <ScannedBarcodeNote code={barcode} then="product" />}
         <View style={styles.hero}>
           <PouchBadge
             type={p.type}
@@ -89,7 +92,9 @@ export default function ProductScreen() {
             <CreditLine label={t('product.photo')} credit={p.imageCredit} />
           ) : (
             !p.imageUrl &&
-            p.brandLogo?.credit && <CreditLine label={t('product.logo')} credit={p.brandLogo.credit} />
+            p.brandLogo?.credit && (
+              <CreditLine label={t('product.logo')} credit={p.brandLogo.credit} />
+            )
           )}
           <View style={styles.brandRow}>
             <ThemedText type="smallBold" themeColor="textSecondary">
@@ -231,7 +236,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   credit: { fontSize: 11, textAlign: 'center', textDecorationLine: 'underline' },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  brandTools: { borderRadius: 18, padding: Spacing.three, gap: Spacing.two, borderCurve: 'continuous' },
+  brandTools: {
+    borderRadius: 18,
+    padding: Spacing.three,
+    gap: Spacing.two,
+    borderCurve: 'continuous',
+  },
   toolButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   claimLink: { textAlign: 'center', textDecorationLine: 'underline' },
   recentHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },

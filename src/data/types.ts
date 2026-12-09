@@ -62,7 +62,7 @@ export interface ProfileUpdate {
   acceptedTerms?: boolean;
 }
 
-export type ReportTarget = 'checkin' | 'comment' | 'user';
+export type ReportTarget = 'checkin' | 'comment' | 'user' | 'barcode';
 export const REPORT_REASONS = [
   'spam',
   'harassment',
@@ -71,7 +71,17 @@ export const REPORT_REASONS = [
   'minor',
   'other',
 ] as const;
-export type ReportReason = (typeof REPORT_REASONS)[number];
+/** The listed reasons, plus 'wrong_product' for a barcode linked to the wrong product. */
+export type ReportReason = (typeof REPORT_REASONS)[number] | 'wrong_product';
+
+/** A scanned barcode and the product users linked it to. */
+export interface BarcodeLink {
+  id: string;
+  code: string;
+  productId: string;
+  /** You linked it, or you're a member of the product's brand: you may remove it. */
+  canRemove: boolean;
+}
 
 export interface NewReport {
   targetType: ReportTarget;
@@ -176,6 +186,11 @@ export const BRAND_CLAIM_MESSAGE_MAX = 1000;
 export interface Repository {
   listProducts(opts?: { query?: string; type?: PouchType }): Promise<ProductWithStats[]>;
   getProduct(id: string): Promise<ProductWithStats | null>;
+  /** The product a (normalized) barcode is linked to, or null if nobody linked it yet. */
+  findBarcode(code: string): Promise<BarcodeLink | null>;
+  /** Links an unknown barcode. If someone linked it first, returns their link instead. */
+  linkBarcode(code: string, productId: string): Promise<BarcodeLink>;
+  removeBarcode(id: string): Promise<void>;
   /** Check-ins from your friends and yourself, newest first. */
   listFeed(): Promise<CheckIn[]>;
   listProductCheckIns(productId: string, scope?: CheckInScope): Promise<CheckIn[]>;

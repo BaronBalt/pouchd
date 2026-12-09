@@ -1,7 +1,9 @@
 import { Image } from 'expo-image';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { SymbolView } from 'expo-symbols';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlassSurface } from '@/components/glass-surface';
 import { RatingStars } from '@/components/rating-stars';
@@ -27,11 +29,14 @@ export interface CheckInFormValues {
 /** The fields of a check-in, shared by checking in and editing a check-in. */
 export function CheckInForm({
   title,
+  banner,
   initial,
   saveLabel,
   onSave,
 }: {
   title?: string;
+  /** Shown under the title, e.g. the scanned barcode. */
+  banner?: ReactNode;
   initial?: {
     rating: number | null;
     note: string;
@@ -44,6 +49,8 @@ export function CheckInForm({
 }) {
   const { t } = useI18n();
   const theme = useTheme();
+  const headerHeight = useHeaderHeight();
+  const insets = useSafeAreaInsets();
 
   const [rating, setRating] = useState<number | null>(initial?.rating ?? null);
   const [note, setNote] = useState(initial?.note ?? '');
@@ -85,9 +92,17 @@ export function CheckInForm({
   return (
     <ThemedView style={styles.flex}>
       <ScrollView
-        // iOS 26 headers are see-through glass; this insets the content below them.
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={styles.content}
+        // The header is see-through on iOS. iOS's own inset was sometimes 0 when the page was
+        // opened from the "+" tab with its search active, leaving the title under the header,
+        // so the space is set from the header's height instead.
+        contentInsetAdjustmentBehavior="never"
+        contentContainerStyle={[
+          styles.content,
+          Platform.OS === 'ios' && {
+            paddingTop: headerHeight + Spacing.four,
+            paddingBottom: insets.bottom + Spacing.four,
+          },
+        ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         automaticallyAdjustKeyboardInsets>
@@ -96,6 +111,7 @@ export function CheckInForm({
             {title}
           </ThemedText>
         )}
+        {banner}
 
         <View style={styles.ratingBlock}>
           <ThemedText type="smallBold">{t('checkIn.rating')}</ThemedText>

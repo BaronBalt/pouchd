@@ -2,7 +2,9 @@
   "ios": {
     "CFBundleDisplayName": "Pouchd",
     "NSPhotoLibraryUsageDescription": "Pouchd uses your photos so you can add pictures to check-ins and your profile.",
-    "NSCameraUsageDescription": "Pouchd uses the camera so you can photograph your pouches."
+    "NSCameraUsageDescription": "Pouchd uses the camera so you can photograph your pouches and scan the barcode on a can."
   },
-  "android": { "app_name": "Pouchd" }
+  "android": {
+    "app_name": "Pouchd"
+  }
 }
