@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { CheckInActions } from '@/components/checkin-actions';
+import { CheckInLocation } from '@/components/checkin-location';
 import { HeaderMenuButton } from '@/components/header-menu-button';
 import { PouchBadge } from '@/components/pouch-badge';
 import { QueryState } from '@/components/query-state';
@@ -151,7 +152,13 @@ export default function CheckInDetailScreen() {
   function checkInMenu() {
     if (isMine) {
       showActions(
-        [{ label: t('checkInDetail.deleteCheckIn'), destructive: true, onPress: deleteCheckIn }],
+        [
+          {
+            label: t('checkInDetail.editCheckIn'),
+            onPress: () => router.push({ pathname: '/check-in/edit/[id]', params: { id } }),
+          },
+          { label: t('checkInDetail.deleteCheckIn'), destructive: true, onPress: deleteCheckIn },
+        ],
         t('checkInDetail.cancel'),
       );
       return;
@@ -338,6 +345,7 @@ function CheckInHeader({
         </View>
       )}
       {!!checkIn.note && <ThemedText style={styles.note}>{checkIn.note}</ThemedText>}
+      {checkIn.location && <CheckInLocation location={checkIn.location} size={15} />}
       {checkIn.photoUrl && (
         <Image
           source={{ uri: checkIn.photoUrl }}

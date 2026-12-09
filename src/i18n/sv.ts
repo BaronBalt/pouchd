@@ -6,6 +6,7 @@ const sv: Translations = {
     title: 'Flöde',
     empty: 'Inga incheckningar än. Hitta en portion och checka in!',
     checkedIn: 'checkade in',
+    at: 'På',
     emptyFriends:
       'Flödet visar incheckningar från dig och dina vänner. Lägg till några vänner för att komma igång!',
   },
@@ -68,6 +69,11 @@ const sv: Translations = {
     save: 'Spara incheckning',
     saving: 'Sparar…',
     error: 'Kunde inte spara. Försök igen.',
+    location: 'Plats',
+    locationPlaceholder: 'Var? T.ex. jobbet, Södermalm (valfritt)',
+    locationClear: 'Ta bort plats',
+    editTitle: 'Redigera incheckning',
+    saveChanges: 'Spara ändringar',
   },
   checkInDetail: {
     title: 'Incheckning',
@@ -91,6 +97,7 @@ const sv: Translations = {
     cancel: 'Avbryt',
     notFound: 'Incheckningen finns inte längre.',
     viewProduct: 'Visa portion',
+    editCheckIn: 'Redigera incheckning',
   },
   friends: {
     title: 'Vänner',
@@ -214,7 +221,7 @@ const sv: Translations = {
       },
       {
         heading: 'Ditt konto',
-        body: 'Du kan radera ditt konto när som helst under Profil. Då raderas din profil, dina incheckningar, kommentarer, gillningar och bilder.',
+        body: 'Du kan radera ditt konto när som helst under Profil → Inställningar. Då raderas din profil, dina incheckningar, kommentarer, gillningar och bilder.',
       },
       {
         heading: 'Kontakt',
@@ -232,11 +239,11 @@ const sv: Translations = {
       },
       {
         heading: 'Uppgifter vi sparar',
-        body: 'Konto: ett id från Apple eller Google, eller din e-postadress, beroende på hur du loggar in. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat och anmälningar du gör.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språkval, att du har bekräftat att du är 18 år och din inloggning.',
+        body: 'Konto: ett id från Apple eller Google, eller din e-postadress, beroende på hur du loggar in. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat och anmälningar du gör.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språkval, att du har bekräftat att du är 18 år och din inloggning.',
       },
       {
         heading: 'Det vi inte samlar in',
-        body: 'Vi sparar inte var du är. Bilder sparas om innan de laddas upp, så att metadata som plats tas bort. Pouchd har ingen reklam, spårar dig inte mellan appar och webbplatser, använder inga analystjänster från tredje part och säljer aldrig dina uppgifter.',
+        body: 'Vi läser aldrig av din enhets plats. En plats på en incheckning är bara det du själv skriver. Bilder sparas om innan de laddas upp, så att metadata som plats tas bort. Pouchd har ingen reklam, spårar dig inte mellan appar och webbplatser, använder inga analystjänster från tredje part och säljer aldrig dina uppgifter.',
       },
       {
         heading: 'Vem som ser vad',
@@ -252,7 +259,7 @@ const sv: Translations = {
       },
       {
         heading: 'Hur länge vi sparar',
-        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar och bilder bort direkt. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
+        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil → Inställningar tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar och bilder bort direkt. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
       },
       {
         heading: 'Dina rättigheter',
@@ -320,6 +327,7 @@ const sv: Translations = {
     error: 'Något gick fel. Försök igen.',
   },
   more: 'Mer',
+  settings: { title: 'Inställningar' },
   account: {
     title: 'Konto',
     signOut: 'Logga ut',

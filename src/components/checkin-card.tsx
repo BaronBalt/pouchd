@@ -10,6 +10,7 @@ import { formatRelative, useI18n } from '@/i18n';
 
 import { Avatar } from './avatar';
 import { CheckInActions } from './checkin-actions';
+import { CheckInLocation } from './checkin-location';
 import { PouchBadge } from './pouch-badge';
 import { RatingStars } from './rating-stars';
 import { ThemedText } from './themed-text';
@@ -47,9 +48,16 @@ export function CheckInCard({
             accessibilityRole="button"
             style={({ pressed }) => [styles.userLink, pressed && { opacity: 0.6 }]}>
             <Avatar url={user.avatarUrl} name={user.displayName} size={40} />
-            <ThemedText type="small" themeColor="textSecondary" style={styles.headerText}>
-              <ThemedText type="smallBold">{user.displayName}</ThemedText> {t('feed.checkedIn')}
-            </ThemedText>
+            <View style={styles.headerText}>
+              <ThemedText type="small" themeColor="textSecondary">
+                <ThemedText type="smallBold">{user.displayName}</ThemedText> {t('feed.checkedIn')}
+              </ThemedText>
+              {checkIn.location && (
+                <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+                  {t('feed.at')} <ThemedText type="smallBold">{checkIn.location}</ThemedText>
+                </ThemedText>
+              )}
+            </View>
           </Pressable>
           {time}
         </View>
@@ -79,6 +87,8 @@ export function CheckInCard({
             )}
             {checkIn.rating != null && <RatingStars value={checkIn.rating} size={14} />}
             {!!checkIn.note && <ThemedText type="small">{checkIn.note}</ThemedText>}
+            {/* With the author shown, the place is already in the header line. */}
+            {!showUser && checkIn.location && <CheckInLocation location={checkIn.location} />}
             {checkIn.photoUrl && (
               <Image
                 source={{ uri: checkIn.photoUrl }}

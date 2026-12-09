@@ -107,6 +107,8 @@ export interface CheckInBase {
   /** 0.5–5 in half steps, or null for an unrated check-in. */
   rating: number | null;
   note: string;
+  /** Where it was made, as text ("Södermalm, Stockholm"), or null. */
+  location: string | null;
   photoUrl: string | null;
   createdAt: string;
 }
@@ -138,7 +140,16 @@ export interface NewCheckIn {
   productId: string;
   rating: number | null;
   note: string;
+  location?: string | null;
   /** Local file URI of an already resized photo, uploaded on save. */
+  photoUri?: string | null;
+}
+
+export interface CheckInEdit {
+  rating: number | null;
+  note: string;
+  location: string | null;
+  /** Leave out to keep the photo, null removes it, a local URI replaces it. */
   photoUri?: string | null;
 }
 
@@ -192,6 +203,8 @@ export interface Repository {
   createCheckIn(input: NewCheckIn): Promise<CheckIn>;
   getCheckIn(id: string): Promise<CheckIn | null>;
   /** Deletes one of your own check-ins, with its photo, likes and comments. */
+  /** Changes your own check-in. */
+  updateCheckIn(id: string, edit: CheckInEdit): Promise<CheckIn>;
   deleteCheckIn(id: string): Promise<void>;
   /** Likes (true) or unlikes (false) a check-in as the signed-in user. */
   setLike(checkInId: string, liked: boolean): Promise<void>;

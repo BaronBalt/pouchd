@@ -199,7 +199,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       else me.bannerUrl = localUri;
       return { ...me };
     },
-    async createCheckIn({ productId, rating, note, photoUri }) {
+    async createCheckIn({ productId, rating, note, location, photoUri }) {
       const product = seedProducts.find((p) => p.id === productId);
       if (!product) throw new Error(`Unknown product ${productId}`);
       const checkIn: CheckInBase = {
@@ -208,6 +208,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
         product,
         rating,
         note,
+        location: location?.trim() || null,
         photoUrl: photoUri ?? null,
         createdAt: new Date().toISOString(),
       };
@@ -239,6 +240,15 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       };
       comments.push(comment);
       return comment;
+    },
+    async updateCheckIn(id, { rating, note, location, photoUri }) {
+      const c = checkIns.find((x) => x.id === id && x.user.id === me.id);
+      if (!c) throw new Error('Check-in not found or not yours');
+      c.rating = rating;
+      c.note = note.trim();
+      c.location = location?.trim() || null;
+      if (photoUri !== undefined) c.photoUrl = photoUri;
+      return withSocial(c);
     },
     async deleteCheckIn(id) {
       const i = checkIns.findIndex((c) => c.id === id && c.user.id === me.id);

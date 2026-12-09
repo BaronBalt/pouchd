@@ -4,6 +4,7 @@ const en = {
     title: 'Feed',
     empty: 'No check-ins yet. Find a pouch and check in!',
     checkedIn: 'checked in',
+    at: 'At',
     emptyFriends:
       'Your feed shows check-ins from you and your friends. Add some friends to get started!',
   },
@@ -66,6 +67,11 @@ const en = {
     save: 'Save check-in',
     saving: 'Saving…',
     error: 'Could not save. Try again.',
+    location: 'Location',
+    locationPlaceholder: 'Where? E.g. work, Södermalm (optional)',
+    locationClear: 'Remove location',
+    editTitle: 'Edit check-in',
+    saveChanges: 'Save changes',
   },
   checkInDetail: {
     title: 'Check-in',
@@ -88,6 +94,7 @@ const en = {
     cancel: 'Cancel',
     notFound: 'This check-in no longer exists.',
     viewProduct: 'View pouch',
+    editCheckIn: 'Edit check-in',
   },
   friends: {
     title: 'Friends',
@@ -211,7 +218,7 @@ const en = {
       },
       {
         heading: 'Your account',
-        body: 'You can delete your account at any time under Profile. Your profile, check-ins, comments, likes and photos are then deleted.',
+        body: 'You can delete your account at any time under Profile → Settings. Your profile, check-ins, comments, likes and photos are then deleted.',
       },
       {
         heading: 'Contact',
@@ -229,11 +236,11 @@ const en = {
       },
       {
         heading: 'What we store',
-        body: 'Account: an ID from Apple or Google, or your email address, depending on how you sign in. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, photo and time), comments, likes, friends and friend requests, who you have blocked, and reports you make.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language choice, that you confirmed you are 18, and your sign-in session.',
+        body: 'Account: an ID from Apple or Google, or your email address, depending on how you sign in. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, and reports you make.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language choice, that you confirmed you are 18, and your sign-in session.',
       },
       {
         heading: "What we don't collect",
-        body: "We don't store where you are. Photos are re-saved before upload, which removes metadata such as location. Pouchd has no ads, doesn't track you across apps and websites, uses no third-party analytics and never sells your data.",
+        body: "We never read your device's location. A place on a check-in is only what you type yourself. Photos are re-saved before upload, which removes metadata such as location. Pouchd has no ads, doesn't track you across apps and websites, uses no third-party analytics and never sells your data.",
       },
       {
         heading: 'Who sees what',
@@ -249,7 +256,7 @@ const en = {
       },
       {
         heading: 'How long we keep it',
-        body: 'For as long as you keep your account. When you delete it under Profile, your profile, names, check-ins, comments, likes, friends, reports and photos are removed straight away. Copies in backups may remain for a short time until they are overwritten.',
+        body: 'For as long as you keep your account. When you delete it under Profile → Settings, your profile, names, check-ins, comments, likes, friends, reports and photos are removed straight away. Copies in backups may remain for a short time until they are overwritten.',
       },
       {
         heading: 'Your rights',
@@ -317,6 +324,7 @@ const en = {
     error: 'Something went wrong. Try again.',
   },
   more: 'More',
+  settings: { title: 'Settings' },
   account: {
     title: 'Account',
     signOut: 'Sign out',

@@ -40,6 +40,7 @@ function RootStack() {
         />
         {/* Full pages pushed on top of the tabs (not sheets). */}
         <Stack.Screen name="check-in/new/[productId]" options={{ title: t('checkIn.title') }} />
+        <Stack.Screen name="check-in/edit/[id]" options={{ title: t('checkIn.editTitle') }} />
         <Stack.Screen
           name="check-in/[id]"
           options={{ title: t('checkInDetail.title'), headerTransparent: Platform.OS === 'ios' }}
@@ -59,6 +60,7 @@ function RootStack() {
         <Stack.Screen name="brand-claim" options={{ title: t('brandClaim.title') }} />
         <Stack.Screen name="terms" options={{ title: t('terms.title') }} />
         <Stack.Screen name="privacy" options={{ title: t('privacy.title') }} />
+        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
       </Stack.Protected>
       <Stack.Protected guard={!confirmed}>

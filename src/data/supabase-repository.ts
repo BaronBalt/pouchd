@@ -63,6 +63,7 @@ type CheckInRow = {
   id: string;
   rating: number | null;
   note: string | null;
+  location: string | null;
   photo_path: string | null;
   created_at: string;
   user: ProfileRow;
@@ -73,7 +74,7 @@ type CheckInRow = {
 
 // Liker ids come along so one request gives both the count and whether you liked it.
 // checkins reach profiles twice (author, and through checkin_likes), so name the author key.
-const CHECKIN_SELECT = `id, rating, note, photo_path, created_at, user:profiles!checkins_user_id_fkey!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
+const CHECKIN_SELECT = `id, rating, note, location, photo_path, created_at, user:profiles!checkins_user_id_fkey!inner(${PROFILE_COLUMNS}), product:products!inner(*, brand_info:brands(logo_path, logo_url, logo_credit, logo_credit_url, verified)), likes:checkin_likes(user_id), comments:checkin_comments(count)`;
 
 type CommentRow = {
   id: string;
@@ -164,6 +165,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     product: toProduct(r.product),
     rating: r.rating == null ? null : Number(r.rating),
     note: r.note ?? '',
+    location: r.location ?? null,
     photoUrl: publicUrl('checkin-photos', r.photo_path),
     createdAt: r.created_at,
     likeCount: r.likes?.length ?? 0,
@@ -477,7 +479,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       }
       return toProfile(data as ProfileRow);
     },
-    async createCheckIn({ productId, rating, note, photoUri }) {
+    async createCheckIn({ productId, rating, note, location, photoUri }) {
       const uid = await userId();
       const photoPath = photoUri ? await upload('checkin-photos', photoUri) : null;
       const { data, error } = await supabase
@@ -487,6 +489,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
           product_id: productId,
           rating,
           note: note || null,
+          location: location?.trim() || null,
           photo_path: photoPath,
         })
         .select(CHECKIN_SELECT)
@@ -537,6 +540,44 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         .single();
       if (error) throw error;
       return toComment(data as unknown as CommentRow);
+    },
+    async updateCheckIn(id, { rating, note, location, photoUri }) {
+      const uid = await userId();
+      const changes: Record<string, unknown> = {
+        rating,
+        note: note.trim() || null,
+        location: location?.trim() || null,
+      };
+      let oldPhoto: string | null = null;
+      if (photoUri !== undefined) {
+        const { data: current, error: readError } = await supabase
+          .from('checkins')
+          .select('photo_path')
+          .eq('id', id)
+          .eq('user_id', uid)
+          .maybeSingle();
+        if (readError) throw readError;
+        if (!current) throw new Error('Check-in not found or not yours');
+        oldPhoto = current.photo_path;
+        changes.photo_path = photoUri ? await upload('checkin-photos', photoUri) : null;
+      }
+      const { data, error } = await supabase
+        .from('checkins')
+        .update(changes)
+        .eq('id', id)
+        .eq('user_id', uid)
+        .select(CHECKIN_SELECT)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error('Check-in not found or not yours');
+      // Only once the row points at the new photo is the old one safe to remove.
+      if (oldPhoto && oldPhoto !== changes.photo_path) {
+        await supabase.storage
+          .from('checkin-photos')
+          .remove([oldPhoto])
+          .catch(() => {});
+      }
+      return toCheckIn(data as unknown as CheckInRow, uid);
     },
     async deleteCheckIn(id) {
       // Likes and comments go with the row (on delete cascade); the photo doesn't.
