@@ -242,7 +242,7 @@ const en = {
       },
       {
         heading: 'What we store',
-        body: 'Account: an ID and your email address from Apple or Google, depending on which you sign in with, and when you accepted the terms of use. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, display name, first and last name if you give them, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language, your appearance setting (light or dark), that you confirmed you are 18, and your sign-in session.\n\nTechnical logs: when you use the app, Supabase keeps logs including your IP address and the time, for running and securing the service. They are deleted automatically after a short time.',
+        body: 'Account: an ID and your email address from Apple or Google, depending on which you sign in with, and when you accepted the terms of use. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, display name, first and last name if you give them, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nNotifications: which notifications you have received and read, your notification settings, which friends you want to hear about and, if you allow notifications, a push token for your device together with the app’s language.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language, your appearance setting (light or dark), that you confirmed you are 18, and your sign-in session.\n\nTechnical logs: when you use the app, Supabase keeps logs including your IP address and the time, for running and securing the service. They are deleted automatically after a short time.',
       },
       {
         heading: "What we don't collect",
@@ -258,11 +258,11 @@ const en = {
       },
       {
         heading: 'Who helps us',
-        body: 'Supabase stores the database, photos and sign-in on servers in Stockholm, Sweden. Apple or Google handles sign-in, depending on which you choose. They only get the data needed for that and may not use it for anything else.',
+        body: 'Supabase stores the database, photos and sign-in on servers in Stockholm, Sweden. Apple or Google handles sign-in, depending on which you choose. Push notifications are sent through Expo and Apple (Google on Android), who receive your device’s push token and the notification’s text. They only get the data needed for that and may not use it for anything else.',
       },
       {
         heading: 'How long we keep it',
-        body: 'For as long as you keep your account. When you delete it under Profile → Settings, your profile, names, check-ins, comments, likes, friends, reports, brand claims and photos are removed straight away. Barcodes you linked stay, no longer connected to you. Copies in backups may remain for a short time until they are overwritten.',
+        body: 'For as long as you keep your account. When you delete it under Profile → Settings, your profile, names, check-ins, comments, likes, friends, notifications, reports, brand claims and photos are removed straight away. Barcodes you linked stay, no longer connected to you. Copies in backups may remain for a short time until they are overwritten.',
       },
       {
         heading: 'Your rights',
@@ -360,6 +360,30 @@ const en = {
     reportError: 'Couldn’t send the report. Try again.',
   },
   settings: { title: 'Settings' },
+  notifications: {
+    title: 'Notifications',
+    empty: 'No notifications yet. Friend requests, comments and likes end up here.',
+    unread: '%{count} unread',
+    friendRequest: 'wants to be your friend',
+    friendAccepted: 'accepted your friend request',
+    comment: 'commented on your check-in: %{body}',
+    like: 'liked your check-in of %{product}',
+    likeNoProduct: 'liked your check-in',
+    friendCheckIn: 'checked in %{product}',
+    settingsTitle: 'Notifications',
+    friendRequests: 'Friend requests',
+    comments: 'Comments',
+    likes: 'Likes',
+    friendCheckIns: 'Friends’ check-ins',
+    friendCheckInsHint: 'Pick which friends with the bell on their profile.',
+    systemOff: 'Notifications are turned off for Pouchd in your phone’s settings.',
+    openSystemSettings: 'Open settings',
+    error: 'Couldn’t save. Try again.',
+    alertOff: 'Notify me',
+    alertOn: 'Notifying',
+    alertA11yOff: 'Get a notification when %{name} checks in',
+    alertA11yOn: 'Stop notifications when %{name} checks in',
+  },
   editProfile: {
     title: 'Edit profile',
     button: 'Edit profile',

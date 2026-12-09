@@ -4,9 +4,11 @@ import { File } from 'expo-file-system';
 import { normalizeSearch } from '@/lib/search-text';
 
 import {
+  DEFAULT_NOTIFICATION_SETTINGS,
   shortName,
   UsernameTakenError,
   type BarcodeLink,
+  type NotificationKind,
   type BrandClaimStatus,
   type CheckIn,
   type Comment,
@@ -61,6 +63,17 @@ type ProfileRow = {
 };
 
 const PROFILE_COLUMNS = 'id, username, display_name, onboarded, avatar_path, banner_path';
+
+type NotificationRow = {
+  id: string;
+  kind: NotificationKind;
+  checkin_id: string | null;
+  created_at: string;
+  read_at: string | null;
+  actor: ProfileRow;
+  checkin: { product: { brand: string; name: string } | null } | null;
+  comment: { body: string } | null;
+};
 
 type CheckInRow = {
   id: string;
@@ -766,6 +779,113 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
           .catch(() => {});
         throw error;
       }
+    },
+    async listNotifications() {
+      const { data, error } = await supabase
+        .from('notifications')
+        .select(
+          `id, kind, checkin_id, created_at, read_at,
+           actor:profiles!notifications_actor_id_fkey(${PROFILE_COLUMNS}),
+           checkin:checkins(product:products(brand, name)),
+           comment:checkin_comments(body)`,
+        )
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return (data as unknown as NotificationRow[]).map((r) => ({
+        id: r.id,
+        kind: r.kind,
+        actor: toProfile(r.actor),
+        checkInId: r.checkin_id,
+        productName: r.checkin?.product
+          ? `${r.checkin.product.brand} ${r.checkin.product.name}`
+          : null,
+        commentBody: r.comment?.body ?? null,
+        createdAt: r.created_at,
+        read: r.read_at != null,
+      }));
+    },
+    async countUnreadNotifications() {
+      const { count, error } = await supabase
+        .from('notifications')
+        .select('id', { count: 'exact', head: true })
+        .is('read_at', null);
+      if (error) throw error;
+      return count ?? 0;
+    },
+    async markNotificationsRead() {
+      const uid = await userId();
+      const { error } = await supabase
+        .from('notifications')
+        .update({ read_at: new Date().toISOString() })
+        .eq('recipient_id', uid)
+        .is('read_at', null);
+      if (error) throw error;
+    },
+    async getNotificationSettings() {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('notification_settings')
+        .select('friend_requests, comments, likes, friend_checkins')
+        .eq('user_id', uid)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return { ...DEFAULT_NOTIFICATION_SETTINGS };
+      return {
+        friendRequests: data.friend_requests,
+        comments: data.comments,
+        likes: data.likes,
+        friendCheckIns: data.friend_checkins,
+      };
+    },
+    async setNotificationSettings(s) {
+      const uid = await userId();
+      const { error } = await supabase.from('notification_settings').upsert({
+        user_id: uid,
+        friend_requests: s.friendRequests,
+        comments: s.comments,
+        likes: s.likes,
+        friend_checkins: s.friendCheckIns,
+        updated_at: new Date().toISOString(),
+      });
+      if (error) throw error;
+    },
+    async getCheckInAlert(target) {
+      const uid = await userId();
+      const { count, error } = await supabase
+        .from('checkin_alerts')
+        .select('target_id', { count: 'exact', head: true })
+        .eq('subscriber_id', uid)
+        .eq('target_id', target);
+      if (error) throw error;
+      return (count ?? 0) > 0;
+    },
+    async setCheckInAlert(target, on) {
+      const uid = await userId();
+      const { error } = on
+        ? await supabase
+            .from('checkin_alerts')
+            .upsert(
+              { subscriber_id: uid, target_id: target },
+              { onConflict: 'subscriber_id,target_id', ignoreDuplicates: true },
+            )
+        : await supabase
+            .from('checkin_alerts')
+            .delete()
+            .eq('subscriber_id', uid)
+            .eq('target_id', target);
+      if (error) throw error;
+    },
+    async registerPushToken(token, language) {
+      const { error } = await supabase.rpc('register_push_token', {
+        p_token: token,
+        p_language: language,
+      });
+      if (error) throw error;
+    },
+    async unregisterPushToken(token) {
+      const { error } = await supabase.rpc('unregister_push_token', { p_token: token });
+      if (error) throw error;
     },
   };
 }

@@ -185,6 +185,37 @@ export interface NewBrandClaim {
 
 export const BRAND_CLAIM_MESSAGE_MAX = 1000;
 
+export type NotificationKind =
+  'friend_request' | 'friend_accepted' | 'comment' | 'like' | 'friend_checkin';
+
+export interface AppNotification {
+  id: string;
+  kind: NotificationKind;
+  actor: Profile;
+  /** Set for comments, likes and friends' check-ins. */
+  checkInId: string | null;
+  /** "Brand Name" of the check-in's pouch, when there is one. */
+  productName: string | null;
+  commentBody: string | null;
+  createdAt: string;
+  read: boolean;
+}
+
+/** Which kinds of notification reach you as push notifications. */
+export interface NotificationSettings {
+  friendRequests: boolean;
+  comments: boolean;
+  likes: boolean;
+  friendCheckIns: boolean;
+}
+
+export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
+  friendRequests: true,
+  comments: true,
+  likes: true,
+  friendCheckIns: true,
+};
+
 export interface Repository {
   listProducts(opts?: { query?: string; type?: PouchType }): Promise<ProductWithStats[]>;
   getProduct(id: string): Promise<ProductWithStats | null>;
@@ -249,6 +280,18 @@ export interface Repository {
   setProductImage(productId: string, localUri: string): Promise<void>;
   /** For brand members: uploads a local (already resized) image as the brand's logo. */
   setBrandLogo(brand: string, localUri: string): Promise<void>;
+  /** Your notifications, newest first. */
+  listNotifications(): Promise<AppNotification[]>;
+  countUnreadNotifications(): Promise<number>;
+  markNotificationsRead(): Promise<void>;
+  getNotificationSettings(): Promise<NotificationSettings>;
+  setNotificationSettings(settings: NotificationSettings): Promise<void>;
+  /** Whether you get a notification when this friend checks in. */
+  getCheckInAlert(userId: string): Promise<boolean>;
+  setCheckInAlert(userId: string, on: boolean): Promise<void>;
+  /** Stores this device's Expo push token for the signed-in user. */
+  registerPushToken(token: string, language: 'en' | 'sv'): Promise<void>;
+  unregisterPushToken(token: string): Promise<void>;
 }
 
 export type AuthProvider = 'apple' | 'google';

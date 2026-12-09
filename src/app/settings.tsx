@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
+import { NotificationSettingsSection } from '@/components/notification-settings';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -88,6 +89,8 @@ export default function SettingsScreen() {
             ))}
           </View>
         </View>
+
+        <NotificationSettingsSection />
 
         <View style={styles.section}>
           <ThemedText type="smallBold">{t('account.title')}</ThemedText>

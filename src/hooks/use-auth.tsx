@@ -7,6 +7,7 @@ import {
   type AuthProvider as SignInProvider,
   type Profile,
 } from '@/data';
+import { forgetPushToken } from '@/lib/push';
 
 export type AuthStatus = 'loading' | 'signedOut' | 'needsUsername' | 'signedIn';
 
@@ -77,7 +78,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signIn: (provider) => auth.signIn(provider),
       sendEmailCode: (email) => auth.sendEmailCode(email),
       verifyEmailCode: (email, code) => auth.verifyEmailCode(email, code),
-      signOut: () => auth.signOut(),
+      signOut: async () => {
+        await forgetPushToken();
+        await auth.signOut();
+      },
       deleteAccount: () => auth.deleteAccount(),
       refreshProfile,
     }),

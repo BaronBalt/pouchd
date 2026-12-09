@@ -13,7 +13,10 @@
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleLocalizations": ["en", "sv"]
+        "CFBundleLocalizations": [
+          "en",
+          "sv"
+        ]
       },
       "usesAppleSignIn": true,
       "config": {
@@ -51,13 +54,20 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["en", "sv"],
-            "android": ["en", "sv"]
+            "ios": [
+              "en",
+              "sv"
+            ],
+            "android": [
+              "en",
+              "sv"
+            ]
           }
         }
       ],
       "expo-apple-authentication",
       "expo-web-browser",
+      "expo-notifications",
       [
         "expo-image-picker",
         {

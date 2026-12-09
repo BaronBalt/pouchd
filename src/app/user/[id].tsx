@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CheckInAlertButton } from '@/components/checkin-alert-button';
 import { CheckInCard } from '@/components/checkin-card';
 import { FriendButton } from '@/components/friend-button';
 import { GlassSurface } from '@/components/glass-surface';
@@ -24,6 +25,7 @@ export default function UserScreen() {
   const user = useQuery(`profile:${id}`, () => repo.getProfile(id));
   const checkIns = useQuery(`user-checkins:${id}`, () => repo.listUserCheckIns(id));
   const blocked = useQuery(`blocked:${id}`, () => repo.isBlocked(id));
+  const friendStatus = useQuery(`friend-status:${id}`, () => repo.getFriendStatus(id));
 
   const u = user.data;
   if (!u) {
@@ -67,7 +69,14 @@ export default function UserScreen() {
         // The banner runs up under the see-through header, like on your own profile.
         contentInsetAdjustmentBehavior="never"
         contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.four }}>
-        <ProfileHero profile={u} />
+        <ProfileHero
+          profile={u}
+          action={
+            friendStatus.data === 'friends' && !isBlocked ? (
+              <CheckInAlertButton user={u} />
+            ) : undefined
+          }
+        />
         <View style={styles.content}>
           {isBlocked ? (
             <View style={styles.blocked}>

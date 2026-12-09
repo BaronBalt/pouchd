@@ -11,6 +11,7 @@ import { AgeGateProvider, useAgeGate } from '@/hooks/use-age-gate';
 import { AuthProvider, useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { I18nProvider, useI18n } from '@/i18n';
+import { usePushNotifications } from '@/lib/push';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -22,7 +23,8 @@ const isPublicWeb = Platform.OS === 'web' && !__DEV__;
 function RootStack() {
   const { ready: ageReady, confirmed } = useAgeGate();
   const { status } = useAuth();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  usePushNotifications(confirmed && status === 'signedIn', language);
   // Roboto Medium is required by Google's sign-in button guidelines.
   const [fontsLoaded, fontError] = useFonts({ Roboto_500Medium });
   const ready = ageReady && status !== 'loading' && (fontsLoaded || !!fontError);
@@ -92,6 +94,10 @@ function RootStack() {
           options={{ title: t('settings.title'), headerTransparent: isIOS }}
         />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
+        <Stack.Screen
+          name="notifications"
+          options={{ title: t('notifications.title'), headerTransparent: isIOS }}
+        />
       </Stack.Protected>
       <Stack.Protected guard={!confirmed}>
         <Stack.Screen name="age-gate" options={{ headerShown: false, gestureEnabled: false }} />

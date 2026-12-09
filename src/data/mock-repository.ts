@@ -9,9 +9,11 @@ import {
   seedProfiles,
 } from './seed';
 import {
+  DEFAULT_NOTIFICATION_SETTINGS,
   InvalidEmailCodeError,
   shortName,
   UsernameTakenError,
+  type AppNotification,
   type AuthBackend,
   type BarcodeLink,
   type CheckIn,
@@ -34,6 +36,38 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
   const reports: { key: string }[] = [];
   const barcodes = new Map<string, BarcodeLink>();
   let nameChosen = false;
+  let notificationSettings = { ...DEFAULT_NOTIFICATION_SETTINGS };
+  const checkInAlerts = new Set<string>();
+  // A few to look at: the pending friend request and a friend's latest check-in.
+  const friendCheckIn = seedCheckIns.find((c) => c.user.id !== seedProfiles[0].id);
+  const notifications: AppNotification[] = [
+    ...seedFriendships
+      .filter((f) => f.to === seedProfiles[0].id && !f.accepted)
+      .map((f, i) => ({
+        id: `n-req-${i}`,
+        kind: 'friend_request' as const,
+        actor: seedProfiles.find((p) => p.id === f.from)!,
+        checkInId: null,
+        productName: null,
+        commentBody: null,
+        createdAt: new Date(Date.now() - 20 * 60_000).toISOString(),
+        read: false,
+      })),
+    ...(friendCheckIn
+      ? [
+          {
+            id: 'n-checkin',
+            kind: 'friend_checkin' as const,
+            actor: friendCheckIn.user,
+            checkInId: friendCheckIn.id,
+            productName: `${friendCheckIn.product.brand} ${friendCheckIn.product.name}`,
+            commentBody: null,
+            createdAt: friendCheckIn.createdAt,
+            read: true,
+          },
+        ]
+      : []),
+  ];
   const visibleTo = <T extends { user: Profile }>(items: T[]) =>
     items.filter((x) => !blocked.has(x.user.id));
   const me: Profile = { ...seedProfiles[0] };
@@ -327,6 +361,31 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       if (!brandMembers.has(brand)) throw new Error('Not a member of this brand');
       brandLogos.set(brand, localUri);
     },
+    async listNotifications() {
+      return notifications.filter((n) => !blocked.has(n.actor.id)).map((n) => ({ ...n }));
+    },
+    async countUnreadNotifications() {
+      return notifications.filter((n) => !n.read && !blocked.has(n.actor.id)).length;
+    },
+    async markNotificationsRead() {
+      notifications.forEach((n) => (n.read = true));
+    },
+    async getNotificationSettings() {
+      return { ...notificationSettings };
+    },
+    async setNotificationSettings(s) {
+      notificationSettings = { ...s };
+    },
+    async getCheckInAlert(userId) {
+      return checkInAlerts.has(userId);
+    },
+    async setCheckInAlert(userId, on) {
+      if (on) checkInAlerts.add(userId);
+      else checkInAlerts.delete(userId);
+    },
+    // Demo mode never sends push notifications.
+    async registerPushToken() {},
+    async unregisterPushToken() {},
   };
 
   const auth: AuthBackend = {

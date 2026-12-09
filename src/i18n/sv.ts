@@ -244,7 +244,7 @@ const sv: Translations = {
       },
       {
         heading: 'Uppgifter vi sparar',
-        body: 'Konto: ett id och din e-postadress från Apple eller Google, beroende på vilket du loggar in med, och när du godkände användarvillkoren. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, visningsnamn, för- och efternamn om du anger dem, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språk, utseende (ljust eller mörkt), att du har bekräftat att du är 18 år och din inloggning.\n\nTekniska loggar: när du använder appen sparar Supabase loggar med bland annat IP-adress och tidpunkt, för drift och säkerhet. De raderas automatiskt efter en kort tid.',
+        body: 'Konto: ett id och din e-postadress från Apple eller Google, beroende på vilket du loggar in med, och när du godkände användarvillkoren. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, visningsnamn, för- och efternamn om du anger dem, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nNotiser: vilka notiser du har fått och läst, dina notisinställningar, vilka vänner du vill få notiser om och, om du tillåter notiser, en push-token för din enhet tillsammans med appens språk.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språk, utseende (ljust eller mörkt), att du har bekräftat att du är 18 år och din inloggning.\n\nTekniska loggar: när du använder appen sparar Supabase loggar med bland annat IP-adress och tidpunkt, för drift och säkerhet. De raderas automatiskt efter en kort tid.',
       },
       {
         heading: 'Det vi inte samlar in',
@@ -260,11 +260,11 @@ const sv: Translations = {
       },
       {
         heading: 'Vilka som hjälper oss',
-        body: 'Supabase lagrar databasen, bilderna och inloggningen på servrar i Stockholm. Apple eller Google sköter inloggningen, beroende på vilket du väljer. De får bara de uppgifter som behövs för det, och får inte använda dem till något annat.',
+        body: 'Supabase lagrar databasen, bilderna och inloggningen på servrar i Stockholm. Apple eller Google sköter inloggningen, beroende på vilket du väljer. Pushnotiser skickas via Expo och Apple (Google på Android), som får din enhets push-token och notisens text. De får bara de uppgifter som behövs för det, och får inte använda dem till något annat.',
       },
       {
         heading: 'Hur länge vi sparar',
-        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil → Inställningar tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, anmälningar, varumärkesanspråk och bilder bort direkt. Streckkoder du har kopplat ligger kvar utan koppling till dig. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
+        body: 'Så länge du har kvar ditt konto. Raderar du kontot under Profil → Inställningar tas din profil, dina namn, incheckningar, kommentarer, gillningar, vänner, notiser, anmälningar, varumärkesanspråk och bilder bort direkt. Streckkoder du har kopplat ligger kvar utan koppling till dig. Kopior i säkerhetskopior kan finnas kvar en kort tid innan de skrivs över.',
       },
       {
         heading: 'Dina rättigheter',
@@ -362,6 +362,30 @@ const sv: Translations = {
     reportError: 'Kunde inte skicka anmälan. Försök igen.',
   },
   settings: { title: 'Inställningar' },
+  notifications: {
+    title: 'Notiser',
+    empty: 'Inga notiser än. Här hamnar vänförfrågningar, kommentarer och gillanden.',
+    unread: '%{count} olästa',
+    friendRequest: 'vill bli din vän',
+    friendAccepted: 'accepterade din vänförfrågan',
+    comment: 'kommenterade din incheckning: %{body}',
+    like: 'gillade din incheckning av %{product}',
+    likeNoProduct: 'gillade din incheckning',
+    friendCheckIn: 'checkade in %{product}',
+    settingsTitle: 'Notiser',
+    friendRequests: 'Vänförfrågningar',
+    comments: 'Kommentarer',
+    likes: 'Gillanden',
+    friendCheckIns: 'Vänners incheckningar',
+    friendCheckInsHint: 'Välj vilka vänner med klockan på deras profil.',
+    systemOff: 'Notiser är avstängda för Pouchd i telefonens inställningar.',
+    openSystemSettings: 'Öppna inställningar',
+    error: 'Kunde inte spara. Försök igen.',
+    alertOff: 'Notiser',
+    alertOn: 'Notiser på',
+    alertA11yOff: 'Få en notis när %{name} checkar in',
+    alertA11yOn: 'Sluta få notiser när %{name} checkar in',
+  },
   editProfile: {
     title: 'Redigera profil',
     button: 'Redigera profil',
