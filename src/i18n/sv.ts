@@ -140,9 +140,14 @@ const sv: Translations = {
     empty: 'Du har inte checkat in än.',
     demo: 'Demoläge: data sparas bara på den här enheten.',
   },
+  /** What Pouchd is for, in running text. iOS has no snus (see platform-catalog.ts). */
+  catalog: {
+    products: 'nikotinportioner, nikotinfria portioner och koffeinportioner',
+    productsWithSnus: 'snus, nikotinportioner, nikotinfria portioner och koffeinportioner',
+  },
   ageGate: {
     title: 'Välkommen till Pouchd',
-    body: 'Pouchd är en gemenskap för att betygsätta snus, nikotinportioner och koffeinportioner. Du måste vara 18 år eller äldre för att fortsätta.',
+    body: 'Pouchd är en gemenskap för att betygsätta %{products}. Du måste vara 18 år eller äldre för att fortsätta.',
     confirm: 'Jag är 18 år eller äldre',
     decline: 'Jag är under 18',
     declined: 'Tyvärr, Pouchd är endast för vuxna.',
@@ -174,10 +179,11 @@ const sv: Translations = {
     title: 'Skapa din profil',
     body: 'Så hittar och känner andra igen dig på Pouchd.',
     username: 'Användarnamn',
-    firstName: 'Förnamn',
-    lastName: 'Efternamn',
-    nameHint: 'Andra ser ditt förnamn och första bokstaven i efternamnet.',
-    namePreview: 'Andra ser dig som %{name}',
+    firstName: 'Förnamn (valfritt)',
+    lastName: 'Efternamn (valfritt)',
+    nameHint:
+      'Namnen är valfria. Andra ser ditt förnamn och första bokstaven i efternamnet, eller ditt användarnamn.',
+    namePreview: 'Andra ser dig som %{name}. Du kan ändra visningsnamnet under Redigera profil.',
     rules: '3–24 tecken: små bokstäver, siffror och _',
     taken: 'Användarnamnet är upptaget.',
     save: 'Fortsätt',
@@ -193,7 +199,7 @@ const sv: Translations = {
     sections: [
       {
         heading: 'Om Pouchd',
-        body: 'Pouchd är en gemenskap där vuxna betygsätter och loggar snus, nikotinportioner och koffeinportioner. Pouchd säljer inga produkter och får inte betalt av någon för att visa, lyfta fram eller ranka produkter. Betygen bygger bara på användarnas egna incheckningar.',
+        body: 'Pouchd är en gemenskap där vuxna betygsätter och loggar %{products}. Pouchd säljer inga produkter och får inte betalt av någon för att visa, lyfta fram eller ranka produkter. Betygen bygger bara på användarnas egna incheckningar.',
       },
       {
         heading: 'Åldersgräns',
@@ -239,7 +245,7 @@ const sv: Translations = {
       },
       {
         heading: 'Uppgifter vi sparar',
-        body: 'Konto: ett id och din e-postadress från Apple eller Google, beroende på vilket du loggar in med, och när du godkände användarvillkoren. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, för- och efternamn, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språk, utseende (ljust eller mörkt), att du har bekräftat att du är 18 år och din inloggning.\n\nTekniska loggar: när du använder appen sparar Supabase loggar med bland annat IP-adress och tidpunkt, för drift och säkerhet. De raderas automatiskt efter en kort tid.',
+        body: 'Konto: ett id och din e-postadress från Apple eller Google, beroende på vilket du loggar in med, och när du godkände användarvillkoren. Apple kan ge oss en anonym vidarebefordringsadress i stället för din riktiga.\n\nProfil: användarnamn, visningsnamn, för- och efternamn om du anger dem, profilbild och omslagsbild.\n\nDet du lägger upp: incheckningar (produkt, betyg, anteckning, plats om du skriver en, bild och tidpunkt), kommentarer, gillningar, vänner och vänförfrågningar, vilka du har blockerat, anmälningar du gör och streckkoder du kopplar till en portion.\n\nVarumärkesanspråk, om du gör ett: företag, kontaktadress, titel och ditt meddelande.\n\nPå din enhet: språk, utseende (ljust eller mörkt), att du har bekräftat att du är 18 år och din inloggning.\n\nTekniska loggar: när du använder appen sparar Supabase loggar med bland annat IP-adress och tidpunkt, för drift och säkerhet. De raderas automatiskt efter en kort tid.',
       },
       {
         heading: 'Det vi inte samlar in',
@@ -247,7 +253,7 @@ const sv: Translations = {
       },
       {
         heading: 'Vem som ser vad',
-        body: 'Alla med ett Pouchd-konto, inte bara dina vänner, ser ditt användarnamn, ditt förnamn med första bokstaven i efternamnet (till exempel "Ella P."), dina bilder, incheckningar, kommentarer och gillningar. Bilder lagras med långa, slumpmässiga länkar och kan öppnas av den som har länken. Ditt fullständiga efternamn och din e-postadress visas aldrig. Anmälningar och varumärkesanspråk ser bara vi.\n\nTänk på att dina incheckningar visar för andra att du använder nikotin- eller koffeinprodukter. Du väljer själv vad du lägger upp.',
+        body: 'Alla med ett Pouchd-konto, inte bara dina vänner, ser ditt användarnamn, ditt visningsnamn (från början förnamnet med första bokstaven i efternamnet, till exempel "Ella P.", men du kan ändra det till vad du vill), dina bilder, incheckningar, kommentarer och gillningar. Bilder lagras med långa, slumpmässiga länkar och kan öppnas av den som har länken. Ditt fullständiga efternamn och din e-postadress visas aldrig, om du inte själv skriver dem i visningsnamnet. Anmälningar och varumärkesanspråk ser bara vi.\n\nTänk på att dina incheckningar visar för andra att du använder nikotin- eller koffeinprodukter. Du väljer själv vad du lägger upp.',
       },
       {
         heading: 'Varför vi använder uppgifterna',
@@ -357,6 +363,17 @@ const sv: Translations = {
     reportError: 'Kunde inte skicka anmälan. Försök igen.',
   },
   settings: { title: 'Inställningar' },
+  editProfile: {
+    title: 'Redigera profil',
+    button: 'Redigera profil',
+    displayName: 'Visningsnamn',
+    displayNameHint: 'Så ser andra dig. Lämna tomt för att visa %{fallback}.',
+    namesHint:
+      'Valfritt och bara synligt för dig. Används som visningsnamn om du inte väljer ett eget.',
+    save: 'Spara',
+    saving: 'Sparar…',
+    error: 'Kunde inte spara. Försök igen.',
+  },
   account: {
     title: 'Konto',
     signOut: 'Logga ut',

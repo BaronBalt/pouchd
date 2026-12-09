@@ -10,6 +10,9 @@ import { POUCH_TYPES, type CheckIn, type PouchType, type Repository } from './ty
 export const VISIBLE_POUCH_TYPES: readonly PouchType[] =
   Platform.OS === 'ios' ? POUCH_TYPES.filter((t) => t !== 'snus') : POUCH_TYPES;
 
+/** Whether this platform's catalog includes snus; texts naming the products follow it. */
+export const showsSnus = VISIBLE_POUCH_TYPES.includes('snus');
+
 const visible = (type: PouchType) => VISIBLE_POUCH_TYPES.includes(type);
 const visibleCheckIns = (list: CheckIn[]) => list.filter((c) => visible(c.product.type));
 

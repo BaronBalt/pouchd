@@ -98,6 +98,8 @@ export const NAME_MAX_LENGTH = 40;
  */
 export function shortName(firstName: string, lastName: string) {
   const first = firstName.trim().replace(/\s+/g, ' ');
+  // Without a first name there is no short name; a lone initial says nothing.
+  if (!first) return '';
   const initial = lastName.trim().charAt(0).toUpperCase();
   return initial ? `${first} ${initial}.` : first;
 }
@@ -213,6 +215,8 @@ export interface Repository {
   updateMyProfile(update: ProfileUpdate): Promise<Profile>;
   /** Your own first and last name (private), e.g. as Apple or Google gave them. */
   getMyNames(): Promise<{ firstName: string; lastName: string } | null>;
+  /** Your public display name; null goes back to "First L." from your names, or the username. */
+  setDisplayName(name: string | null): Promise<Profile>;
   /** Uploads a local (already resized) image as the avatar or banner; null removes it. */
   setProfileImage(kind: ProfileImageKind, localUri: string | null): Promise<Profile>;
   createCheckIn(input: NewCheckIn): Promise<CheckIn>;

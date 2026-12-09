@@ -137,9 +137,14 @@ const en = {
     empty: 'You haven’t checked in yet.',
     demo: 'Demo mode: data is stored on this device only.',
   },
+  /** What Pouchd is for, in running text. iOS has no snus (see platform-catalog.ts). */
+  catalog: {
+    products: 'nicotine pouches, nicotine-free pouches and caffeine pouches',
+    productsWithSnus: 'snus, nicotine pouches, nicotine-free pouches and caffeine pouches',
+  },
   ageGate: {
     title: 'Welcome to Pouchd',
-    body: 'Pouchd is a community for rating snus, nicotine pouches and caffeine pouches. You must be 18 or older to continue.',
+    body: 'Pouchd is a community for rating %{products}. You must be 18 or older to continue.',
     confirm: 'I am 18 or older',
     decline: 'I am under 18',
     declined: 'Sorry, Pouchd is only for adults.',
@@ -171,10 +176,12 @@ const en = {
     title: 'Create your profile',
     body: 'How others find and recognise you on Pouchd.',
     username: 'Username',
-    firstName: 'First name',
-    lastName: 'Last name',
-    nameHint: 'Others see your first name and the first letter of your last name.',
-    namePreview: 'Others will see you as %{name}',
+    firstName: 'First name (optional)',
+    lastName: 'Last name (optional)',
+    nameHint:
+      'Names are optional. Others see your first name and the first letter of your last name, or your username.',
+    namePreview:
+      'Others will see you as %{name}. You can change your display name under Edit profile.',
     rules: '3–24 characters: lowercase letters, numbers and _',
     taken: 'That username is taken.',
     save: 'Continue',
@@ -190,7 +197,7 @@ const en = {
     sections: [
       {
         heading: 'About Pouchd',
-        body: "Pouchd is a community where adults rate and log snus, nicotine pouches and caffeine pouches. Pouchd does not sell any products and is not paid by anyone to show, feature or rank products. Ratings are based only on users' own check-ins.",
+        body: "Pouchd is a community where adults rate and log %{products}. Pouchd does not sell any products and is not paid by anyone to show, feature or rank products. Ratings are based only on users' own check-ins.",
       },
       {
         heading: 'Age limit',
@@ -236,7 +243,7 @@ const en = {
       },
       {
         heading: 'What we store',
-        body: 'Account: an ID and your email address from Apple or Google, depending on which you sign in with, and when you accepted the terms of use. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, first and last name, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language, your appearance setting (light or dark), that you confirmed you are 18, and your sign-in session.\n\nTechnical logs: when you use the app, Supabase keeps logs including your IP address and the time, for running and securing the service. They are deleted automatically after a short time.',
+        body: 'Account: an ID and your email address from Apple or Google, depending on which you sign in with, and when you accepted the terms of use. Apple may give us an anonymous relay address instead of your real one.\n\nProfile: username, display name, first and last name if you give them, profile picture and cover image.\n\nWhat you post: check-ins (product, rating, note, place if you type one, photo and time), comments, likes, friends and friend requests, who you have blocked, reports you make, and barcodes you link to a pouch.\n\nBrand claims, if you make one: company, contact address, job title and your message.\n\nOn your device: your language, your appearance setting (light or dark), that you confirmed you are 18, and your sign-in session.\n\nTechnical logs: when you use the app, Supabase keeps logs including your IP address and the time, for running and securing the service. They are deleted automatically after a short time.',
       },
       {
         heading: "What we don't collect",
@@ -244,7 +251,7 @@ const en = {
       },
       {
         heading: 'Who sees what',
-        body: 'Everyone with a Pouchd account, not only your friends, sees your username, your first name with the first letter of your last name (for example "Ella P."), your pictures, check-ins, comments and likes. Photos are stored at long, random links and can be opened by anyone who has the link. Your full last name and your email address are never shown. Only we see reports and brand claims.\n\nKeep in mind that your check-ins show others that you use nicotine or caffeine products. You choose what you post.',
+        body: 'Everyone with a Pouchd account, not only your friends, sees your username, your display name (at first your first name with the first letter of your last name, for example "Ella P.", but you can change it to anything), your pictures, check-ins, comments and likes. Photos are stored at long, random links and can be opened by anyone who has the link. Your full last name and your email address are never shown, unless you put them in your display name yourself. Only we see reports and brand claims.\n\nKeep in mind that your check-ins show others that you use nicotine or caffeine products. You choose what you post.',
       },
       {
         heading: 'Why we use it',
@@ -354,6 +361,17 @@ const en = {
     reportError: 'Couldn’t send the report. Try again.',
   },
   settings: { title: 'Settings' },
+  editProfile: {
+    title: 'Edit profile',
+    button: 'Edit profile',
+    displayName: 'Display name',
+    displayNameHint: 'How others see you. Leave empty to show %{fallback}.',
+    namesHint:
+      'Optional and only visible to you. Used as your display name unless you pick your own.',
+    save: 'Save',
+    saving: 'Saving…',
+    error: 'Couldn’t save. Try again.',
+  },
   account: {
     title: 'Account',
     signOut: 'Sign out',

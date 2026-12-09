@@ -3,6 +3,7 @@ import * as Crypto from 'expo-crypto';
 import { File } from 'expo-file-system';
 
 import {
+  shortName,
   UsernameTakenError,
   type BarcodeLink,
   type BrandClaimStatus,
@@ -474,8 +475,8 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     },
     async updateMyProfile({ username, firstName, lastName, acceptedTerms }) {
       const uid = await userId();
-      // The full name goes in a private table; a trigger sets the public display_name
-      // ("Ella P."), which users can't write themselves.
+      // The full name goes in a private table. A trigger sets the public display_name to
+      // "Ella P." unless the user has picked their own (see setDisplayName).
       const names = await supabase
         .from('profile_names')
         .upsert({ id: uid, first_name: firstName.trim(), last_name: lastName.trim() });
@@ -492,6 +493,22 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         .single();
       // 23505 = unique_violation on profiles.username
       if (error?.code === '23505') throw new UsernameTakenError();
+      if (error) throw error;
+      return toProfile(data as ProfileRow);
+    },
+    async setDisplayName(name) {
+      const uid = await userId();
+      let value = name?.trim().replace(/\s+/g, ' ') || null;
+      if (!value) {
+        const names = await this.getMyNames();
+        value = names?.firstName.trim() ? shortName(names.firstName, names.lastName) : null;
+      }
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({ display_name: value })
+        .eq('id', uid)
+        .select(PROFILE_COLUMNS)
+        .single();
       if (error) throw error;
       return toProfile(data as ProfileRow);
     },

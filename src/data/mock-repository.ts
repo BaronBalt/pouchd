@@ -31,6 +31,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
   const blocked = new Set<string>();
   const reports: { key: string }[] = [];
   const barcodes = new Map<string, BarcodeLink>();
+  let nameChosen = false;
   const visibleTo = <T extends { user: Profile }>(items: T[]) =>
     items.filter((x) => !blocked.has(x.user.id));
   const me: Profile = { ...seedProfiles[0] };
@@ -201,8 +202,21 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
         throw new UsernameTakenError();
       }
       myNames = { firstName: firstName.trim(), lastName: lastName.trim() };
-      Object.assign(me, { username, displayName: shortName(firstName, lastName), onboarded: true });
+      // Like the database: names only set the display name while it isn't a chosen one.
+      const chosen = nameChosen;
+      Object.assign(me, {
+        username,
+        displayName: chosen ? me.displayName : shortName(firstName, lastName) || username,
+        onboarded: true,
+      });
       // Demo mode keeps no record of terms acceptance; Supabase stores terms_accepted_at.
+      return { ...me };
+    },
+    async setDisplayName(name) {
+      const value = name?.trim().replace(/\s+/g, ' ');
+      const fromNames = myNames ? shortName(myNames.firstName, myNames.lastName) : '';
+      me.displayName = value || fromNames || me.username;
+      nameChosen = !!value;
       return { ...me };
     },
     async getMyNames() {

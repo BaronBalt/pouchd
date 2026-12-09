@@ -80,6 +80,10 @@ function RootStack() {
         <Stack.Screen name="terms" options={{ title: t('terms.title') }} />
         <Stack.Screen name="privacy" options={{ title: t('privacy.title') }} />
         <Stack.Screen
+          name="edit-profile"
+          options={{ title: t('editProfile.title'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
           name="settings"
           options={{ title: t('settings.title'), headerTransparent: isIOS }}
         />

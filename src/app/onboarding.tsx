@@ -58,8 +58,9 @@ export default function OnboardingScreen() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<'taken' | 'error' | null>(null);
 
-  const valid = USERNAME_RE.test(username) && !!firstName.trim() && !!lastName.trim() && accepted;
-  const preview = firstName.trim() ? shortName(firstName, lastName) : null;
+  // Names are optional; without them others see the username.
+  const valid = USERNAME_RE.test(username) && accepted;
+  const preview = firstName.trim() ? shortName(firstName, lastName) : username || null;
 
   async function save() {
     if (!valid) return;

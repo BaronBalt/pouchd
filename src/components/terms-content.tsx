@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { DATA_CONTROLLER, SUPPORT_EMAIL } from '@/constants/legal';
 import { Spacing } from '@/constants/theme';
+import { showsSnus } from '@/data/platform-catalog';
 import { useI18n } from '@/i18n';
 import en from '@/i18n/en';
 import sv from '@/i18n/sv';
@@ -20,6 +21,7 @@ export function TermsContent({
 }) {
   const { t, language } = useI18n();
   const sections = (language === 'sv' ? sv : en)[doc].sections;
+  const products = t(showsSnus ? 'catalog.productsWithSnus' : 'catalog.products');
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
@@ -35,7 +37,8 @@ export function TermsContent({
           <ThemedText style={styles.body}>
             {s.body
               .replaceAll('%{email}', SUPPORT_EMAIL)
-              .replaceAll('%{controller}', DATA_CONTROLLER)}
+              .replaceAll('%{controller}', DATA_CONTROLLER)
+              .replaceAll('%{products}', products)}
           </ThemedText>
         </View>
       ))}

@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
+import type { ReactNode } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,10 +21,13 @@ export function ProfileHero({
   profile,
   onEdit,
   uploading,
+  action,
 }: {
   profile: Profile;
   onEdit?: (kind: ProfileImageKind) => void;
   uploading?: ProfileImageKind | null;
+  /** Shown to the right of the profile picture, just under the banner. */
+  action?: ReactNode;
 }) {
   const { t } = useI18n();
   const theme = useTheme();
@@ -67,32 +71,35 @@ export function ProfileHero({
         banner
       )}
       <View style={styles.identity}>
-        {onEdit ? (
-          <Pressable
-            onPress={() => onEdit('avatar')}
-            accessibilityRole="button"
-            accessibilityLabel={t('images.changeAvatar')}
-            style={styles.avatarWrap}>
-            {avatar}
-            <View
-              style={[
-                styles.cameraBadge,
-                { backgroundColor: theme.backgroundSelected, borderColor: theme.background },
-              ]}>
-              {uploading === 'avatar' ? (
-                <ActivityIndicator size="small" />
-              ) : (
-                <SymbolView
-                  name={{ ios: 'camera.fill', android: 'photo_camera', web: 'photo_camera' }}
-                  size={14}
-                  tintColor={theme.text}
-                />
-              )}
-            </View>
-          </Pressable>
-        ) : (
-          <View style={styles.avatarWrap}>{avatar}</View>
-        )}
+        <View style={styles.avatarRow}>
+          {onEdit ? (
+            <Pressable
+              onPress={() => onEdit('avatar')}
+              accessibilityRole="button"
+              accessibilityLabel={t('images.changeAvatar')}
+              style={styles.avatarWrap}>
+              {avatar}
+              <View
+                style={[
+                  styles.cameraBadge,
+                  { backgroundColor: theme.backgroundSelected, borderColor: theme.background },
+                ]}>
+                {uploading === 'avatar' ? (
+                  <ActivityIndicator size="small" />
+                ) : (
+                  <SymbolView
+                    name={{ ios: 'camera.fill', android: 'photo_camera', web: 'photo_camera' }}
+                    size={14}
+                    tintColor={theme.text}
+                  />
+                )}
+              </View>
+            </Pressable>
+          ) : (
+            <View style={styles.avatarWrap}>{avatar}</View>
+          )}
+          {action && <View style={styles.action}>{action}</View>}
+        </View>
         <ThemedText type="subtitle">{profile.displayName}</ThemedText>
         <ThemedText type="smallBold" themeColor="textSecondary">
           @{profile.username}
@@ -134,7 +141,10 @@ const styles = StyleSheet.create({
   banner: { width: '100%', overflow: 'hidden', justifyContent: 'center' },
   center: { alignSelf: 'center' },
   identity: { marginTop: -48, gap: 2, paddingHorizontal: Spacing.three },
-  avatarWrap: { alignSelf: 'flex-start', marginBottom: Spacing.two },
+  avatarRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.two },
+  avatarWrap: { alignSelf: 'flex-start' },
+  // The avatar's top half overlaps the banner; this sits level with its lower half.
+  action: { marginTop: 48 + Spacing.two },
   cameraBadge: {
     position: 'absolute',
     right: 0,

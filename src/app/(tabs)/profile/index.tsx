@@ -58,7 +58,26 @@ export default function ProfileScreen() {
         contentContainerStyle={{
           paddingBottom: BottomTabInset + insets.bottom,
         }}>
-        {profile && <ProfileHero profile={profile} onEdit={changeImage} uploading={uploading} />}
+        {profile && (
+          <ProfileHero
+            profile={profile}
+            onEdit={changeImage}
+            uploading={uploading}
+            action={
+              <Pressable onPress={() => router.push('/edit-profile')} accessibilityRole="button">
+                <GlassSurface interactive style={styles.editButton}>
+                  <SymbolView
+                    name={{ ios: 'pencil', android: 'edit', web: 'edit' }}
+                    size={15}
+                    weight="semibold"
+                    tintColor={theme.text}
+                  />
+                  <ThemedText type="smallBold">{t('editProfile.button')}</ThemedText>
+                </GlassSurface>
+              </Pressable>
+            }
+          />
+        )}
 
         <View style={styles.content}>
           <ProfileStats checkIns={checkIns} />
@@ -143,6 +162,14 @@ const styles = StyleSheet.create({
   },
   badge: { borderRadius: 999, paddingHorizontal: Spacing.two + 2, paddingVertical: 2 },
   section: { gap: Spacing.two + 4 },
+  editButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    height: 36,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 18,
+  },
   settings: { position: 'absolute', right: Spacing.three },
   settingsGlass: {
     width: 44,
