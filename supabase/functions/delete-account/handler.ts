@@ -67,15 +67,10 @@ export async function handleDeleteAccount(req: Request, deps: Deps): Promise<Res
     }
   }
 
-  // 2. Uploaded photos.
-  try {
-    await deps.deleteUserFiles(user.id);
-  } catch (e) {
-    log(`file cleanup failed for ${user.id}: ${(e as Error).message}`);
-    return json(500, { error: 'files_delete_failed' });
-  }
-
-  // 3. Apple authorization.
+  // 2. Apple authorization, before anything is deleted: it's the step most likely to fail
+  //    (an expired code, or Expo Go's code for the wrong app), and a refusal must leave
+  //    the account and its photos untouched. If a later step fails after this, a retry
+  //    gets a fresh code and the same Apple ID still signs in to the same account.
   if (revokeWith && deps.revokeApple) {
     try {
       await deps.revokeApple(revokeWith);
@@ -83,6 +78,14 @@ export async function handleDeleteAccount(req: Request, deps: Deps): Promise<Res
       log(`apple revocation failed for ${user.id}: ${(e as Error).message}`);
       if (!deps.appleRevocationOptional) return json(502, { error: 'apple_revoke_failed' });
     }
+  }
+
+  // 3. Uploaded photos.
+  try {
+    await deps.deleteUserFiles(user.id);
+  } catch (e) {
+    log(`file cleanup failed for ${user.id}: ${(e as Error).message}`);
+    return json(500, { error: 'files_delete_failed' });
   }
 
   // 4. The account itself (cascades to profile, check-ins, follows).

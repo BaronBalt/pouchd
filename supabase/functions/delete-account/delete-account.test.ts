@@ -131,8 +131,8 @@ test('Apple user without a code: asks for re-auth and keeps the account', async 
   assert.equal(filesDeleted.length, 0);
 });
 
-test('Apple revocation failure keeps the account', async () => {
-  const { d, deleted } = deps({
+test('Apple revocation failure keeps the account and its photos', async () => {
+  const { d, deleted, filesDeleted } = deps({
     providers: ['apple'],
     revokeApple: async () => {
       throw new Error('boom');
@@ -141,6 +141,25 @@ test('Apple revocation failure keeps the account', async () => {
   const res = await handleDeleteAccount(post({ appleAuthorizationCode: 'C' }), d);
   assert.equal(res.status, 502);
   assert.equal(deleted.length, 0);
+  assert.equal(filesDeleted.length, 0);
+});
+
+test('Apple user: revokes before removing photos and the account', async () => {
+  const order: string[] = [];
+  const { d } = deps({
+    providers: ['apple'],
+    revokeApple: async () => {
+      order.push('revoke');
+    },
+    deleteUserFiles: async () => {
+      order.push('files');
+    },
+    deleteUser: async () => {
+      order.push('user');
+    },
+  });
+  assert.equal((await handleDeleteAccount(post({ appleAuthorizationCode: 'C' }), d)).status, 200);
+  assert.deepEqual(order, ['revoke', 'files', 'user']);
 });
 
 test('Apple not configured: refuses unless revocation is optional', async () => {
@@ -183,7 +202,7 @@ test("removes the user's files before deleting the account", async () => {
   assert.deepEqual(deleted, ['u1']);
 });
 
-test('file cleanup failure keeps the account and skips Apple revocation', async () => {
+test('file cleanup failure keeps the account', async () => {
   const { d, deleted, revoked } = deps({
     providers: ['apple'],
     deleteUserFiles: async () => {
@@ -194,5 +213,6 @@ test('file cleanup failure keeps the account and skips Apple revocation', async 
   assert.equal(res.status, 500);
   assert.deepEqual(await res.json(), { error: 'files_delete_failed' });
   assert.equal(deleted.length, 0);
-  assert.equal(revoked.length, 0);
+  // Already revoked by then; a retry sends a fresh code.
+  assert.deepEqual(revoked, ['C']);
 });
