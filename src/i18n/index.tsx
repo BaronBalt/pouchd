@@ -2,10 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
 import { I18n, type TranslateOptions } from 'i18n-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { AppState, Platform } from 'react-native';
+import { AppState } from 'react-native';
 
 import en from './en';
-import { iosOverrides } from './ios';
 import sv from './sv';
 
 export type Language = 'en' | 'sv';
@@ -13,26 +12,7 @@ export type LanguagePref = Language | 'system';
 
 const STORAGE_KEY = 'pouchd.language';
 
-/** Deep merge; arrays merge by index so one item can be overridden. */
-function merge<T>(base: T, over: unknown): T {
-  if (over === undefined) return base;
-  if (Array.isArray(base) && Array.isArray(over)) {
-    return base.map((item, i) => merge(item, over[i])) as T;
-  }
-  if (base && typeof base === 'object' && over && typeof over === 'object') {
-    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
-    for (const [k, v] of Object.entries(over)) out[k] = merge(out[k], v);
-    return out as T;
-  }
-  return over as T;
-}
-
-// The iOS app leaves out snus, so its texts don't mention it (see ./ios.ts).
-const i18n = new I18n(
-  Platform.OS === 'ios'
-    ? { en: merge(en, iosOverrides.en), sv: merge(sv, iosOverrides.sv) }
-    : { en, sv },
-);
+const i18n = new I18n({ en, sv });
 i18n.defaultLocale = 'en';
 i18n.enableFallback = true;
 

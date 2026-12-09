@@ -32,7 +32,7 @@ const en = {
     fruit: 'Fruit',
     berry: 'Berry',
     citrus: 'Citrus',
-    tobacco: 'Tobacco',
+    tobacco: 'Classic',
     coffee: 'Coffee',
     licorice: 'Licorice',
     spicy: 'Spicy',
@@ -137,10 +137,9 @@ const en = {
     empty: 'You haven’t checked in yet.',
     demo: 'Demo mode: data is stored on this device only.',
   },
-  /** What Pouchd is for, in running text. iOS has no snus (see platform-catalog.ts). */
+  /** What Pouchd is for, in running text. */
   catalog: {
     products: 'nicotine pouches, nicotine-free pouches and caffeine pouches',
-    productsWithSnus: 'snus, nicotine pouches, nicotine-free pouches and caffeine pouches',
   },
   ageGate: {
     title: 'Welcome to Pouchd',

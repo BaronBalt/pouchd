@@ -5,7 +5,7 @@ import { Spacing } from '@/constants/theme';
 import { VISIBLE_POUCH_TYPES, type PouchType } from '@/data';
 import { useI18n } from '@/i18n';
 
-/** "All · Snus · Nicotine · Nicotine-free · Caffeine": one page per product type. */
+/** "All · Nicotine · Nicotine-free · Caffeine": one page per product type. */
 export function TypeChips({
   value,
   onChange,

@@ -41,7 +41,7 @@ function createBackend(): { repo: Repository; auth: AuthBackend } {
 }
 
 const backend = createBackend();
-// On iOS, snus is filtered out here for every screen (see platform-catalog.ts).
+// Snus is filtered out here for every screen (see platform-catalog.ts).
 export const repo = withPlatformCatalog(backend.repo);
 export const auth = backend.auth;
 

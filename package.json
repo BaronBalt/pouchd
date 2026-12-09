@@ -52,7 +52,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "upload-product-images": "node --env-file-if-exists=.env scripts/upload-product-images.mjs",
-    "build-seed": "node scripts/build-seed.mjs"
+    "build-seed": "node scripts/build-seed.mjs",
+    "deploy:web": "rm -rf dist && expo export -p web && cp dist/index.html dist/privacy.html && cp dist/index.html dist/terms.html && npx eas-cli deploy --prod"
   },
   "private": true
 }

@@ -34,7 +34,7 @@ const sv: Translations = {
     fruit: 'Frukt',
     berry: 'Bär',
     citrus: 'Citrus',
-    tobacco: 'Tobak',
+    tobacco: 'Klassisk',
     coffee: 'Kaffe',
     licorice: 'Lakrits',
     spicy: 'Stark/kryddig',
@@ -140,10 +140,9 @@ const sv: Translations = {
     empty: 'Du har inte checkat in än.',
     demo: 'Demoläge: data sparas bara på den här enheten.',
   },
-  /** What Pouchd is for, in running text. iOS has no snus (see platform-catalog.ts). */
+  /** What Pouchd is for, in running text. */
   catalog: {
     products: 'nikotinportioner, nikotinfria portioner och koffeinportioner',
-    productsWithSnus: 'snus, nikotinportioner, nikotinfria portioner och koffeinportioner',
   },
   ageGate: {
     title: 'Välkommen till Pouchd',

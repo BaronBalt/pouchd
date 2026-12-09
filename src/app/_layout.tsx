@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { PublicSite } from '@/components/public-site';
 import { Colors } from '@/constants/theme';
 import { AgeGateProvider, useAgeGate } from '@/hooks/use-age-gate';
 import { AuthProvider, useAuth } from '@/hooks/use-auth';
@@ -14,6 +15,9 @@ import { I18nProvider, useI18n } from '@/i18n';
 SplashScreen.preventAutoHideAsync();
 
 const isIOS = Platform.OS === 'ios';
+// The published website only shows the privacy policy and terms; the app runs on iOS and
+// Android. The web dev server still runs the whole app, for demo-mode testing.
+const isPublicWeb = Platform.OS === 'web' && !__DEV__;
 
 function RootStack() {
   const { ready: ageReady, confirmed } = useAgeGate();
@@ -110,11 +114,15 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={{ ...base, colors: { ...base.colors, primary: colors.tint } }}>
       <I18nProvider>
-        <AgeGateProvider>
-          <AuthProvider>
-            <RootStack />
-          </AuthProvider>
-        </AgeGateProvider>
+        {isPublicWeb ? (
+          <PublicSite />
+        ) : (
+          <AgeGateProvider>
+            <AuthProvider>
+              <RootStack />
+            </AuthProvider>
+          </AgeGateProvider>
+        )}
       </I18nProvider>
     </ThemeProvider>
   );

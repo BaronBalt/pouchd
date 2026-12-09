@@ -7,7 +7,6 @@ import { PouchBadge } from '@/components/pouch-badge';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { showsSnus } from '@/data/platform-catalog';
 import { useAgeGate } from '@/hooks/use-age-gate';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
@@ -30,7 +29,7 @@ export default function AgeGateScreen() {
             {declined
               ? t('ageGate.declined')
               : t('ageGate.body', {
-                  products: t(showsSnus ? 'catalog.productsWithSnus' : 'catalog.products'),
+                  products: t('catalog.products'),
                 })}
           </ThemedText>
         </View>

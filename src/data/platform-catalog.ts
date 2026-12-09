@@ -1,17 +1,11 @@
-import { Platform } from 'react-native';
-
 import { POUCH_TYPES, type CheckIn, type PouchType, type Repository } from './types';
 
 /**
- * Which product types this platform shows. The iOS app leaves out snus (a tobacco product)
- * entirely, to stay clear of App Store guideline 1.4.3; Android and the web show everything.
- * The database is the same for all: this is the one place the difference is made.
+ * Which product types the app shows. Pouchd leaves out snus (a tobacco product) entirely,
+ * on every platform, to stay clear of App Store guideline 1.4.3 and Play's tobacco rules.
+ * The database still knows the type: this is the one place it is hidden.
  */
-export const VISIBLE_POUCH_TYPES: readonly PouchType[] =
-  Platform.OS === 'ios' ? POUCH_TYPES.filter((t) => t !== 'snus') : POUCH_TYPES;
-
-/** Whether this platform's catalog includes snus; texts naming the products follow it. */
-export const showsSnus = VISIBLE_POUCH_TYPES.includes('snus');
+export const VISIBLE_POUCH_TYPES: readonly PouchType[] = POUCH_TYPES.filter((t) => t !== 'snus');
 
 const visible = (type: PouchType) => VISIBLE_POUCH_TYPES.includes(type);
 const visibleCheckIns = (list: CheckIn[]) => list.filter((c) => visible(c.product.type));

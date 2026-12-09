@@ -119,7 +119,7 @@ export default function OnboardingScreen() {
                 autoCorrect={false}
                 autoFocus
                 maxLength={24}
-                placeholder={Platform.OS === 'ios' ? 'pouchlover' : 'snuslover'}
+                placeholder="pouchlover"
                 placeholderTextColor={theme.textSecondary}
                 style={[styles.inputFlex, { color: theme.text }]}
                 returnKeyType="done"
