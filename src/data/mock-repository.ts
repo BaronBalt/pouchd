@@ -1,3 +1,5 @@
+import { normalizeSearch } from '@/lib/search-text';
+
 import {
   seedCheckIns,
   seedComments,
@@ -94,11 +96,11 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
 
   const repo: Repository = {
     async listProducts({ query, type } = {}) {
-      const q = query?.trim().toLowerCase();
+      const q = normalizeSearch(query?.trim() ?? '');
       return (
         seedProducts
           .filter((p) => !type || p.type === type)
-          .filter((p) => !q || `${p.brand} ${p.name}`.toLowerCase().includes(q))
+          .filter((p) => !q || normalizeSearch(`${p.brand} ${p.name}`).includes(q))
           // Same order as the database query: brand, name, strength.
           .sort(
             (a, b) =>

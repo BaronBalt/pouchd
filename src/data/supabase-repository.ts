@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import * as Crypto from 'expo-crypto';
 import { File } from 'expo-file-system';
+import { normalizeSearch } from '@/lib/search-text';
 
 import {
   shortName,
@@ -313,8 +314,9 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         // Supabase serves at most 1000 rows per request by default; the catalog is ~730.
         .limit(1000);
       if (type) q = q.eq('type', type);
-      const term = query?.trim().replace(/[%,()]/g, '');
-      if (term) q = q.or(`brand.ilike.%${term}%,name.ilike.%${term}%`);
+      // search_text is "brand name" without accents, so "jalapeno" finds "Jalapeño".
+      const term = normalizeSearch(query?.trim() ?? '').replace(/[%_\\]/g, '');
+      if (term) q = q.ilike('search_text', `%${term}%`);
       const { data, error } = await q;
       if (error) throw error;
       return (data as ProductRow[]).map(toProductWithStats);
