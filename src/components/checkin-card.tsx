@@ -11,6 +11,7 @@ import { formatRelative, useI18n } from '@/i18n';
 import { Avatar } from './avatar';
 import { CheckInActions } from './checkin-actions';
 import { CheckInLocation } from './checkin-location';
+import { MentionText } from './mention-text';
 import { PouchBadge } from './pouch-badge';
 import { RatingStars } from './rating-stars';
 import { ThemedText } from './themed-text';
@@ -86,7 +87,7 @@ export function CheckInCard({
               </View>
             )}
             {checkIn.rating != null && <RatingStars value={checkIn.rating} size={14} />}
-            {!!checkIn.note && <ThemedText type="small">{checkIn.note}</ThemedText>}
+            {!!checkIn.note && <MentionText type="small">{checkIn.note}</MentionText>}
             {checkIn.tags.length > 0 && (
               <ThemedText type="small" themeColor="textSecondary">
                 {checkIn.tags.map((tag) => t(`tags.${tag}`)).join(' · ')}

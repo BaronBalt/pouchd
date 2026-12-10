@@ -94,6 +94,21 @@ function RootStack() {
           options={{ title: t('settings.title'), headerTransparent: isIOS }}
         />
         <Stack.Screen name="blocked" options={{ title: t('block.listTitle') }} />
+        <Stack.Screen name="plus" options={{ title: t('plus.title'), headerTransparent: isIOS }} />
+        <Stack.Screen name="list/[id]" options={{ title: '', headerTransparent: isIOS }} />
+        <Stack.Screen name="new-list" options={{ title: t('lists.new'), presentation: 'modal' }} />
+        <Stack.Screen
+          name="save-to-list"
+          options={{ title: t('lists.saveTo'), presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="my-log"
+          options={{ title: t('myLog.title'), headerTransparent: isIOS }}
+        />
+        <Stack.Screen
+          name="stats"
+          options={{ title: t('stats.title'), headerTransparent: isIOS }}
+        />
         <Stack.Screen
           name="top-rated"
           options={{ title: t('topRated.title'), headerTransparent: isIOS }}

@@ -51,7 +51,25 @@ export interface Profile {
   bannerUrl: string | null;
   /** A short text about themselves, up to BIO_MAX_LENGTH characters. */
   bio: string | null;
+  /** Has an active Pouchd Plus subscription. */
+  premium: boolean;
+  /** The banner's colour when there is no banner picture (a Plus perk), from BANNER_COLORS. */
+  bannerColor: string | null;
 }
+
+/** Banner colours Plus members can pick. Same format as the database's check. */
+export const BANNER_COLORS = [
+  '#3DDC97',
+  '#2BB5A8',
+  '#3B82F6',
+  '#6366F1',
+  '#A855F7',
+  '#EC4899',
+  '#EF4444',
+  '#F97316',
+  '#EAB308',
+  '#64748B',
+] as const;
 
 export const BIO_MAX_LENGTH = 160;
 
@@ -80,11 +98,27 @@ export interface TagCount {
 }
 /** A product needs this many ratings to appear among the highest rated. */
 export const MIN_RATINGS_FOR_TOP = 5;
-/** How many favourite pouches a profile shows. */
+/** How many favourite pouches a profile shows, without and with Pouchd Plus. */
 export const FAVORITE_SLOTS = 3;
+export const PLUS_FAVORITE_SLOTS = 5;
+export const favoriteSlots = (premium: boolean) => (premium ? PLUS_FAVORITE_SLOTS : FAVORITE_SLOTS);
+
+/** Lists without Plus; with Plus there is no limit. */
+export const FREE_LIST_LIMIT = 1;
+export const LIST_NAME_MAX_LENGTH = 40;
+
+/** A user's own list of pouches, like "Want to try". */
+export interface PouchList {
+  id: string;
+  userId: string;
+  name: string;
+  itemCount: number;
+  /** The first few, for the list's preview. */
+  preview: ProductWithStats[];
+}
 
 export interface Favorite {
-  /** 1 to FAVORITE_SLOTS. */
+  /** 1 to favoriteSlots(premium). */
   position: number;
   product: ProductWithStats;
 }
@@ -178,6 +212,8 @@ export interface Comment {
   user: Profile;
   body: string;
   createdAt: string;
+  /** The top comment this replies to; replies are one level deep. */
+  parentId: string | null;
 }
 
 export const COMMENT_MAX_LENGTH = 500;
@@ -228,14 +264,22 @@ export interface NewBrandClaim {
 export const BRAND_CLAIM_MESSAGE_MAX = 1000;
 
 export type NotificationKind =
-  'friend_request' | 'friend_accepted' | 'comment' | 'like' | 'friend_checkin';
+  | 'friend_request'
+  | 'friend_accepted'
+  | 'comment'
+  | 'comment_reply'
+  | 'mention'
+  | 'like'
+  | 'friend_checkin';
 
 export interface AppNotification {
   id: string;
   kind: NotificationKind;
   actor: Profile;
-  /** Set for comments, likes and friends' check-ins. */
+  /** Set for comments, replies, mentions, likes and friends' check-ins. */
   checkInId: string | null;
+  /** For a mention: true when it was in a comment, false when in a check-in's note. */
+  inComment: boolean;
   /** "Brand Name" of the check-in's pouch, when there is one. */
   productName: string | null;
   commentBody: string | null;
@@ -247,6 +291,7 @@ export interface AppNotification {
 export interface NotificationSettings {
   friendRequests: boolean;
   comments: boolean;
+  mentions: boolean;
   likes: boolean;
   friendCheckIns: boolean;
 }
@@ -254,6 +299,7 @@ export interface NotificationSettings {
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   friendRequests: true,
   comments: true,
+  mentions: true,
   likes: true,
   friendCheckIns: true,
 };
@@ -272,6 +318,8 @@ export interface Repository {
   listMyCheckIns(): Promise<CheckIn[]>;
   listUserCheckIns(userId: string): Promise<CheckIn[]>;
   getProfile(userId: string): Promise<Profile | null>;
+  /** The person with this username (as in an @mention), or null. */
+  getProfileByUsername(username: string): Promise<Profile | null>;
   /** Other people by username or name, for finding friends. */
   searchUsers(query: string): Promise<Profile[]>;
   getFriendStatus(userId: string): Promise<FriendStatus>;
@@ -302,7 +350,8 @@ export interface Repository {
   setLike(checkInId: string, liked: boolean): Promise<void>;
   /** Oldest first, like a conversation. */
   listComments(checkInId: string): Promise<Comment[]>;
-  addComment(checkInId: string, body: string): Promise<Comment>;
+  /** parentId: the comment you're replying to (a reply to a reply joins the same thread). */
+  addComment(checkInId: string, body: string, parentId?: string | null): Promise<Comment>;
   /** Your own comments, or any comment on your own check-in. */
   deleteComment(commentId: string): Promise<void>;
   /** Sends a report to the moderators. Reporting the same thing twice is a no-op. */
@@ -330,6 +379,18 @@ export interface Repository {
   setFavorite(position: number, productId: string | null): Promise<void>;
   /** Check-ins per rating, index 0 = 0.5 stars up to index 9 = 5 stars. */
   getRatingCounts(productId: string): Promise<number[]>;
+  /** null removes it. Needs Plus. */
+  setBannerColor(color: string | null): Promise<Profile>;
+  listUserLists(userId: string): Promise<PouchList[]>;
+  getList(id: string): Promise<{ list: PouchList; products: ProductWithStats[] } | null>;
+  createList(name: string): Promise<PouchList>;
+  renameList(id: string, name: string): Promise<void>;
+  deleteList(id: string): Promise<void>;
+  /** Ids of your own lists that hold the product. */
+  listsWithProduct(productId: string): Promise<string[]>;
+  setInList(listId: string, productId: string, inList: boolean): Promise<void>;
+  /** Demo mode only: turns Pouchd Plus on or off without a purchase. */
+  setDemoPremium?(on: boolean): Promise<void>;
   /** How often each tag was used on a product's check-ins, most used first. */
   getTagCounts(productId: string): Promise<TagCount[]>;
   /** Highest average rating, from products with at least MIN_RATINGS_FOR_TOP ratings. */
@@ -343,6 +404,8 @@ export interface Repository {
   /** Whether you get a notification when this friend checks in. */
   getCheckInAlert(userId: string): Promise<boolean>;
   setCheckInAlert(userId: string, on: boolean): Promise<void>;
+  /** Friends you get a notification from when they check in, by name. */
+  listCheckInAlerts(): Promise<Profile[]>;
   /** Stores this device's Expo push token for the signed-in user. */
   registerPushToken(token: string, language: 'en' | 'sv'): Promise<void>;
   unregisterPushToken(token: string): Promise<void>;

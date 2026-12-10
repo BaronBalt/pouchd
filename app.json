@@ -13,10 +13,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleLocalizations": [
-          "en",
-          "sv"
-        ]
+        "CFBundleLocalizations": ["en", "sv"]
       },
       "usesAppleSignIn": true,
       "config": {
@@ -54,14 +51,8 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": [
-              "en",
-              "sv"
-            ],
-            "android": [
-              "en",
-              "sv"
-            ]
+            "ios": ["en", "sv"],
+            "android": ["en", "sv"]
           }
         }
       ],
@@ -84,6 +75,43 @@
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
+      ],
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Dark",
+            "ios": "./assets/images/app-icons/dark.png",
+            "android": {
+              "foregroundImage": "./assets/images/app-icons/dark-foreground.png",
+              "backgroundColor": "#111413"
+            }
+          },
+          {
+            "name": "Purple",
+            "ios": "./assets/images/app-icons/purple.png",
+            "android": {
+              "foregroundImage": "./assets/images/app-icons/purple-foreground.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "Blue",
+            "ios": "./assets/images/app-icons/blue.png",
+            "android": {
+              "foregroundImage": "./assets/images/app-icons/blue-foreground.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "Orange",
+            "ios": "./assets/images/app-icons/orange.png",
+            "android": {
+              "foregroundImage": "./assets/images/app-icons/orange-foreground.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          }
+        ]
       ]
     ],
     "experiments": {

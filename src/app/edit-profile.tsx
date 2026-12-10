@@ -1,3 +1,4 @@
+import { BannerColorPicker } from '@/components/banner-color-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -135,6 +136,8 @@ function EditProfileForm({ saved }: { saved: { firstName: string; lastName: stri
             {t('editProfile.namesHint')}
           </ThemedText>
         </View>
+
+        <BannerColorPicker />
 
         <Pressable onPress={save} disabled={!changed || saving} accessibilityRole="button">
           <GlassSurface

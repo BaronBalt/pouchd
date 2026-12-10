@@ -13,6 +13,7 @@ import { showActions } from '@/lib/actions';
 import { Avatar } from './avatar';
 import { GlassSurface } from './glass-surface';
 import { ImageViewer } from './image-viewer';
+import { PlusBadge } from './plus-badge';
 import { ThemedText } from './themed-text';
 
 /**
@@ -56,7 +57,14 @@ export function ProfileHero({
   }
 
   const banner = (
-    <View style={[styles.banner, { height: 150 + bannerTop, backgroundColor: theme.tint + '33' }]}>
+    <View
+      style={[
+        styles.banner,
+        {
+          height: 150 + bannerTop,
+          backgroundColor: profile.bannerColor ?? theme.tint + '33',
+        },
+      ]}>
       {profile.bannerUrl && (
         <Image
           source={{ uri: profile.bannerUrl }}
@@ -128,7 +136,10 @@ export function ProfileHero({
           )}
           {action && <View style={styles.action}>{action}</View>}
         </View>
-        <ThemedText type="subtitle">{profile.displayName}</ThemedText>
+        <View style={styles.nameRow}>
+          <ThemedText type="subtitle">{profile.displayName}</ThemedText>
+          {profile.premium && <PlusBadge />}
+        </View>
         <ThemedText type="smallBold" themeColor="textSecondary">
           @{profile.username}
         </ThemedText>
@@ -168,6 +179,7 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 const styles = StyleSheet.create({
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   banner: { width: '100%', overflow: 'hidden', justifyContent: 'center' },
   center: { alignSelf: 'center' },
   identity: { marginTop: -48, gap: 2, paddingHorizontal: Spacing.three },

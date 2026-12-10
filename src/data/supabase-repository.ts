@@ -63,9 +63,19 @@ type ProfileRow = {
   avatar_path: string | null;
   banner_path: string | null;
   bio: string | null;
+  premium_until: string | null;
+  banner_color: string | null;
 };
 
-const PROFILE_COLUMNS = 'id, username, display_name, onboarded, avatar_path, banner_path, bio';
+const PROFILE_COLUMNS =
+  'id, username, display_name, onboarded, avatar_path, banner_path, bio, premium_until, banner_color';
+
+type ListRow = {
+  id: string;
+  user_id: string;
+  name: string;
+  items: { product_id: string; created_at: string }[];
+};
 
 type NotificationRow = {
   id: string;
@@ -75,6 +85,7 @@ type NotificationRow = {
   read_at: string | null;
   actor: ProfileRow;
   checkin: { product: { brand: string; name: string } | null } | null;
+  comment_id: string | null;
   comment: { body: string } | null;
 };
 
@@ -99,6 +110,7 @@ const CHECKIN_SELECT = `id, rating, note, location, tags, photo_path, created_at
 type CommentRow = {
   id: string;
   checkin_id: string;
+  parent_id: string | null;
   body: string;
   created_at: string;
   user: ProfileRow;
@@ -110,7 +122,7 @@ type FriendshipRow = {
   status: 'pending' | 'accepted';
 };
 
-const COMMENT_SELECT = `id, checkin_id, body, created_at, user:profiles!inner(${PROFILE_COLUMNS})`;
+const COMMENT_SELECT = `id, checkin_id, parent_id, body, created_at, user:profiles!inner(${PROFILE_COLUMNS})`;
 
 type Bucket = 'checkin-photos' | 'profile-images' | 'product-images';
 
@@ -178,7 +190,42 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     avatarUrl: publicUrl('profile-images', r.avatar_path),
     bannerUrl: publicUrl('profile-images', r.banner_path),
     bio: r.bio,
+    premium: !!r.premium_until && new Date(r.premium_until) > new Date(),
+    bannerColor: r.banner_color,
   });
+
+  /** Lists with their newest products first; `limit` caps how many products each gets. */
+  async function withListProducts(rows: ListRow[], limit: number) {
+    const ordered = rows.map((r) => ({
+      row: r,
+      ids: [...r.items]
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .map((i) => i.product_id),
+    }));
+    const wanted = [...new Set(ordered.flatMap((o) => o.ids.slice(0, limit)))];
+    const byId = new Map<string, ProductWithStats>();
+    if (wanted.length) {
+      const { data, error } = await supabase
+        .from('products_with_stats')
+        .select('*')
+        .in('id', wanted);
+      if (error) throw error;
+      for (const p of data as ProductRow[]) byId.set(p.id, toProductWithStats(p));
+    }
+    return ordered.map(({ row, ids }) => {
+      const products = ids.slice(0, limit).flatMap((id) => byId.get(id) ?? []);
+      return {
+        list: {
+          id: row.id,
+          userId: row.user_id,
+          name: row.name,
+          itemCount: ids.length,
+          preview: products.slice(0, 4),
+        },
+        products,
+      };
+    });
+  }
 
   const toCheckIn = (r: CheckInRow, uid: string | null): CheckIn => ({
     id: r.id,
@@ -201,6 +248,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
     user: toProfile(r.user),
     body: r.body,
     createdAt: r.created_at,
+    parentId: r.parent_id,
   });
 
   async function currentUserId(): Promise<string | null> {
@@ -430,6 +478,16 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       if (error) throw error;
       return data ? toProfile(data as ProfileRow) : null;
     },
+    async getProfileByUsername(username) {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select(PROFILE_COLUMNS)
+        .eq('username', username.toLowerCase())
+        .eq('onboarded', true)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? toProfile(data as ProfileRow) : null;
+    },
     async searchUsers(query) {
       const term = cleanTerm(query);
       if (!term) return [];
@@ -623,11 +681,11 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         .filter((r) => !blocked.has(r.user.id))
         .map(toComment);
     },
-    async addComment(checkInId, body) {
+    async addComment(checkInId, body, parentId = null) {
       const uid = await userId();
       const { data, error } = await supabase
         .from('checkin_comments')
-        .insert({ checkin_id: checkInId, user_id: uid, body })
+        .insert({ checkin_id: checkInId, user_id: uid, body, parent_id: parentId })
         .select(COMMENT_SELECT)
         .single();
       if (error) throw error;
@@ -806,6 +864,75 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       if (error) throw error;
       return (data as unknown as ProfileRow[]).map(toProfile);
     },
+    async setBannerColor(color) {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({ banner_color: color })
+        .eq('id', uid)
+        .select(PROFILE_COLUMNS)
+        .single();
+      if (error) throw error;
+      return toProfile(data as ProfileRow);
+    },
+    async listUserLists(target) {
+      const { data, error } = await supabase
+        .from('lists')
+        .select('id, user_id, name, items:list_items(product_id, created_at)')
+        .eq('user_id', target)
+        .order('created_at');
+      if (error) throw error;
+      return withListProducts(data as ListRow[], 4).then((r) => r.map((x) => x.list));
+    },
+    async getList(id) {
+      const { data, error } = await supabase
+        .from('lists')
+        .select('id, user_id, name, items:list_items(product_id, created_at)')
+        .eq('id', id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      const [result] = await withListProducts([data as ListRow], Infinity);
+      return result;
+    },
+    async createList(name) {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('lists')
+        .insert({ user_id: uid, name: name.trim() })
+        .select('id, user_id, name')
+        .single();
+      if (error) throw error;
+      return { id: data.id, userId: data.user_id, name: data.name, itemCount: 0, preview: [] };
+    },
+    async renameList(id, name) {
+      const { error } = await supabase.from('lists').update({ name: name.trim() }).eq('id', id);
+      if (error) throw error;
+    },
+    async deleteList(id) {
+      const { error } = await supabase.from('lists').delete().eq('id', id);
+      if (error) throw error;
+    },
+    async listsWithProduct(productId) {
+      const uid = await userId();
+      const { data, error } = await supabase
+        .from('list_items')
+        .select('list_id, list:lists!inner(user_id)')
+        .eq('product_id', productId)
+        .eq('list.user_id', uid);
+      if (error) throw error;
+      return data.map((r) => r.list_id as string);
+    },
+    async setInList(listId, productId, inList) {
+      const table = supabase.from('list_items');
+      const { error } = inList
+        ? await table.upsert(
+            { list_id: listId, product_id: productId },
+            { onConflict: 'list_id,product_id', ignoreDuplicates: true },
+          )
+        : await table.delete().eq('list_id', listId).eq('product_id', productId);
+      if (error) throw error;
+    },
     async getFavorites(target) {
       const { data: rows, error } = await supabase
         .from('profile_favorites')
@@ -872,7 +999,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       const { data, error } = await supabase
         .from('notifications')
         .select(
-          `id, kind, checkin_id, created_at, read_at,
+          `id, kind, checkin_id, comment_id, created_at, read_at,
            actor:profiles!notifications_actor_id_fkey(${PROFILE_COLUMNS}),
            checkin:checkins(product:products(brand, name)),
            comment:checkin_comments(body)`,
@@ -885,6 +1012,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         kind: r.kind,
         actor: toProfile(r.actor),
         checkInId: r.checkin_id,
+        inComment: r.comment_id != null,
         productName: r.checkin?.product
           ? `${r.checkin.product.brand} ${r.checkin.product.name}`
           : null,
@@ -914,7 +1042,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       const uid = await userId();
       const { data, error } = await supabase
         .from('notification_settings')
-        .select('friend_requests, comments, likes, friend_checkins')
+        .select('friend_requests, comments, mentions, likes, friend_checkins')
         .eq('user_id', uid)
         .maybeSingle();
       if (error) throw error;
@@ -922,6 +1050,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       return {
         friendRequests: data.friend_requests,
         comments: data.comments,
+        mentions: data.mentions,
         likes: data.likes,
         friendCheckIns: data.friend_checkins,
       };
@@ -932,6 +1061,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         user_id: uid,
         friend_requests: s.friendRequests,
         comments: s.comments,
+        mentions: s.mentions,
         likes: s.likes,
         friend_checkins: s.friendCheckIns,
         updated_at: new Date().toISOString(),
@@ -963,6 +1093,11 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
             .eq('subscriber_id', uid)
             .eq('target_id', target);
       if (error) throw error;
+    },
+    async listCheckInAlerts() {
+      const { data, error } = await supabase.rpc('list_checkin_alerts').select(PROFILE_COLUMNS);
+      if (error) throw error;
+      return (data as unknown as ProfileRow[]).map(toProfile);
     },
     async registerPushToken(token, language) {
       const { error } = await supabase.rpc('register_push_token', {

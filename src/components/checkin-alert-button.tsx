@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
-import { repo, useQuery, type Profile } from '@/data';
+import { invalidateQueries, repo, useQuery, type Profile } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { notify } from '@/lib/confirm';
@@ -24,6 +24,8 @@ export function CheckInAlertButton({ user }: { user: Profile }) {
     setLocal(next);
     try {
       await repo.setCheckInAlert(user.id, next);
+      // So the list in Settings is current.
+      invalidateQueries();
     } catch {
       setLocal(!next);
       notify(t('notifications.error'));

@@ -8,10 +8,12 @@ import { CheckInCard } from '@/components/checkin-card';
 import { FavoritesSection } from '@/components/favorites-section';
 import { FriendButton } from '@/components/friend-button';
 import { GlassSurface } from '@/components/glass-surface';
+import { ListsSection } from '@/components/lists-section';
 import { HeaderMenuButton } from '@/components/header-menu-button';
 import { ProfileHero, ProfileStats } from '@/components/profile-hero';
 import { QueryState } from '@/components/query-state';
 import { countRatings, RatingChart } from '@/components/rating-chart';
+import { TasteMatchSection } from '@/components/taste-match-section';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -95,8 +97,12 @@ export default function UserScreen() {
             <FriendButton user={u} />
           )}
           {!isBlocked && <ProfileStats checkIns={list} />}
-          {!isBlocked && <FavoritesSection userId={u.id} />}
+          {!isBlocked && <FavoritesSection userId={u.id} premium={u.premium} />}
+          {!isBlocked && <ListsSection userId={u.id} />}
           {!isBlocked && <RatingChart counts={countRatings(list.map((c) => c.rating))} />}
+          {!isBlocked && friendStatus.data === 'friends' && (
+            <TasteMatchSection user={u} checkIns={list} />
+          )}
           {!isBlocked && friendStatus.data === 'friends' && <TheirFriendsRow userId={u.id} />}
           {!isBlocked && (
             <View style={styles.section}>

@@ -7,6 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CheckInCard } from '@/components/checkin-card';
 import { FavoritesSection } from '@/components/favorites-section';
 import { GlassSurface } from '@/components/glass-surface';
+import { ListsSection } from '@/components/lists-section';
+import { PlusBadge } from '@/components/plus-badge';
 import { ProfileHero, ProfileStats } from '@/components/profile-hero';
 import { QueryState } from '@/components/query-state';
 import { countRatings, RatingChart } from '@/components/rating-chart';
@@ -84,14 +86,42 @@ export default function ProfileScreen() {
         <View style={styles.content}>
           <ProfileStats checkIns={checkIns} />
 
-          {profile && <FavoritesSection userId={profile.id} editable />}
+          {profile && <FavoritesSection userId={profile.id} premium={profile.premium} editable />}
+
+          {profile && <ListsSection userId={profile.id} editable />}
 
           <RatingChart
             counts={countRatings(checkIns.map((c) => c.rating))}
             title={t('ratingChart.mine')}
           />
 
-          <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">
+          <Pressable onPress={() => router.push('/stats')} accessibilityRole="button">
+            <GlassSurface interactive style={styles.friendsRow}>
+              <SymbolView
+                name={{ ios: 'chart.bar.xaxis', android: 'insights', web: 'insights' }}
+                size={20}
+                tintColor={theme.tint}
+              />
+              <ThemedText type="smallBold" style={styles.flex}>
+                {t('stats.title')}
+              </ThemedText>
+              {!profile?.premium && <PlusBadge />}
+              <SymbolView
+                name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+                size={14}
+                tintColor={theme.textSecondary}
+              />
+            </GlassSurface>
+          </Pressable>
+
+          <Pressable
+            onPress={() => router.push('/friends')}
+            accessibilityRole="button"
+            accessibilityLabel={
+              requestCount
+                ? `${t('friends.title')}, ${t('friends.pending', { count: requestCount })}`
+                : undefined
+            }>
             <GlassSurface interactive style={styles.friendsRow}>
               <SymbolView
                 name={{ ios: 'person.2.fill', android: 'group', web: 'group' }}
@@ -104,8 +134,8 @@ export default function ProfileScreen() {
                   : t('friends.title')}
               </ThemedText>
               {requestCount > 0 && (
-                <View style={[styles.badge, { backgroundColor: theme.tint }]}>
-                  <ThemedText type="smallBold" style={{ color: theme.onTint }}>
+                <View style={[styles.badge, { backgroundColor: theme.badge }]}>
+                  <ThemedText type="smallBold" style={{ color: theme.onBadge }}>
                     {t('friends.pending', { count: requestCount })}
                   </ThemedText>
                 </View>
@@ -119,7 +149,18 @@ export default function ProfileScreen() {
           </Pressable>
 
           <View style={styles.section}>
-            <ThemedText type="smallBold">{t('profile.history')}</ThemedText>
+            <View style={styles.historyHeader}>
+              <ThemedText type="smallBold" style={styles.flex}>
+                {t('profile.history')}
+              </ThemedText>
+              {checkIns.length > 0 && (
+                <Pressable onPress={() => router.push('/my-log')} accessibilityRole="button">
+                  <ThemedText type="smallBold" style={{ color: theme.tint }}>
+                    {t('myLog.open')}
+                  </ThemedText>
+                </Pressable>
+              )}
+            </View>
             {checkIns.map((c) => (
               <CheckInCard key={c.id} checkIn={c} showUser={false} />
             ))}
@@ -171,6 +212,7 @@ const styles = StyleSheet.create({
   },
   badge: { borderRadius: 999, paddingHorizontal: Spacing.two + 2, paddingVertical: 2 },
   section: { gap: Spacing.two + 4 },
+  historyHeader: { flexDirection: 'row', alignItems: 'center' },
   editButton: {
     flexDirection: 'row',
     alignItems: 'center',

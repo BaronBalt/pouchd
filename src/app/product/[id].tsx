@@ -1,4 +1,4 @@
-import { Link, Stack, useLocalSearchParams } from 'expo-router';
+import { Link, router, Stack, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
@@ -135,6 +135,20 @@ export default function ProductScreen() {
 
         {p.description && <ThemedText>{p.description[language]}</ThemedText>}
 
+        <Pressable
+          onPress={() => router.push({ pathname: '/save-to-list', params: { productId: p.id } })}
+          accessibilityRole="button"
+          style={styles.saveWrap}>
+          <GlassSurface interactive style={styles.save}>
+            <SymbolView
+              name={{ ios: 'bookmark', android: 'bookmark_border', web: 'bookmark_border' }}
+              size={16}
+              tintColor={theme.tint}
+            />
+            <ThemedText type="smallBold">{t('lists.saveTo')}</ThemedText>
+          </GlassSurface>
+        </Pressable>
+
         {ratingCounts.data && <RatingChart counts={ratingCounts.data} />}
 
         {!!tagCounts.data?.length && (
@@ -249,6 +263,15 @@ function CreditLine({ label, credit }: { label: string; credit: Credit }) {
 }
 
 const styles = StyleSheet.create({
+  saveWrap: { alignSelf: 'center' },
+  save: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    height: 40,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 20,
+  },
   tagsBlock: { gap: Spacing.two },
   tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   flex: { flex: 1 },

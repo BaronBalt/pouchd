@@ -7,6 +7,7 @@ import {
   type AuthProvider as SignInProvider,
   type Profile,
 } from '@/data';
+import { forgetPurchaser, identifyPurchaser } from '@/lib/purchases';
 import { forgetPushToken } from '@/lib/push';
 
 export type AuthStatus = 'loading' | 'signedOut' | 'needsUsername' | 'signedIn';
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
         setProfile(p);
         setProfileFor(userId);
+        if (p) identifyPurchaser(p.id).catch(() => {});
       });
     return () => {
       cancelled = true;
@@ -80,6 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       verifyEmailCode: (email, code) => auth.verifyEmailCode(email, code),
       signOut: async () => {
         await forgetPushToken();
+        await forgetPurchaser();
         await auth.signOut();
       },
       deleteAccount: () => auth.deleteAccount(),

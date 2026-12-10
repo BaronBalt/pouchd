@@ -1,5 +1,6 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
+import { repo, useQuery } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 
@@ -12,6 +13,9 @@ import { useI18n } from '@/i18n';
 export default function AppTabs() {
   const { t } = useI18n();
   const theme = useTheme();
+  // Unanswered friend requests show as a red count on the profile tab.
+  const requests = useQuery('friend-requests', () => repo.listFriendRequests());
+  const requestCount = requests.data?.length ?? 0;
 
   return (
     <NativeTabs minimizeBehavior="never" tintColor={theme.tint}>
@@ -29,6 +33,9 @@ export default function AppTabs() {
           sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }}
           md="account_circle"
         />
+        <NativeTabs.Trigger.Badge hidden={!requestCount}>
+          {requestCount ? String(requestCount) : undefined}
+        </NativeTabs.Trigger.Badge>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="checkin" role="search">
         <NativeTabs.Trigger.Label>{t('product.checkIn')}</NativeTabs.Trigger.Label>

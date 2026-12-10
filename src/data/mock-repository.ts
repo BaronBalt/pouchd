@@ -19,6 +19,9 @@ import {
   type CheckIn,
   type CheckInBase,
   type CheckInTag,
+  type PouchList,
+  favoriteSlots,
+  FREE_LIST_LIMIT,
   type Comment,
   type FriendStatus,
   type Product,
@@ -59,6 +62,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
         kind: 'friend_request' as const,
         actor: seedProfiles.find((p) => p.id === f.from)!,
         checkInId: null,
+        inComment: false,
         productName: null,
         commentBody: null,
         createdAt: new Date(Date.now() - 20 * 60_000).toISOString(),
@@ -71,6 +75,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
             kind: 'friend_checkin' as const,
             actor: friendCheckIn.user,
             checkInId: friendCheckIn.id,
+            inComment: false,
             productName: `${friendCheckIn.product.brand} ${friendCheckIn.product.name}`,
             commentBody: null,
             createdAt: friendCheckIn.createdAt,
@@ -81,6 +86,26 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
   ];
   const visibleTo = <T extends { user: Profile }>(items: T[]) =>
     items.filter((x) => !blocked.has(x.user.id));
+  /** Lists, newest product first; Ella has one so the profile section shows in demo mode. */
+  const lists: { id: string; userId: string; name: string; items: string[] }[] = [
+    {
+      id: 'list-ella',
+      userId: 'u1',
+      name: 'Vill prova',
+      items: seedProducts
+        .filter((p) => p.flavor === 'berry')
+        .slice(0, 5)
+        .map((p) => p.id),
+    },
+  ];
+  const productById = (id: string) => withStats(seedProducts.find((p) => p.id === id)!);
+  const toList = (l: (typeof lists)[number]): PouchList => ({
+    id: l.id,
+    userId: l.userId,
+    name: l.name,
+    itemCount: l.items.length,
+    preview: l.items.slice(0, 4).map(productById),
+  });
   const me: Profile = { ...seedProfiles[0] };
   let myNames: { firstName: string; lastName: string } | null = null;
   // Brand claims are approved on the spot in demo mode, so the brand tools can be tried.
@@ -204,6 +229,11 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       const p = profileById(userId);
       return p ? { ...p } : null;
     },
+    async getProfileByUsername(username) {
+      const name = username.toLowerCase();
+      const p = me.username === name ? me : seedProfiles.find((x) => x.username === name);
+      return p ? { ...p } : null;
+    },
     async searchUsers(query) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
@@ -307,13 +337,16 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
         .filter((m) => m.checkInId === checkInId)
         .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
     },
-    async addComment(checkInId, body) {
+    async addComment(checkInId, body, parentId = null) {
+      // Like the database: a reply to a reply joins the top comment's thread.
+      const parent = parentId ? comments.find((m) => m.id === parentId) : undefined;
       const comment: Comment = {
         id: `local-${Date.now()}`,
         checkInId,
         user: me,
         body,
         createdAt: new Date().toISOString(),
+        parentId: parent ? (parent.parentId ?? parent.id) : null,
       };
       comments.push(comment);
       return comment;
@@ -338,8 +371,12 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       likes.delete(id);
     },
     async deleteComment(commentId) {
-      const i = comments.findIndex((m) => m.id === commentId);
-      if (i >= 0) comments.splice(i, 1);
+      // Its replies go with it.
+      for (let i = comments.length - 1; i >= 0; i--) {
+        if (comments[i].id === commentId || comments[i].parentId === commentId) {
+          comments.splice(i, 1);
+        }
+      }
     },
     async report({ targetType, targetId }) {
       const key = `${targetType}:${targetId}`;
@@ -392,11 +429,54 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       });
     },
     async setFavorite(position, productId) {
-      const list = (favorites.get(me.id) ?? [null, null, null]).map((id) =>
+      if (position > favoriteSlots(me.premium)) throw new Error('Pouchd Plus required');
+      const list = (favorites.get(me.id) ?? [null, null, null, null, null]).map((id) =>
         id === productId ? null : id,
       );
       list[position - 1] = productId;
       favorites.set(me.id, list);
+    },
+    async setBannerColor(color) {
+      if (color && !me.premium) throw new Error('Pouchd Plus required');
+      me.bannerColor = color;
+      return { ...me };
+    },
+    async setDemoPremium(on) {
+      me.premium = on;
+      if (!on) me.bannerColor = null;
+    },
+    async listUserLists(userId) {
+      return lists.filter((l) => l.userId === userId).map(toList);
+    },
+    async getList(id) {
+      const l = lists.find((x) => x.id === id);
+      return l ? { list: toList(l), products: l.items.map(productById) } : null;
+    },
+    async createList(name) {
+      const own = lists.filter((l) => l.userId === me.id).length;
+      if (!me.premium && own >= FREE_LIST_LIMIT) throw new Error('Pouchd Plus required');
+      const l = { id: `list-${Date.now()}`, userId: me.id, name: name.trim(), items: [] };
+      lists.push(l);
+      return toList(l);
+    },
+    async renameList(id, name) {
+      const l = lists.find((x) => x.id === id && x.userId === me.id);
+      if (l) l.name = name.trim();
+    },
+    async deleteList(id) {
+      const i = lists.findIndex((x) => x.id === id && x.userId === me.id);
+      if (i >= 0) lists.splice(i, 1);
+    },
+    async listsWithProduct(productId) {
+      return lists
+        .filter((l) => l.userId === me.id && l.items.includes(productId))
+        .map((l) => l.id);
+    },
+    async setInList(listId, productId, inList) {
+      const l = lists.find((x) => x.id === listId && x.userId === me.id);
+      if (!l) return;
+      l.items = l.items.filter((id) => id !== productId);
+      if (inList) l.items.unshift(productId);
     },
     async getRatingCounts(productId) {
       const counts = Array<number>(10).fill(0);
@@ -443,6 +523,12 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
     async setCheckInAlert(userId, on) {
       if (on) checkInAlerts.add(userId);
       else checkInAlerts.delete(userId);
+    },
+    async listCheckInAlerts() {
+      return [...checkInAlerts]
+        .map(profileById)
+        .filter((p): p is Profile => !!p)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName));
     },
     // Demo mode never sends push notifications.
     async registerPushToken() {},

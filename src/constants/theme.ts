@@ -18,6 +18,9 @@ export const Colors = {
     onTint: '#FFFFFF',
     separator: '#E4E4E9',
     star: '#F2A900',
+    /** Red count badges, e.g. unanswered friend requests. */
+    badge: '#E5484D',
+    onBadge: '#FFFFFF',
   },
   dark: {
     text: '#ffffff',
@@ -29,6 +32,8 @@ export const Colors = {
     onTint: '#00281A',
     separator: '#2A2C30',
     star: '#FFC233',
+    badge: '#FF5A5F',
+    onBadge: '#FFFFFF',
   },
 } as const;
 

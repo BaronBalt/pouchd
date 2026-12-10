@@ -1,6 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlassSurface } from '@/components/glass-surface';
@@ -63,8 +70,11 @@ export default function BrandClaimScreen() {
   );
 
   const claim = access.data?.claim;
-  const status =
-    access.data?.member ? 'approved' : claim === 'pending' || claim === 'rejected' ? claim : null;
+  const status = access.data?.member
+    ? 'approved'
+    : claim === 'pending' || claim === 'rejected'
+      ? claim
+      : null;
 
   return (
     <ThemedView style={styles.flex}>

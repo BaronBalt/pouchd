@@ -10,7 +10,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { invalidateQueries, repo, useQuery, type AppNotification } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
-import { formatRelative, useI18n } from '@/i18n';
+import { formatRelative, useI18n, type I18nT } from '@/i18n';
 
 /** Where tapping a notification leads; the same places as the push notifications. */
 function target(n: AppNotification): Href {
@@ -63,21 +63,36 @@ export default function NotificationsScreen() {
   );
 }
 
+/** What happened, after the person's name. */
+function describe(n: AppNotification, t: I18nT): string {
+  const body = n.commentBody ?? '';
+  switch (n.kind) {
+    case 'friend_request':
+      return t('notifications.friendRequest');
+    case 'friend_accepted':
+      return t('notifications.friendAccepted');
+    case 'comment':
+      return t('notifications.comment', { body });
+    case 'comment_reply':
+      return t('notifications.commentReply', { body });
+    case 'mention':
+      if (n.inComment) return t('notifications.mentionComment', { body });
+      return n.productName
+        ? t('notifications.mentionCheckIn', { product: n.productName })
+        : t('notifications.mentionCheckInNoProduct');
+    case 'like':
+      return n.productName
+        ? t('notifications.like', { product: n.productName })
+        : t('notifications.likeNoProduct');
+    case 'friend_checkin':
+      return t('notifications.friendCheckIn', { product: n.productName ?? '' });
+  }
+}
+
 function NotificationRow({ n }: { n: AppNotification }) {
   const { t } = useI18n();
   const theme = useTheme();
-  const text =
-    n.kind === 'friend_request'
-      ? t('notifications.friendRequest')
-      : n.kind === 'friend_accepted'
-        ? t('notifications.friendAccepted')
-        : n.kind === 'comment'
-          ? t('notifications.comment', { body: n.commentBody ?? '' })
-          : n.kind === 'like'
-            ? n.productName
-              ? t('notifications.like', { product: n.productName })
-              : t('notifications.likeNoProduct')
-            : t('notifications.friendCheckIn', { product: n.productName ?? '' });
+  const text = describe(n, t);
 
   return (
     <Pressable

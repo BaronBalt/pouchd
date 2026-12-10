@@ -59,7 +59,12 @@ export function EmailSignIn({ height, onCancel }: { height: number; onCancel: ()
   const canSubmit = step === 'email' ? EMAIL.test(email.trim()) : CODE.test(code);
   const input = [
     styles.input,
-    { height, borderRadius: height / 2, color: theme.text, backgroundColor: theme.backgroundElement },
+    {
+      height,
+      borderRadius: height / 2,
+      color: theme.text,
+      backgroundColor: theme.backgroundElement,
+    },
   ];
 
   return (

@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIconPicker } from '@/components/app-icon-picker';
+import { CheckInAlertsList } from '@/components/checkin-alerts-list';
 import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
 import { NotificationSettingsSection } from '@/components/notification-settings';
@@ -62,6 +64,8 @@ export default function SettingsScreen() {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.four }]}>
+        <SettingsRow label={t('plus.settingsRow')} onPress={() => router.push('/plus')} />
+
         <View style={styles.section}>
           <ThemedText type="smallBold">{t('profile.language')}</ThemedText>
           <View style={styles.row}>
@@ -90,7 +94,10 @@ export default function SettingsScreen() {
           </View>
         </View>
 
+        <AppIconPicker />
+
         <NotificationSettingsSection />
+        <CheckInAlertsList />
 
         <View style={styles.section}>
           <ThemedText type="smallBold">{t('account.title')}</ThemedText>

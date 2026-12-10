@@ -18,6 +18,8 @@ import { Avatar } from '@/components/avatar';
 import { CheckInActions } from '@/components/checkin-actions';
 import { CheckInLocation } from '@/components/checkin-location';
 import { HeaderMenuButton } from '@/components/header-menu-button';
+import { MentionSuggestions } from '@/components/mention-suggestions';
+import { MentionText } from '@/components/mention-text';
 import { PouchBadge } from '@/components/pouch-badge';
 import { QueryState } from '@/components/query-state';
 import { RatingStars } from '@/components/rating-stars';
@@ -33,6 +35,7 @@ import {
   type Comment,
 } from '@/data';
 import { useAuth } from '@/hooks/use-auth';
+import { useMentionInput } from '@/hooks/use-mention-input';
 import { useOpenProfile } from '@/hooks/use-open-profile';
 import { useTheme } from '@/hooks/use-theme';
 import { formatRelative, useI18n, type I18nT } from '@/i18n';
@@ -55,7 +58,8 @@ export default function CheckInDetailScreen() {
 
   const list = useRef<FlatList<Comment>>(null);
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
-  const [text, setText] = useState('');
+  const { text, setText, inputProps, mentionQuery, pick } = useMentionInput();
+  const [replyingTo, setReplyingTo] = useState<Comment | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
 
@@ -80,10 +84,13 @@ export default function CheckInDetailScreen() {
     setSending(true);
     setError(false);
     try {
-      await repo.addComment(id, body);
+      await repo.addComment(id, body, replyingTo?.id);
       setText('');
+      const wasReply = !!replyingTo;
+      setReplyingTo(null);
       invalidateQueries();
-      setTimeout(() => list.current?.scrollToEnd({ animated: true }), 300);
+      // A new top comment lands at the end; a reply stays in its thread, already in view.
+      if (!wasReply) setTimeout(() => list.current?.scrollToEnd({ animated: true }), 300);
     } catch {
       setError(true);
     } finally {
@@ -104,6 +111,16 @@ export default function CheckInDetailScreen() {
       { text: t('checkInDetail.cancel'), style: 'cancel' },
       { text: t('checkInDetail.delete'), style: 'destructive', onPress: remove },
     ]);
+  }
+
+  /** "Reply": answers in the comment's thread, starting with an @mention of its author. */
+  function reply(comment: Comment) {
+    setReplyingTo(comment);
+    if (comment.user.id !== me?.id) {
+      const mention = `@${comment.user.username} `;
+      if (!text.startsWith(mention)) setText(mention + text);
+    }
+    input.current?.focus();
   }
 
   /** Long press on a comment: delete (yours, or any on your check-in) and/or report. */
@@ -196,7 +213,7 @@ export default function CheckInDetailScreen() {
           ref={list}
           // Pushes the content below the see-through iOS header.
           contentInsetAdjustmentBehavior="automatic"
-          data={comments.data ?? []}
+          data={threaded(comments.data ?? [])}
           keyExtractor={(m) => m.id}
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
@@ -217,7 +234,13 @@ export default function CheckInDetailScreen() {
             ) : undefined
           }
           renderItem={({ item }) => (
-            <CommentRow comment={item} t={t} onMenu={() => commentMenu(item)} />
+            <CommentRow
+              comment={item}
+              t={t}
+              onMenu={() => commentMenu(item)}
+              onReply={() => reply(item)}
+              nested={!!item.parentId && comments.data!.some((m) => m.id === item.parentId)}
+            />
           )}
         />
 
@@ -235,12 +258,38 @@ export default function CheckInDetailScreen() {
               {t('checkInDetail.error')}
             </ThemedText>
           )}
+          {mentionQuery != null && (
+            <MentionSuggestions query={mentionQuery} onPick={(u) => pick(u.username)} />
+          )}
+          {replyingTo && (
+            <View style={styles.replyingTo}>
+              <ThemedText
+                type="small"
+                themeColor="textSecondary"
+                numberOfLines={1}
+                style={styles.flex}>
+                {t('checkInDetail.replyingTo', { name: replyingTo.user.displayName })}
+              </ThemedText>
+              <Pressable
+                onPress={() => setReplyingTo(null)}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel={t('checkInDetail.cancelReply')}>
+                <SymbolView
+                  name={{ ios: 'xmark.circle.fill', android: 'cancel', web: 'cancel' }}
+                  size={18}
+                  tintColor={theme.textSecondary}
+                />
+              </Pressable>
+            </View>
+          )}
           <View style={styles.composerRow}>
             <TextInput
               ref={input}
-              value={text}
-              onChangeText={setText}
-              placeholder={t('checkInDetail.placeholder')}
+              {...inputProps}
+              placeholder={t(
+                replyingTo ? 'checkInDetail.replyPlaceholder' : 'checkInDetail.placeholder',
+              )}
               placeholderTextColor={theme.textSecondary}
               autoFocus={focus === 'comment'}
               multiline
@@ -344,7 +393,7 @@ function CheckInHeader({
           <ThemedText type="smallBold">{checkIn.rating.toFixed(1)}</ThemedText>
         </View>
       )}
-      {!!checkIn.note && <ThemedText style={styles.note}>{checkIn.note}</ThemedText>}
+      {!!checkIn.note && <MentionText style={styles.note}>{checkIn.note}</MentionText>}
       {checkIn.location && <CheckInLocation location={checkIn.location} size={15} />}
       {checkIn.photoUrl && (
         <Image
@@ -368,27 +417,66 @@ function CheckInHeader({
   );
 }
 
-function CommentRow({ comment, t, onMenu }: { comment: Comment; t: I18nT; onMenu: () => void }) {
+/** Top comments oldest first, each followed by its replies (also oldest first). */
+function threaded(comments: Comment[]): Comment[] {
+  const ids = new Set(comments.map((m) => m.id));
+  // A reply whose top comment you can't see (its author is blocked) stands on its own.
+  const isTop = (m: Comment) => !m.parentId || !ids.has(m.parentId);
+  return comments
+    .filter(isTop)
+    .flatMap((top) => [top, ...comments.filter((m) => m.parentId === top.id)]);
+}
+
+function CommentRow({
+  comment,
+  t,
+  onMenu,
+  onReply,
+  nested,
+}: {
+  comment: Comment;
+  t: I18nT;
+  onMenu: () => void;
+  onReply: () => void;
+  /** Shown indented under the comment it answers. */
+  nested: boolean;
+}) {
   const theme = useTheme();
   const openProfile = useOpenProfile();
   const author = () => openProfile(comment.user.id);
-  // Avatar, text (profile; long press opens the menu too) and "…" are sibling buttons.
+  // Avatar, text (profile; long press opens the menu too), "Reply" and "…" are sibling buttons.
   return (
-    <View style={styles.comment}>
+    <View style={[styles.comment, nested && styles.reply]}>
       <Pressable
         onPress={author}
         accessibilityRole="button"
         accessibilityLabel={comment.user.displayName}>
-        <Avatar url={comment.user.avatarUrl} name={comment.user.displayName} size={32} />
+        <Avatar
+          url={comment.user.avatarUrl}
+          name={comment.user.displayName}
+          size={nested ? 26 : 32}
+        />
       </Pressable>
-      <Pressable onPress={author} onLongPress={onMenu} delayLongPress={350} style={styles.flex}>
-        <ThemedText type="small" themeColor="textSecondary">
-          <ThemedText type="smallBold">{comment.user.displayName}</ThemedText>
-          {'  '}
-          {formatRelative(comment.createdAt, t)}
-        </ThemedText>
-        <ThemedText type="small">{comment.body}</ThemedText>
-      </Pressable>
+      <View style={styles.flex}>
+        <Pressable onPress={author} onLongPress={onMenu} delayLongPress={350}>
+          <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="smallBold">{comment.user.displayName}</ThemedText>
+            {'  '}
+            {formatRelative(comment.createdAt, t)}
+          </ThemedText>
+          <MentionText type="small">{comment.body}</MentionText>
+        </Pressable>
+        <Pressable
+          onPress={onReply}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={t('checkInDetail.replyTo', { name: comment.user.displayName })}
+          style={({ pressed }) => [styles.replyButton, pressed && { opacity: 0.5 }]}>
+          <ThemedText type="smallBold" themeColor="textSecondary" style={styles.replyText}>
+            {t('checkInDetail.reply')}
+          </ThemedText>
+        </Pressable>
+      </View>
       <Pressable
         onPress={onMenu}
         hitSlop={10}
@@ -429,6 +517,10 @@ const styles = StyleSheet.create({
   commentsTitle: { marginTop: Spacing.one },
   noComments: { paddingVertical: Spacing.three },
   comment: { flexDirection: 'row', gap: Spacing.two + 4, paddingVertical: Spacing.two },
+  reply: { paddingLeft: 32 + Spacing.two + 4 },
+  replyButton: { alignSelf: 'flex-start', marginTop: 2 },
+  replyText: { fontSize: 13 },
+  replyingTo: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   commentMenu: { paddingTop: 2, paddingHorizontal: 2 },
   composer: {
     borderTopWidth: StyleSheet.hairlineWidth,

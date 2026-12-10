@@ -12,6 +12,8 @@ export const seedProfiles: Profile[] = [
     onboarded: false,
     avatarUrl: null,
     bannerUrl: null,
+    premium: false,
+    bannerColor: null,
     bio: null,
   },
   {
@@ -21,6 +23,8 @@ export const seedProfiles: Profile[] = [
     onboarded: true,
     avatarUrl: null,
     bannerUrl: null,
+    premium: true,
+    bannerColor: '#A855F7',
     bio: 'Mint, alltid mint.',
   },
   {
@@ -30,6 +34,8 @@ export const seedProfiles: Profile[] = [
     onboarded: true,
     avatarUrl: null,
     bannerUrl: null,
+    premium: false,
+    bannerColor: null,
     bio: null,
   },
   {
@@ -39,6 +45,8 @@ export const seedProfiles: Profile[] = [
     onboarded: true,
     avatarUrl: null,
     bannerUrl: null,
+    premium: false,
+    bannerColor: null,
     bio: null,
   },
 ];
@@ -134,6 +142,7 @@ export const seedComments: Comment[] = [
     user: profile('u2'),
     body: 'Agreed, my go-to.',
     createdAt: minutesAgo(8),
+    parentId: null,
   },
   {
     id: 'm2',
@@ -141,13 +150,15 @@ export const seedComments: Comment[] = [
     user: profile('u3'),
     body: 'Way too strong for me 😅',
     createdAt: minutesAgo(70),
+    parentId: null,
   },
   {
     id: 'm3',
     checkInId: 'c2',
     user: profile('u2'),
-    body: 'Takes some getting used to.',
+    body: '@maja Takes some getting used to.',
     createdAt: minutesAgo(60),
+    parentId: 'm2',
   },
 ];
 

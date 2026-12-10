@@ -2,6 +2,7 @@ import { router, Stack } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { CountBadge } from '@/components/count-badge';
 import { largeTitleOptions } from '@/components/header-title';
 import { Spacing } from '@/constants/theme';
 import { repo, useQuery } from '@/data';
@@ -58,21 +59,19 @@ function NotificationsButton() {
   );
 }
 
-/** Header button to the friends page, with a dot when someone has asked to be your friend. */
+/** Header button to the friends page, with a red count of unanswered friend requests. */
 function FriendsButton() {
   const { t } = useI18n();
   const theme = useTheme();
   const requests = useQuery('friend-requests', () => repo.listFriendRequests());
-  const pending = !!requests.data?.length;
+  const count = requests.data?.length ?? 0;
   return (
     <Pressable
       onPress={() => router.push('/friends')}
       hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={
-        pending
-          ? `${t('friends.title')}, ${t('friends.pending', { count: requests.data!.length })}`
-          : t('friends.title')
+        count ? `${t('friends.title')}, ${t('friends.pending', { count })}` : t('friends.title')
       }
       style={styles.button}>
       <SymbolView
@@ -80,7 +79,7 @@ function FriendsButton() {
         size={22}
         tintColor={theme.text}
       />
-      {pending && <View style={[styles.dot, { backgroundColor: theme.tint }]} />}
+      <CountBadge count={count} style={styles.badge} />
     </Pressable>
   );
 }
@@ -89,4 +88,5 @@ const styles = StyleSheet.create({
   buttons: { flexDirection: 'row', gap: Spacing.one },
   button: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 4, right: 2, width: 9, height: 9, borderRadius: 5 },
+  badge: { position: 'absolute', top: 0, right: -4 },
 });

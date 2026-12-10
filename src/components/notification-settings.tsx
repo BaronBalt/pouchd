@@ -13,7 +13,8 @@ import { ThemedText } from './themed-text';
 
 const ROWS: { key: keyof NotificationSettings; label: string; hint?: string }[] = [
   { key: 'friendRequests', label: 'notifications.friendRequests' },
-  { key: 'comments', label: 'notifications.comments' },
+  { key: 'comments', label: 'notifications.comments', hint: 'notifications.commentsHint' },
+  { key: 'mentions', label: 'notifications.mentions', hint: 'notifications.mentionsHint' },
   { key: 'likes', label: 'notifications.likes' },
   {
     key: 'friendCheckIns',

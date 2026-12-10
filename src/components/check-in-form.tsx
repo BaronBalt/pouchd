@@ -6,11 +6,13 @@ import { Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip } from '@/components/chip';
+import { MentionSuggestions } from '@/components/mention-suggestions';
 import { GlassSurface } from '@/components/glass-surface';
 import { RatingStars } from '@/components/rating-stars';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
+import { useMentionInput } from '@/hooks/use-mention-input';
 import { useTheme } from '@/hooks/use-theme';
 import { FLAVOR_TAGS, POUCH_TAGS, type CheckInTag } from '@/data';
 import { useI18n } from '@/i18n';
@@ -57,7 +59,12 @@ export function CheckInForm({
   const insets = useSafeAreaInsets();
 
   const [rating, setRating] = useState<number | null>(initial?.rating ?? null);
-  const [note, setNote] = useState(initial?.note ?? '');
+  const {
+    text: note,
+    inputProps: noteProps,
+    mentionQuery,
+    pick,
+  } = useMentionInput(initial?.note ?? '');
   const [location, setLocation] = useState(initial?.location ?? '');
   const [tags, setTags] = useState<CheckInTag[]>(initial?.tags ?? []);
   const toggleTag = (tag: CheckInTag) =>
@@ -140,15 +147,19 @@ export function CheckInForm({
           )}
         </View>
 
-        <TextInput
-          value={note}
-          onChangeText={setNote}
-          placeholder={t('checkIn.notePlaceholder')}
-          placeholderTextColor={theme.textSecondary}
-          multiline
-          maxLength={500}
-          style={[styles.input, { color: theme.text, backgroundColor: theme.backgroundElement }]}
-        />
+        <View style={styles.noteBlock}>
+          <TextInput
+            {...noteProps}
+            placeholder={t('checkIn.notePlaceholder')}
+            placeholderTextColor={theme.textSecondary}
+            multiline
+            maxLength={500}
+            style={[styles.input, { color: theme.text, backgroundColor: theme.backgroundElement }]}
+          />
+          {mentionQuery != null && (
+            <MentionSuggestions query={mentionQuery} onPick={(u) => pick(u.username)} />
+          )}
+        </View>
 
         <View style={[styles.locationRow, { backgroundColor: theme.backgroundElement }]}>
           <SymbolView
@@ -285,6 +296,7 @@ function TagPicker({
 }
 
 const styles = StyleSheet.create({
+  noteBlock: { gap: Spacing.two },
   tagBlock: { gap: Spacing.two },
   tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   flex: { flex: 1 },

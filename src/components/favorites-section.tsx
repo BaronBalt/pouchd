@@ -3,7 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
-import { FAVORITE_SLOTS, invalidateQueries, repo, useQuery, type Favorite } from '@/data';
+import { favoriteSlots, invalidateQueries, repo, useQuery, type Favorite } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { showActions } from '@/lib/actions';
@@ -16,15 +16,25 @@ import { ThemedText } from './themed-text';
  * Someone's favourite pouches, in their order. On your own profile empty slots invite you
  * to pick one, and tapping a favourite lets you change or remove it.
  */
-export function FavoritesSection({ userId, editable }: { userId: string; editable?: boolean }) {
+export function FavoritesSection({
+  userId,
+  premium,
+  editable,
+}: {
+  userId: string;
+  /** The profile's owner has Plus: five favourites instead of three. */
+  premium: boolean;
+  editable?: boolean;
+}) {
   const { t } = useI18n();
   const favorites = useQuery(`favorites:${userId}`, () => repo.getFavorites(userId));
-  const list = favorites.data ?? [];
+  const count = favoriteSlots(premium);
+  // Slots 4 and 5 stay saved if Plus ends, but are only shown while it lasts.
+  const list = (favorites.data ?? []).filter((f) => f.position <= count);
   if (!editable && !list.length) return null;
 
-  const slots = Array.from({ length: FAVORITE_SLOTS }, (_, i) =>
-    list.find((f) => f.position === i + 1),
-  );
+  const slots = Array.from({ length: count }, (_, i) => list.find((f) => f.position === i + 1));
+  const size = count > 3 ? 56 : 72;
 
   return (
     <View style={styles.section}>
@@ -32,9 +42,15 @@ export function FavoritesSection({ userId, editable }: { userId: string; editabl
       <View style={styles.row}>
         {(editable ? slots : list).map((f, i) =>
           f ? (
-            <FavoriteTile key={f.position} favorite={f} editable={editable} />
+            <FavoriteTile
+              key={f.position}
+              favorite={f}
+              editable={editable}
+              size={size}
+              count={count}
+            />
           ) : (
-            <EmptySlot key={`empty-${i}`} position={i + 1} />
+            <EmptySlot key={`empty-${i}`} position={i + 1} size={size} count={count} />
           ),
         )}
       </View>
@@ -42,7 +58,17 @@ export function FavoritesSection({ userId, editable }: { userId: string; editabl
   );
 }
 
-function FavoriteTile({ favorite, editable }: { favorite: Favorite; editable?: boolean }) {
+function FavoriteTile({
+  favorite,
+  editable,
+  size,
+  count,
+}: {
+  favorite: Favorite;
+  editable?: boolean;
+  size: number;
+  count: number;
+}) {
   const { t } = useI18n();
   const p = favorite.product;
   const open = () => router.push({ pathname: '/product/[id]', params: { id: p.id } });
@@ -79,14 +105,18 @@ function FavoriteTile({ favorite, editable }: { favorite: Favorite; editable?: b
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${favorite.position}. ${p.brand} ${p.name}`}
-      style={({ pressed }) => [styles.tile, pressed && { opacity: 0.6 }]}>
+      style={({ pressed }) => [
+        styles.tile,
+        { maxWidth: `${100 / count}%` },
+        pressed && { opacity: 0.6 },
+      ]}>
       <PouchBadge
         type={p.type}
         imageUrl={p.imageUrl}
         logoUrl={p.brandLogo?.url}
         brand={p.brand}
         flavor={p.flavor}
-        size={72}
+        size={size}
       />
       <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
         {p.brand}
@@ -98,7 +128,7 @@ function FavoriteTile({ favorite, editable }: { favorite: Favorite; editable?: b
   );
 }
 
-function EmptySlot({ position }: { position: number }) {
+function EmptySlot({ position, size, count }: { position: number; size: number; count: number }) {
   const { t } = useI18n();
   const theme = useTheme();
   return (
@@ -108,8 +138,16 @@ function EmptySlot({ position }: { position: number }) {
       }
       accessibilityRole="button"
       accessibilityLabel={t('favorites.add')}
-      style={({ pressed }) => [styles.tile, pressed && { opacity: 0.6 }]}>
-      <View style={[styles.empty, { borderColor: theme.textSecondary }]}>
+      style={({ pressed }) => [
+        styles.tile,
+        { maxWidth: `${100 / count}%` },
+        pressed && { opacity: 0.6 },
+      ]}>
+      <View
+        style={[
+          styles.empty,
+          { width: size, height: size, borderRadius: size / 2, borderColor: theme.textSecondary },
+        ]}>
         <SymbolView
           name={{ ios: 'plus', android: 'add', web: 'add' }}
           size={22}
@@ -125,13 +163,10 @@ function EmptySlot({ position }: { position: number }) {
 
 const styles = StyleSheet.create({
   section: { gap: Spacing.two + 4 },
-  row: { flexDirection: 'row', gap: Spacing.three },
-  tile: { flex: 1, maxWidth: '33%', alignItems: 'center', gap: 2 },
+  row: { flexDirection: 'row', gap: Spacing.two },
+  tile: { flex: 1, alignItems: 'center', gap: 2 },
   name: { textAlign: 'center' },
   empty: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
     borderWidth: 1.5,
     borderStyle: 'dashed',
     alignItems: 'center',
