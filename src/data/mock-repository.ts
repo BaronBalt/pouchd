@@ -441,6 +441,7 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
       me.bannerColor = color;
       return { ...me };
     },
+    async syncPremium() {},
     async setDemoPremium(on) {
       me.premium = on;
       if (!on) me.bannerColor = null;

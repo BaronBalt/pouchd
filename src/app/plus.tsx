@@ -1,6 +1,6 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,9 +16,11 @@ import { notify } from '@/lib/confirm';
 import {
   buy,
   getPlans,
-  manageSubscriptionUrl,
+  paywallAvailable,
   purchasesAvailable,
   restore,
+  showCustomerCenter,
+  showPaywall,
   type Plan,
 } from '@/lib/purchases';
 
@@ -42,27 +44,31 @@ export default function PlusScreen() {
   const insets = useSafeAreaInsets();
   const { profile, refreshProfile } = useAuth();
   const premium = profile?.premium ?? false;
-  const plans = useQuery('plus-plans', () => getPlans());
   const [busy, setBusy] = useState(false);
 
-  /** The store tells our server through a webhook; wait a little for the profile to follow. */
+  /**
+   * Asks our server to check the store, then reloads the profile. The store can take a
+   * moment to report a new purchase, so it tries a few times.
+   */
   async function waitForPlus() {
-    for (let i = 0; i < 10; i++) {
-      await refreshProfile();
-      if ((await repo.getMe())?.premium) return;
-      await new Promise((r) => setTimeout(r, 1500));
+    for (let i = 0; i < 5; i++) {
+      await repo.syncPremium().catch(() => {});
+      if ((await repo.getMe())?.premium) break;
+      await new Promise((r) => setTimeout(r, 2000));
     }
+    await refreshProfile();
   }
 
-  async function purchase(plan: Plan) {
+  /** Through RevenueCat's paywall, or straight to a plan where there is no paywall (Expo Go). */
+  async function purchase(plan?: Plan) {
     setBusy(true);
     try {
-      if (await buy(plan)) {
+      if (await (plan ? buy(plan) : showPaywall())) {
         await waitForPlus();
         notify(t('plus.thanks'));
       }
-    } catch {
-      notify(t('plus.error'));
+    } catch (e) {
+      notify(__DEV__ ? `${t('plus.error')}\n\n${(e as Error).message}` : t('plus.error'));
     } finally {
       setBusy(false);
     }
@@ -83,8 +89,10 @@ export default function PlusScreen() {
   }
 
   async function onManage() {
-    const url = await manageSubscriptionUrl().catch(() => null);
-    if (url) Linking.openURL(url);
+    await showCustomerCenter().catch(() => notify(t('plus.error')));
+    // Cancelling keeps Plus until the period ends; the server learns of it from RevenueCat.
+    await repo.syncPremium().catch(() => {});
+    await refreshProfile();
   }
 
   async function setDemo(on: boolean) {
@@ -135,32 +143,23 @@ export default function PlusScreen() {
           )
         ) : purchasesAvailable ? (
           <View style={styles.buy}>
-            {plans.loading && <ActivityIndicator />}
-            {plans.data?.map((plan) => (
-              <Pressable
-                key={plan.id}
-                onPress={() => purchase(plan)}
-                disabled={busy}
-                accessibilityRole="button">
+            {paywallAvailable ? (
+              <Pressable onPress={() => purchase()} disabled={busy} accessibilityRole="button">
                 <GlassSurface
                   interactive
-                  tintColor={plan.period === 'annual' ? theme.tint : undefined}
+                  tintColor={theme.tint}
                   style={[styles.button, busy && styles.dim]}>
-                  <ThemedText
-                    type="smallBold"
-                    style={{
-                      fontSize: 17,
-                      color: plan.period === 'annual' ? theme.onTint : theme.text,
-                    }}>
-                    {t(`plus.${plan.period}`, { price: plan.price })}
-                  </ThemedText>
+                  {busy ? (
+                    <ActivityIndicator color={theme.onTint} />
+                  ) : (
+                    <ThemedText type="smallBold" style={{ fontSize: 17, color: theme.onTint }}>
+                      {t('plus.seePlans')}
+                    </ThemedText>
+                  )}
                 </GlassSurface>
               </Pressable>
-            ))}
-            {!plans.loading && !plans.data?.length && (
-              <ThemedText themeColor="textSecondary" style={styles.center}>
-                {t('plus.unavailable')}
-              </ThemedText>
+            ) : (
+              <PlanButtons busy={busy} onBuy={purchase} />
             )}
             <Pressable onPress={onRestore} disabled={busy} accessibilityRole="button">
               <ThemedText type="smallBold" style={[styles.center, { color: theme.tint }]}>
@@ -204,6 +203,34 @@ export default function PlusScreen() {
       </ScrollView>
     </ThemedView>
   );
+}
+
+/** Expo Go has no paywall: the plans as plain buttons, bought through the test store. */
+function PlanButtons({ busy, onBuy }: { busy: boolean; onBuy: (plan: Plan) => void }) {
+  const { t } = useI18n();
+  const theme = useTheme();
+  const plans = useQuery('plus-plans', () => getPlans());
+  if (plans.loading) return <ActivityIndicator />;
+  if (plans.error || !plans.data?.length)
+    return (
+      <ThemedText themeColor="textSecondary" style={styles.center}>
+        {__DEV__ && plans.error ? plans.error.message : t('plus.noPlans')}
+      </ThemedText>
+    );
+  return plans.data.map((plan) => (
+    <Pressable key={plan.id} onPress={() => onBuy(plan)} disabled={busy} accessibilityRole="button">
+      <GlassSurface
+        interactive
+        tintColor={plan.period === 'annual' ? theme.tint : undefined}
+        style={[styles.button, busy && styles.dim]}>
+        <ThemedText
+          type="smallBold"
+          style={{ fontSize: 17, color: plan.period === 'annual' ? theme.onTint : theme.text }}>
+          {t(`plus.${plan.period}`, { price: plan.price })}
+        </ThemedText>
+      </GlassSurface>
+    </Pressable>
+  ));
 }
 
 const styles = StyleSheet.create({

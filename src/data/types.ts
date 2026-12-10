@@ -389,6 +389,8 @@ export interface Repository {
   /** Ids of your own lists that hold the product. */
   listsWithProduct(productId: string): Promise<string[]>;
   setInList(listId: string, productId: string, inList: boolean): Promise<void>;
+  /** Asks the server to check the store for the caller's Plus and update their profile. */
+  syncPremium(): Promise<void>;
   /** Demo mode only: turns Pouchd Plus on or off without a purchase. */
   setDemoPremium?(on: boolean): Promise<void>;
   /** How often each tag was used on a product's check-ins, most used first. */

@@ -864,6 +864,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       if (error) throw error;
       return (data as unknown as ProfileRow[]).map(toProfile);
     },
+    async syncPremium() {
+      const { error } = await supabase.functions.invoke('revenuecat-sync', { method: 'POST' });
+      if (error) throw error;
+    },
     async setBannerColor(color) {
       const uid = await userId();
       const { data, error } = await supabase
