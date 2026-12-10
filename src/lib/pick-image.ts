@@ -80,7 +80,8 @@ export async function pickImage(
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) throw new CameraPermissionError();
-    result = await ImagePicker.launchCameraAsync(options);
+    // EXIF tells us which lens took the photo (see isFrontCamera).
+    result = await ImagePicker.launchCameraAsync({ ...options, exif: Platform.OS === 'ios' });
   } else {
     result = await ImagePicker.launchImageLibraryAsync(options);
   }
@@ -88,6 +89,9 @@ export async function pickImage(
 
   const asset = result.assets[0];
   const context = ImageManipulator.manipulate(asset.uri);
+  // iOS saves front-camera photos the way others see you, while the viewfinder shows a
+  // mirror image. Mirror them back so the photo looks like what was on screen.
+  if (source === 'camera' && isFrontCamera(asset.exif)) context.flip('horizontal');
   const longest = Math.max(asset.width, asset.height);
   // width/height can be 0 when the system doesn't report them: resize anyway then.
   if (!longest || longest > maxSize) {
@@ -96,4 +100,10 @@ export async function pickImage(
   const rendered = await context.renderAsync();
   const saved = await rendered.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });
   return { uri: saved.uri, width: saved.width, height: saved.height };
+}
+
+/** iOS names the lens in EXIF, e.g. "iPhone 15 Pro front TrueDepth camera 2.69mm f/1.9". */
+function isFrontCamera(exif: Record<string, unknown> | null | undefined): boolean {
+  const lens = exif?.LensModel;
+  return typeof lens === 'string' && /\bfront\b/i.test(lens);
 }
