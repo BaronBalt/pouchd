@@ -1,6 +1,6 @@
 # Pouchd
 
-Rate and log snus, nicotine pouches and caffeine pouches.
+Rate and log nicotine pouches, nicotine-free pouches and caffeine pouches.
 
 ## Catalog
 
