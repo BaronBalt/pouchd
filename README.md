@@ -2,25 +2,6 @@
 
 Rate and log snus, nicotine pouches and caffeine pouches.
 
-## Run it
-
-```bash
-npm install
-npx expo start
-```
-
-Scan the QR code with **Expo Go** on your phone. With no `.env` file the app runs in **demo mode**
-with a small sample catalog kept in memory.
-
-- **Liquid Glass**: on iOS 26 you get the native glass tab bar (it shrinks on scroll and keeps search as a separate tab), glass navigation headers, and `GlassView` buttons and chips (`src/components/glass-surface.tsx`). On Android the same components fall back to Material surfaces.
-- **iOS builds without a Mac**: `npx eas-cli@latest build -p ios` builds in the cloud. App Store submission also runs through EAS (`eas submit`).
-
-## Supabase
-
-1. Create a project at supabase.com. In the SQL editor, run the files in `supabase/migrations/` in order, then `supabase/seed.sql`. The images migration also creates the `checkin-photos` and `profile-images` storage buckets and their access rules; the likes/comments migration adds `checkin_likes` and `checkin_comments`, and the friendships migration adds `friendships` (requests that the other person accepts; the feed shows only you and your friends).
-2. `cp .env.example .env` and fill in the project URL and anon key.
-3. Set up sign-in (below).
-
 ## Catalog
 
 The product catalog lives in `supabase/catalog.csv`, one row per product and strength. After editing it, run `npm run build-seed` to regenerate `supabase/seed.sql` and the demo-mode copy `src/data/catalog.generated.json`, then run that file in the Supabase SQL editor. Re-running it updates existing products in place. The whole catalog (snus portions, nicotine pouches, nicotine-free pouches with `nicotine_free` and strength 0, and caffeine pouches) comes from Snusbolaget's product pages (December 2026): facts only (name, strength per pouch, format, flavour), with the page in the `source` column. Loose snus, chewing tobacco, make-your-own kits, mixpacks and bundles are left out. Re-running the seed also removes products that are no longer in the catalog, unless someone has checked in to them.
@@ -55,37 +36,6 @@ Which buttons the sign-in screen shows comes from `EXPO_PUBLIC_SIGN_IN_METHODS` 
 **Apple** (iOS only, using the native sheet). Apple requires it on iOS because Google sign-in is offered.
 1. In the Apple Developer portal, enable *Sign in with Apple* on the App ID `app.pouchd`.
 2. In Supabase → Authentication → Providers → Apple, enable it and add these Client IDs: `app.pouchd`, plus `host.exp.Exponent` while you test in Expo Go.
-
-**Google** (iOS and Android, using a browser sheet through Supabase OAuth).
-1. In Google Cloud Console, create an OAuth client of type *Web application*. Add the Supabase callback URL shown on the Google provider page as an authorized redirect URI.
-2. In Supabase → Authentication → Providers → Google, paste the client ID and secret.
-3. In Supabase → Authentication → URL Configuration, set the Site URL to `pouchd://` and add these redirect URLs:
-   - `pouchd://**` (the real app)
-   - `exps://*.on.expo.app/**` and `exp://*.on.expo.app/**` (Expo Go with `npx expo start --tunnel`; the tunnel address changes every start, and it's `exps://`). Plain `exp://**` doesn't match, and LAN addresses like `exp://192.168.x.x:8081` were rejected even when listed, so use the tunnel.
-   - `http://localhost:8081/**` (the web preview)
-
-   If the return address isn't on the list, Supabase sends the browser to the Site URL instead, and the sign-in sheet just keeps loading. In development the app logs the address it uses (`[auth] Google redirect: …`).
-4. While the consent screen is in testing mode, only the Google accounts listed as test users can sign in. Publish it before launch.
-
-**Email** (all platforms, passwordless): the user enters their email, gets a 6-digit code and types it in. The first sign-in creates the account.
-1. In Supabase → Authentication → Providers → Email, keep it enabled. Passwords aren't used, so "Confirm email" doesn't matter for this flow.
-2. In Authentication → Email Templates, edit **Magic Link** so it shows the code, e.g. `<p>Din kod till Pouchd: <strong>{{ .Token }}</strong></p>`. Without `{{ .Token }}` users only get a link, which the app doesn't use. Set the code length to 6 digits (Authentication → Providers → Email → *Email OTP Length*).
-3. Before launch, set up your own SMTP server (Authentication → SMTP Settings). Supabase's built-in sender only allows a few emails per hour.
-
-**Names**: onboarding asks for first and last name. The full name is stored privately in `profile_names` (only the user can read it), and everyone else sees "Ella P." (`profiles.display_name`, set by a database trigger; users can't write it directly). Names from Apple or Google fill in the form.
-
-**Account deletion** goes through the `delete-account` Edge Function. For Sign in with Apple users, the app asks for Face ID once to get a fresh authorization code. The function exchanges that code with Apple and revokes the token, then deletes the user. No Apple tokens are ever stored.
-1. In the Apple Developer portal → Keys, create a key with *Sign in with Apple* enabled and download the `.p8` file.
-2. Set the secrets and deploy (with the [Supabase CLI](https://supabase.com/docs/guides/cli)):
-   ```bash
-   supabase secrets set APPLE_TEAM_ID=XXXXXXXXXX APPLE_KEY_ID=XXXXXXXXXX APPLE_CLIENT_ID=app.pouchd APPLE_PRIVATE_KEY="$(cat AuthKey_XXXXXXXXXX.p8)"
-   supabase functions deploy delete-account
-   ```
-3. In Expo Go, Apple issues codes for Expo's bundle ID, so revocation can't succeed there. In a **development** Supabase project only, set `APPLE_REVOCATION_OPTIONAL=true` to let deletes through anyway. Never set it in production.
-
-Tests: `deno test supabase/functions/delete-account`.
-
-In demo mode (no `.env`), every button signs you in locally so you can try the whole flow, and any 6-digit email code works.
 
 ## Privacy policy
 
