@@ -2,9 +2,6 @@
 
 Rate and log snus, nicotine pouches and caffeine pouches.
 
-**iOS leaves out snus.** To stay clear of App Store guideline 1.4.3 (tobacco), the iOS app hides every snus product, check-in and filter, and its texts only mention nicotine and caffeine pouches; a `tobacco` flavour shows as "Classic". Android, the web and the database keep snus. The switch is `src/data/platform-catalog.ts` (data) and `src/i18n/ios.ts` (texts). Keep App Store metadata (name, subtitle, description, keywords, screenshots) free of snus and tobacco too.
-Built with Expo (React Native) for iOS and Android, in Swedish and English.
-
 ## Run it
 
 ```bash
