@@ -56,6 +56,23 @@ export function ProfileHero({
     );
   }
 
+  // Same for the banner.
+  function onBannerPress() {
+    const url = profile.bannerUrl;
+    if (!onEdit) {
+      if (url) setViewing(url);
+      return;
+    }
+    if (!url) return onEdit('banner');
+    showActions(
+      [
+        { label: t('images.viewBanner'), onPress: () => setViewing(url) },
+        { label: t('images.changeBanner'), onPress: () => onEdit('banner') },
+      ],
+      t('images.cancel'),
+    );
+  }
+
   const banner = (
     <View
       style={[
@@ -88,11 +105,11 @@ export function ProfileHero({
 
   return (
     <View>
-      {onEdit ? (
+      {onEdit || profile.bannerUrl ? (
         <Pressable
-          onPress={() => onEdit('banner')}
-          accessibilityRole="button"
-          accessibilityLabel={t('images.changeBanner')}>
+          onPress={onBannerPress}
+          accessibilityRole={onEdit ? 'button' : 'imagebutton'}
+          accessibilityLabel={t(onEdit ? 'images.changeBanner' : 'images.viewBanner')}>
           {banner}
         </Pressable>
       ) : (

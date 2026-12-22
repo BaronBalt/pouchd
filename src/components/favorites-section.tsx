@@ -163,7 +163,7 @@ function EmptySlot({ position, size, count }: { position: number; size: number; 
 
 const styles = StyleSheet.create({
   section: { gap: Spacing.two + 4 },
-  row: { flexDirection: 'row', gap: Spacing.two },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: Spacing.two },
   tile: { flex: 1, alignItems: 'center', gap: 2 },
   name: { textAlign: 'center' },
   empty: {

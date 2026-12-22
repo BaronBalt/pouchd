@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CheckInCard } from '@/components/checkin-card';
 import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
+import { ImageViewer } from '@/components/image-viewer';
 import { PouchBadge } from '@/components/pouch-badge';
 import { QueryState } from '@/components/query-state';
 import { RatingChart } from '@/components/rating-chart';
@@ -41,6 +42,7 @@ export default function ProductScreen() {
   const ratingCounts = useQuery(`rating-counts:${id}`, () => repo.getRatingCounts(id));
   const tagCounts = useQuery(`tag-counts:${id}`, () => repo.getTagCounts(id));
   const [uploading, setUploading] = useState<'photo' | 'logo' | null>(null);
+  const [viewing, setViewing] = useState(false);
   const p = product.data;
 
   async function upload(kind: 'photo' | 'logo') {
@@ -81,13 +83,23 @@ export default function ProductScreen() {
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 100 }]}>
         {!!barcode && <ScannedBarcodeNote code={barcode} then="product" />}
         <View style={styles.hero}>
-          <PouchBadge
-            type={p.type}
-            size={160}
-            imageUrl={p.imageUrl}
-            logoUrl={p.brandLogo?.url}
-            brand={p.brand}
-            flavor={p.flavor}
+          <Pressable
+            disabled={!p.imageUrl}
+            onPress={() => setViewing(true)}
+            accessibilityRole={p.imageUrl ? 'imagebutton' : undefined}
+            accessibilityLabel={p.imageUrl ? t('images.view') : undefined}>
+            <PouchBadge
+              type={p.type}
+              size={160}
+              imageUrl={p.imageUrl}
+              logoUrl={p.brandLogo?.url}
+              brand={p.brand}
+              flavor={p.flavor}
+            />
+          </Pressable>
+          <ImageViewer
+            url={viewing ? (p.imageUrl ?? null) : null}
+            onClose={() => setViewing(false)}
           />
           {/* Photographer or logo owner and licence, as e.g. CC BY-SA requires. The logo
               only shows (and needs crediting) when there is no photo. */}

@@ -512,6 +512,9 @@ export function createMockBackend(): { repo: Repository; auth: AuthBackend } {
     async markNotificationsRead() {
       notifications.forEach((n) => (n.read = true));
     },
+    async clearNotifications() {
+      notifications.length = 0;
+    },
     async getNotificationSettings() {
       return { ...notificationSettings };
     },

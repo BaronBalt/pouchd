@@ -49,7 +49,7 @@ export function ImageViewer({ url, onClose }: { url: string | null; onClose: () 
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.94)', justifyContent: 'center' },
-  image: { width: '100%', aspectRatio: 1 },
+  image: { width: '100%', height: '100%' },
   close: { position: 'absolute', right: Spacing.three },
   closeGlass: {
     width: 44,

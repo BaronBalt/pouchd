@@ -401,6 +401,8 @@ export interface Repository {
   listNotifications(): Promise<AppNotification[]>;
   countUnreadNotifications(): Promise<number>;
   markNotificationsRead(): Promise<void>;
+  /** Empties your notification list (they stay hidden; nothing is sent again). */
+  clearNotifications(): Promise<void>;
   getNotificationSettings(): Promise<NotificationSettings>;
   setNotificationSettings(settings: NotificationSettings): Promise<void>;
   /** Whether you get a notification when this friend checks in. */

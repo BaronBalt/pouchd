@@ -543,6 +543,9 @@ const sv: Translations = {
     error: 'Kunde inte spara. Försök igen.',
   },
   notifications: {
+    clear: 'Rensa',
+    clearTitle: 'Rensa alla notiser?',
+    clearBody: 'Listan töms. Det går inte att ångra.',
     title: 'Notiser',
     empty: 'Inga notiser än. Här hamnar vänförfrågningar, kommentarer, taggningar och gillanden.',
     unread: '%{count} olästa',
@@ -602,6 +605,8 @@ const sv: Translations = {
     deleteError: 'Kunde inte radera kontot. Försök igen.',
   },
   images: {
+    view: 'Visa bild',
+    viewBanner: 'Visa banner',
     viewAvatar: 'Visa profilbild',
     close: 'Stäng',
     addPhoto: 'Lägg till bild',

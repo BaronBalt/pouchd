@@ -541,6 +541,9 @@ const en = {
     error: 'Couldn’t save. Try again.',
   },
   notifications: {
+    clear: 'Clear',
+    clearTitle: 'Clear all notifications?',
+    clearBody: 'Your list will be emptied. This can’t be undone.',
     title: 'Notifications',
     empty: 'No notifications yet. Friend requests, comments, mentions and likes end up here.',
     unread: '%{count} unread',
@@ -599,6 +602,8 @@ const en = {
     deleteError: 'Could not delete the account. Try again.',
   },
   images: {
+    view: 'View photo',
+    viewBanner: 'View banner',
     viewAvatar: 'View profile picture',
     close: 'Close',
     addPhoto: 'Add photo',

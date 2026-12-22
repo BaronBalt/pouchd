@@ -1,4 +1,4 @@
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { router, Stack, useFocusEffect, type Href } from 'expo-router';
 import { useCallback } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { Spacing } from '@/constants/theme';
 import { invalidateQueries, repo, useQuery, type AppNotification } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { formatRelative, useI18n, type I18nT } from '@/i18n';
+import { confirmDestructive, notify } from '@/lib/confirm';
 
 /** Where tapping a notification leads; the same places as the push notifications. */
 function target(n: AppNotification): Href {
@@ -37,9 +38,42 @@ export default function NotificationsScreen() {
     ),
   );
 
+  async function clear() {
+    const ok = await confirmDestructive(
+      t('notifications.clearTitle'),
+      t('notifications.clearBody'),
+      t('notifications.clear'),
+      t('images.cancel'),
+    );
+    if (!ok) return;
+    try {
+      await repo.clearNotifications();
+      invalidateQueries();
+    } catch {
+      notify(t('notifications.error'));
+    }
+  }
+
   const data = list.data ?? [];
   return (
     <ThemedView style={styles.flex}>
+      <Stack.Screen
+        options={{
+          headerRight: data.length
+            ? () => (
+                <Pressable
+                  onPress={clear}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  style={styles.clear}>
+                  <ThemedText type="smallBold" themeColor="tint">
+                    {t('notifications.clear')}
+                  </ThemedText>
+                </Pressable>
+              )
+            : undefined,
+        }}
+      />
       <FlatList
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.four }}
@@ -132,4 +166,5 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: 2 },
   name: { fontSize: 16 },
   dot: { width: 9, height: 9, borderRadius: 5 },
+  clear: { paddingHorizontal: Spacing.two, height: 36, justifyContent: 'center' },
 });

@@ -1008,6 +1008,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
            checkin:checkins(product:products(brand, name)),
            comment:checkin_comments(body)`,
         )
+        .is('cleared_at', null)
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;
@@ -1029,7 +1030,8 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
       const { count, error } = await supabase
         .from('notifications')
         .select('id', { count: 'exact', head: true })
-        .is('read_at', null);
+        .is('read_at', null)
+        .is('cleared_at', null);
       if (error) throw error;
       return count ?? 0;
     },
@@ -1040,6 +1042,16 @@ export function createSupabaseRepository(supabase: SupabaseClient): Repository {
         .update({ read_at: new Date().toISOString() })
         .eq('recipient_id', uid)
         .is('read_at', null);
+      if (error) throw error;
+    },
+    async clearNotifications() {
+      const uid = await userId();
+      const now = new Date().toISOString();
+      const { error } = await supabase
+        .from('notifications')
+        .update({ cleared_at: now, read_at: now })
+        .eq('recipient_id', uid)
+        .is('cleared_at', null);
       if (error) throw error;
     },
     async getNotificationSettings() {

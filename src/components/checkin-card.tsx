@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -15,6 +14,7 @@ import { MentionText } from './mention-text';
 import { PouchBadge } from './pouch-badge';
 import { RatingStars } from './rating-stars';
 import { ThemedText } from './themed-text';
+import { ViewableImage } from './viewable-image';
 
 export function CheckInCard({
   checkIn,
@@ -96,8 +96,8 @@ export function CheckInCard({
             {/* With the author shown, the place is already in the header line. */}
             {!showUser && checkIn.location && <CheckInLocation location={checkIn.location} />}
             {checkIn.photoUrl && (
-              <Image
-                source={{ uri: checkIn.photoUrl }}
+              <ViewableImage
+                url={checkIn.photoUrl}
                 style={[styles.photo, { backgroundColor: theme.backgroundSelected }]}
                 contentFit="cover"
                 transition={200}

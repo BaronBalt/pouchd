@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useRef, useState } from 'react';
@@ -25,6 +24,7 @@ import { QueryState } from '@/components/query-state';
 import { RatingStars } from '@/components/rating-stars';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { ViewableImage } from '@/components/viewable-image';
 import { Spacing } from '@/constants/theme';
 import {
   COMMENT_MAX_LENGTH,
@@ -396,8 +396,8 @@ function CheckInHeader({
       {!!checkIn.note && <MentionText style={styles.note}>{checkIn.note}</MentionText>}
       {checkIn.location && <CheckInLocation location={checkIn.location} size={15} />}
       {checkIn.photoUrl && (
-        <Image
-          source={{ uri: checkIn.photoUrl }}
+        <ViewableImage
+          url={checkIn.photoUrl}
           style={[styles.photo, { backgroundColor: theme.backgroundSelected }]}
           contentFit="cover"
           transition={200}
